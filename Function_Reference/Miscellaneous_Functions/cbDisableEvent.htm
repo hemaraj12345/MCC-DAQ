@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDisableEvent</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDisableEvent</h1>
+
+<p>Disables one or more event conditions and disconnects their user-defined handlers.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDisableEvent(int BoardNum, unsigned EventType)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDisableEvent(ByVal BoardNum&amp;, ByVal EventType&amp;) as Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+
+<p class="indent2">The board number used to indicate which device's event handling will be disabled. BoardNum may be 0 to 99. Refers to the number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>.</p>
+
+<p class="indent1"><em>EventType</em></p>
+<p class="indent2">Specifies one or more event conditions to disable. More than one event type can be specified by bitwise OR'ing the event types. Note that specifying an event that has not been enabled is benign and will not cause any errors. Refer to <a href="cbEnableEvent.htm">cbEnableEvent()</a>  for valid EventType settings.</p>
+
+<p class="indent2">To disable all events in a single call, use ALL_EVENT_TYPES.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>For most event types, this function cannot be called while any background operations (<a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, or <a href="../Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>) are active. Perform a <a href="cbStopBackground.htm">cbStopBackground</a> before calling cbDisableEvent(). However, for ON_EXTERNAL_INTERRUPT events, you can call cbDisableEvent() while the board is actively generating events.</li>
+</ul>
+
+<!-- important ==========================================================-->
+<h3>Important!</h3>
+
+<p>In order to understand the functions, refer to the board-specific information in the <em>Universal Library User's Guide</em> and also in the Readme files installed with the Universal Library. We also  urge you to examine and run one or more of the example programs supplied prior to attempting any programming of your own. Following this advice may save you hours of frustration, and wasted time. </p>
+
+<p>This note, which appears elsewhere, is especially applicable to this function. Now is the time to read the board specific information for your board. We suggest that you make a copy of that page to refer to as you read this manual and examine the example programs.</p>
+
+</body>
+</html>

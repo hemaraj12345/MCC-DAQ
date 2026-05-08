@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogConvertFile()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogConvertFile()</h1>
+
+<p>Converts a binary log file to a comma-separated values (.CSV) text file or another text file format that you specify.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogConvertFile(char* srcFile, char* destFile, int startSample, 
+ int count, int delimiter)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogConvertFile(ByVal Filename$, ByVal DestFilename$, ByVal StartSample&, ByVal SampleCount&, ByVal Delimiter&) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>srcFile</em></p>
+<p class="indent2">The name and path of the binary file to read.</p>
+
+<p class="indent1"><em>destFile</em></p>
+<p class="indent2">The name and destination path of the converted file. Use the file extension of the file type that you want to create.</p>
+
+<p class="indent1"><em>startSample</em></p>
+<p class="indent2">The index number of the first sample to read.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">The number of samples to read.</p>
+
+<p class="indent1"><em>delimiter</em></p>
+<p class="indent2">Specifies the character used between fields in the converted 
+ file. Set to one of the Delimiter constants. Choices are:</p>
+
+<p class="Indent2">0 = DELIMITER_COMMA</p>
+<p class="Indent2">1 = DELIMITER_SEMICOLON</p>
+<p class="Indent2">2 = DELIMITER_SPACE</p>
+<p class="Indent2">3 = DELIMITER_TAB</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Timestamp data is stored according to the timeZone and timeFormat arguments. Refer to 
+ <a href="cbLogSetPreferences.htm">cbLogSetPreferences()</a>.</li>	
+	<li>Timestamps in the converted file may be in either 12-hour or 24-hour format based on the setting of the timeFormat argument. Timestamps can optionally be converted to local time based on the setting of the timeZone argument.</li>	
+	<li>AI temperature data is returned according to the Units preference. Refer to <a href="cbLogSetPreferences.htm">cbLogSetPreferences()</a>.</li>	
+	<li>The Units preference is only applied to the AI data if the data was logged as temperature data.  Refer to <a href="cbLogGetAIInfo.htm">cbLogGetAIInfo()</a>. This value is ignored if the AI data was logged as raw data.</li>	
+	<li>The units preference is always applied to CJC data, since it is always logged as temperature data.</li>	
+	<li>If the destFile argument ends with a .CSV extension, the delimiter argument must be set to DELIMITER_COMMA. Otherwise, an <a href="../../Misc/Error_Codes.htm#INVALIDDELIMITER">INVALIDDELIMITER</a> error is returned. </li>	
+	<li>You can open a comma-separated values text file (.CSV) directly in Microsoft Excel.  Text files with extensions other than .CSV can only be imported into Excel.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbGetConfigString()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbGetConfigString()</h1>
+
+<p>Returns configuration or device information as a null-terminated string.</p>
+
+<!-- Prototype =====================================================-->
+
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbGetConfigString(int InfoType, int BoardNum, int DevNum, int ConfigItem, char *ConfigVal, int* maxConfigLen)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbGetConfigString(ByVal InfoType, ByVal BoardNum&amp;, 
+ ByVal DevNum&amp;, ByVal ConfigItem&amp;, ByVal ConfigVal$, ByRef maxConfigLen&amp;) 
+ As Long</p>
+
+<!-- Arguments =====================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>InfoType</em></p>
+<p class="indent2">The configuration information for each board is grouped into different categories. This argument specifies which category you want. Always set this argument to BOARDINFO.</p>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>DevNum</em></p>
+<p class="indent2">The purpose of the DevNum argument depends on the ConfigItem being passed. It can serve as a point at which to start the read, an index into the ConfigItem, or it can be ignored.</p>
+
+<p class="indent1"><em>ConfigItem</em></p>
+<p class="indent2">The type of information to read from the device. Set it to one of the constants listed in the &quot;<a href="#ConfigItem">ConfigItem argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>ConfigVal</em></p>
+<p class="indent2">Pointer to a user-allocated buffer where the configuration string is copied.</p>
+
+<p class="indent1"><em>maxConfigLen</em></p>
+<p class="indent2">Pointer to the value holding the maximum number of bytes to be read from the device into ConfigVal.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>maxConfigLen &ndash; The number of bytes read from the device into ConfigVal.</li>	
+	<li>ConfigVal &ndash; The string read from the device.</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="ConfigItem">ConfigItem argument values</a></h3>
+<p>Note that the DevNum argument is ignored for most ConfigItems.</p>
+
+<table class="bordered" width="90%" align="center">
+<tr><td><strong>ConfigItem</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>BIDEVMACADDR</td><td>MAC address of an Ethernet device.</td></tr>
+
+<tr><td>BIDEVSERIALNUM</td><td>Factory serial number of a USB or Bluetooth device.<br><br>DevNum specifies either a base board (0) or an expansion board (1).</td></tr>
+
+<tr><td>BIDEVUNIQUEID</td><td>Unique identifier of a discoverable device, such as the serial number of a USB device or MAC address of an Ethernet device.</td></tr>
+
+<tr><td>BIDEVVERSION</td><td>Firmware version and FPGA version installed on a device.<br><br> Use this setting in conjunction with one of these DevNum settings:
+	<ul>
+		<li>VER_FW_MAIN (main firmware version)</li>
+		<li>VER_FW_MEASUREMENT (measurement firmware version)</li>
+		<li>VER_FW_MEASUREMENT_EXP (expansion board measurement firmware version)</li>
+		<LI>VER_FW_RADIO (radio firmware version)</LI>
+		<li>VER_FPGA (FPGA version)</li>	
+	</ul></td></tr>
+
+<tr><td>BIUSERDEVID</td><td>User-configured string identifier of up to maxConfigLen character/bytes from an Ethernet, Bluetooth, or USB device.</td></tr>
+
+</table>
+
+</body>
+</html>

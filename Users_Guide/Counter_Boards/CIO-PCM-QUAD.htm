@@ -1,0 +1,148 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>QUAD02 Series and QUAD04 Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>QUAD02 Series and QUAD04 Series</h1>
+<p>The QUAD02 Series includes the following hardware:</p>
+
+<ul>	
+	<li>PCM-QUAD02</li>	
+	<li>CIO-QUAD02</li>
+</ul>
+
+<p>The QUAD04 Series includes the following hardware:</p>
+
+<ul>	
+	<li>PCI-QUAD04</li>	
+	<li>CIO-QUAD04</li>
+</ul>
+
+<p>The QUAD02 Series and QUAD04 Series support the following UL and UL for .NET features.</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC7266Config.htm">cbC7266Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCStatus.htm">cbCStatus()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C7266Config.htm">C7266Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CStatus.htm">CStatus()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">PCM-QUAD02, CIO-QUAD02: 1 to 2</p>
+<p class="indent1">CIO-QUAD04, PCI-QUAD04: 1 to 4</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">UL: COUNT1, COUNT2, PRESET1, PRESET2, PRESCALER1, PRESCALER2</p>
+<p class="indent1">UL for .NET: QuadCount1, QuadCount2, QuadPreset1, QuadPreset2, QuadPreScaler1, QuadPreScaler2</p>
+
+<p class="indent1">CIO-QUAD04, PCI-QUAD04 also support:</p>
+<p class="indent2">UL: COUNT3, COUNT4, PRESET3, PRESET4, PRESCALER3, PRESCALER4</p>
+<p class="indent2">UL for .NET: QuadCount3, QuadCount4, QuadPreset3, QuadPreset4, QuadPreScaler3, QuadPreScaler4</p>
+
+<p class="indent1"><strong>Note</strong>: <em>COUNTx</em> is used to initialize the LS7266 counter type. Load this value FIRST if using the PRESETx or PRESCALERx registers.
+<br><em>PRESCALERx</em> is used for clock filtering for the LS7266 counter type. Valid values are 0 to 255. If using the PRESETx or COUNTx registers, load this value LAST.</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">When using <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a> to load the COUNT or PRESET registers, values up to 16.78 million (2<sup>24 &ndash; 1</sup>) may be loaded. With the PCM-QUAD02 and PCI-QUAD04, load Prescaler last for proper operation.<br>Values using cbCLoad() and CLoad() are limited to 65,535 (2<sup>16 &ndash; 1</sup>). Refer to the <a href="CTR-hardware.htm">Basic signed integers</a> discussion in the Counter Hardware topic. When loading the PRESCALER register, values may be from 0 to 255.</p>
+<p class="indent1">Digital Filter Clock frequency = 10 megahertz (MHz) / LoadValue + 1.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware Considerations</h2>
+
+<h5>Loading and reading 24-bit values</h5>
+<p>The QUAD series boards feature a 24-bit counter. You can use the <a  href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">cbCIn()</a>/<a  href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a> and <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>/<a  href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a> functions for counts that are less than 16 bits (65,535), or use the <a  href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>/<a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a> and <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">cbCLoad32()</a>/<a  href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a> functions for any number supported by the LS7266 counter (24 bits = 16777216).</p>
+
+<p>When using <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a> to load COUNT and PRESET registers on the PCM-QUAD02 and PCI-QUAD04, load Prescaler last for proper operation.</p>
+
+<h5>Cascading counters (PCI-QUAD04 only)</h5>
+<p>The PCI-QUAD04 can be set up for cascading counters. By setting the appropriate registers, the following configurations are possible:</p>
+
+<ul>	
+	<li>Four 24-bit counters, or</li>	
+	<li>Two 48-bit counters, or</li>	
+	<li>One 24-bit and one 72-bit counters, or</li>	
+	<li>One 96-bit counter</li>
+</ul>
+
+<p>The OUTPUT pins of a counter are directed to the next counter by setting FLG1 to CARRY/BORROW, and FLG2 to UP/DOWN. Bits 3 and 4 of the IOR Register control are set to 1,0 to accomplish this.</p>
+
+<p>You can set these bits by using the functions cbC7266Config(BoardNum, CounterNum, Quadrature, CountingMode, DataEncoding, IndexMode, InvertIndex, FlagPins, and GateEnable). When using the Universal Library for .NET, use the C7266Config() method.</p>
+
+<p>The constant CARRYBORROW_UPDOWN (value of 3) is used for the FlagPins parameter.</p>
+
+<p class="page-break-before"></p>
+
+<p>The IOR register cannot be read. However, you can read the values of the BADR2+9 register. The value for Base 2 can be determined by looking at the resources used by the board. The 8-bit region is BADR2. The BADR+9 register contains values for PhxA and PhxB, for x = 1 to 4 to identify counters. The diagram below indicates the routing of the FLG pins depending on the value of PhxA and PhxB. The actual values of the BADR2+9 register are shown below:</p>
+
+<!-- insert image of cascading counters ===========================-->
+<p style="text-align:center"><img  src="countercascade_quad.gif" style="width: 404px; height: 139px; border:0" alt="cascade counters image"></p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="70%" align="center">
+<tr><th colspan="8">Register BADR2 + 9 D0-D6</th></tr>
+<tr><td>&nbsp;</td>
+<td><strong>PH2A</strong></td><td><strong>PH2B</strong></td><td><strong>PH3A</strong></td><td><strong>PH3B</strong></td><td><strong><strong>PH4A</strong></strong></td><td><strong>PH4B1/PH4B0</strong></td><td><strong>Value</strong></td></tr>
+<tr><td><strong>Case1:</strong><br><br>(4) 24-bit counters (1/2/3/4)</td>
+<td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0,0</td><td>0.0</td></tr>
+
+<tr><td><strong>Case2:</strong><br><br>(2) 48-bit counters (1-2/3-4)</td>
+<td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1,0</td><td>53</td></tr>
+
+<tr><td><strong>Case3:</strong><br><br>(1) 24-bit counter and (1) 72-bit counter (1/2-3-4)</td>
+<td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0,1</td><td>3C</td></tr>
+
+<tr><td><strong>Case4:</strong><br><br>(1) 96-bit counter (1-2-3-4)</td>
+<td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0,1</td><td>3F</td></tr>
+
+<tr><td colspan="8">Defaults to 0x00 (no inter-counter connections).</td></tr>
+</table>
+&nbsp;
+<!-- Example table ==========================================================-->
+<table class="bordered" width="70%" align="center">
+<tr><th colspan="2">Examples</th></tr>
+<tr><td width="15%">Case 1:</td><td><strong>(4) 24-bit counters (1/2/3/4)</strong><br><br>
+cbC7266Config(0,1,0,0,2,0,0,1,0)<br>
+cbC7266Config(0,2,0,0,2,0,0,1,0)<br>
+cbC7266Config(0,3,0,0,2,0,0,1,0)<br>
+cbC7266Config(0,4,0,0,2,0,0,1,0)</td></tr>
+<tr><td>Case 2:</td><td><strong>(2) 48-bit counters (1-2/3-4)</strong><br><br>
+cbC7266Config(0,1,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,2,0,0,2,0,0,1,0)<br>
+cbC7266Config(0,3,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,4,0,0,2,0,0,1,0)
+</td></tr>
+
+<tr><td>Case 3:</td><td><strong>(1) 24-bit counter and (1) 72-bit counter (1/2-3-4)</strong><br><br>
+cbC7266Config(0,1,0,0,2,0,0,1,0)<br>
+cbC7266Config(0,2,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,3,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,4,0,0,2,0,0,1,0)</td></tr>
+
+<tr><td>Case 4:</td><td><strong>(1) 96-bit counter (1-2-3-4)<br><br></strong>
+cbC7266Config(0,1,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,2,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,3,0,0,2,0,0,3,0)<br>
+cbC7266Config(0,4,0,0,2,0,0,1,0)</td></tr>
+
+<tr><td colspan="2">The actual value of the BADR+9 register is not set until the cbCLoad()/CLoad() command is called.</td></tr>
+</table>
+
+<h5>Counter4 setting</h5>
+<p>Setting Counter4 to CARRYBORROW-UPDOWN is NOT VALID.</p>
+
+</body>
+</html>

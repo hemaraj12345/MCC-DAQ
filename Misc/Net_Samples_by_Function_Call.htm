@@ -1,0 +1,362 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>.Net Examples by Method Call</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body>
+
+<h1>Universal Library for .NET example programs sorted by method call</h1>
+
+<!--(Table)=========================================================-->
+
+<table class="bordered" width="100%" align="center">
+<tr><td width="25%"><strong>UL for .NET method name</strong></td><td width="15%"><strong>Example program name</strong></td><td><strong>Special features/notes</strong></td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/ACalibrateData.htm">ACalibrateData()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/AConvertData.htm">AConvertData()</a></td>
+<td>ULAI04<br>ULAI06</td>
+<td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/AConvertPreTrigData.htm">AConvertPreTrigData()</a></td><td>ULAI09<br>ULEV03*</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a><br><br><a href="../Function_Reference/Analog_IO_Functions_for_NET/AIn32.htm">AIn32()</a></td>
+<td>ULAI01<br>ULAI11<br>ULGT01</td>
+<td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AInScan()</a></td>
+<td>ULAI02<br>ULAI03<br>ULAI04<br>ULAI05<br>ULAI06<br>ULAI10<br>ULAI12<br>ULAI13<br>ULAI14<br>ULAI15<br>ULAIO01<br>ULEV02*<br>ULMM03</td><td><ul class="table"><li>Default mode</li><li>Background mode with manual data conversion</li><li>Continuous Background mode</li><li>ExtClock mode</li><li>ScaleData mode (ULAI15)</li><li>Various sampling mode options</li></ul></td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a></td>
+<td>ULAI10</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a></td>
+<td>ULAO01<br>ULAO03</td>
+<td>Demonstrates the difference between the DACUpdate.Immediate and DACUpdate.OnCommand D/A update modes. Board 0 must support DAC update mode settings.</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></td>
+<td>ULAO02<br>ULAO04<br>ULAIO01<br>ULEV04*</td><td><ul class="table"><li>concurrent AInScan() and AOutScan()</li><li>ScaleData mode (ULAO04)</li></ul></td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a></td>
+<td>ULAI08<br>ULAI09<br>ULEV03*<br>ULFI03<br>ULMM01</td>
+<td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a></td>
+<td>ULAI07<br>ULMM01</td><td>&nbsp;</td>
+</tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/C7266Config.htm">C7266Config()</a></td>
+<td>ULCT06</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/C8254Config.htm">C8254Config()</a></td>
+<td>ULCT01</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/C8536Config.htm">C8536Config()</a></td>
+<td>ULCT05</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/C8536Init.htm">C8536Init()</a></td>
+<td>ULCT05</td>
+<td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/C9513Config.htm">C9513Config()</a></td>
+<td>ULCT02<br>ULCT03</td>
+<td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/C9513Init.htm">C9513Init()</a></td>
+<td>ULCT02<br>ULCT03<br>ULCT04</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CConfigScan.htm">CConfigScan()</a></td>
+<td>CInScan02<br>CInScan03</td><td>Demonstrates how to scan a counter input channel in decrement mode, and then write the data to an array.<br>Board 0 must support counter scans.<br>For CInScan03, board 0 must support counter scans in encoder mode.</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CFreqIn.htm">CFreqIn()</a></td>
+<td>ULCT04</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a></td><td>ULCT01<br>
+ULCT02<br>ULCT05</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a><br><br><a href="../Function_Reference/Counter_Functions_for_NET/Cin64.htm">CIn64()</a></td><td>ULCT06<br>
+ULCT07</td><td>For ULCT07, board 0 must have an event counter.</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CInScan.htm">CInScan()</a></td><td>CInScan01<br>CInScan02<br>CInScan03</td><td>Demonstrates how to scan one or more counter input channels and then write the data to an array.<br>Board 0 must support counter scans. For CInScan03, board 0 must support counter scans in encoder mode.</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a></td><td>
+ULCT01<br>ULCT02<br>ULCT03<br>ULCT05</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a><br><br><a href="../Function_Reference/Counter_Functions_for_NET/CLoad64.htm">CLoad64()</a></td><td>
+ULCT06<br>ULCT07</td><td>For ULCT07, board 0 must have an event counter.</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/ConvertFile.htm">ConvertFile()</a></td>
+<td>ULLOG04</td><td>Demonstrates how to convert a binary log file to a .CSV or .TXT format.</td></tr>
+
+<tr><td><a href="../Function_Reference/Device-Discovery-NET/CreateDaqDevice.htm">CreateDaqDevice()</a></td>
+<td>DaqDevDiscovery01<br>DaqDevDiscovery02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CStatus.htm">CStatus()</a></td>
+<td>ULCT06</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a></td>
+<td>ULCT03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Configuration_Functions_for_NET/DACUpdate.htm">DacUpdate()</a></td>
+<td>ALAO03</td><td>Demonstrates the difference between <a href="../Function_Reference/Configuration_Functions_for_NET/DACUpdate.htm">BoardConfig.DACUpdate</a>.Immediate and BoardConfig.DACUpdate.OnCommand D/A update modes.<br>Board 0 must support DAC update mode settings.</td></tr>
+
+
+<tr><td><a href="../Function_Reference/Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a></td>
+<td>DaqInScan01<br>DaqInScan02<br>DaqInScan03<br>DaqSetTrigger01</td><td>Demonstrates how to synchronously scan analog, counter, and thermocouple input channels, and digital input ports. Board 0 must support synchronous input.</td></tr>
+
+<tr><td><a href="../Function_Reference/Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqOutScan()</a></td>
+<td>DaqOutScan01</td><td>Demonstrates how to synchronously write to an analog output channel and digital output port in the background. Board 0 must support synchronous output.</td></tr>
+
+<tr><td><a href="../Function_Reference/Synchronous_IO_Functions_for_NET/DaqSetSetpoints.htm">DaqSetSetpoints()</a></td>
+<td>DaqSetSetpoints01</td><td>Demonstrates how to configure and use setpoints, including how to add the setpoint status to the scan list and perform asynchronous reads of the setpoint status.<br>Board 0 must support DaqInScan().</td></tr>
+
+<tr><td><a href="../Function_Reference/Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqSetTrigger()</a></td>
+<td>DaqSetTrigger01</td><td>Demonstrates how to set up start and stop trigger events, and display input channel data.</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a></td>
+<td>ULDI02<br>ULDI05<br>ULDI06</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></td>
+<td>ULDO02<br>ULDO05</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a></td>
+<td>ULDI06</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></td>
+<td>ULDI01<br>ULDI02<br>ULDI03<br>ULDO01<br>ULDO02<br>ULDO05<br>ULEV01*<br>ULEV03*<br>ULEV04*</td><td>
+&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Revision_Control_Functions_for_NET/DeclareRevision.htm">DeclareRevision()</a></td><td>All examples</td><td>All example programs use this method</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a></td>
+<td>ULDI01<br>ULDI03<br>ULDI04<br>ULEV01*</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a></td><td>
+ULDI03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></td>
+<td>ULDO01<br>ULDO02<br>ULDO04<br>ULDO05<br>ULEV03*<br>ULEV04*</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a> <br>
+<a href="../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></td>
+<td>ULEV01*<br>ULEV02*<br>ULEV03*<br>ULEV04*</td><td><ul class="table">
+	<li>OnDataAvailable</li>
+	<li>OnEndOfInputScan</li>
+	<li>OnEndOfOutputScan</li>
+	<li>OnExternalInterrupt</li>
+	<li>OnPretrigger</li>
+	<li>OnScanError</li>
+</ul></td></tr>
+
+<tr><td><a href="../Function_Reference/Error_Handling_Functions_for_NET/ErrHandling.htm">ErrHandling()</a></td>
+<td>All examples</td><td>All example programs use this method</td></tr>
+
+<tr><td><a href="../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></td>
+<td>ULFI01<br>ULFI02</td><td>Demonstrates how to scan one or more A/D channels and store the samples in a disk file.</td></tr>
+
+<tr><td><a href="../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a></td>
+<td>ULFI01<br>ULFI02<br>ULFI03</td><td>Demonstrates how to stream data continuously to a streamer file until a trigger is received, then continue data streaming until the total number of samples minus the number of pretrigger samples is reached.</td></tr>
+
+<tr><td><a href="../Function_Reference/Streamer_Functions_for_NET/FileRead.htm">FileRead()</a></td>
+<td>ULFI02<br>ULFI03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></td>
+<td>ULFL01</td><td>Flashes the onboard LED for visual identification. Board 0 must have an external LED.</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/FromEngUnits.htm">FromEngUnits()</a></td>
+<td>ULAO01<br>ULAO03<br>ULAI07<br>ULAI14<br>ULEV04</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetAIInfo.htm">GetAIInfo()</a></td>
+<td>ULLOG02</td><td>Demonstrates how to retrieve analog input  data contained in a binary log file.</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/GetBoardName.htm">GetBoardName()</a></td>
+<td>ULGT03<br>ULGT04</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetCJCInfo.htm">GetCJCInfo()</a></td>
+<td>ULLOG02<br>ULLOG03</td><td>Demonstrates how to retrieve CJC temperature data contained in a binary log file.</td></tr>
+
+<tr><td><a href="../Function_Reference/Configuration_Functions_for_NET/GetDACStartup.htm">GetDACStartup()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Configuration_Functions_for_NET/GetDACUpdateMode.htm">GetDACUpdateMode()</a></td><td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Device-Discovery-NET/GetDaqDeviceInventory.htm">GetDaqDeviceInventory()</a></td>
+<td>DaqDevDiscovery01</td><td>Discovers DAQ devices and assigns board numbers to the detected devices.</td></tr>
+
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetDIOInfo.htm">GetDIOInfo()</a></td>
+<td>ULLOG02<br>ULLOG03</td><td>Demonstrates how to retrieve digital I/O port data contained in a binary log file.</td></tr>
+
+<tr><td><a href="../Function_Reference/Error_Handling_Functions_for_NET/GetErrMsg.htm">GetErrMsg()</a></td>
+<td>ULGT01</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetCJCInfo.htm">GetFileInfo()</a></td>
+<td>ULLOG02</td><td>Demonstrates how to retrieve the version level and byte size of a binary log file.</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetCJCInfo.htm">GetFileName()</a></td>
+<td>ULLOG01<br>ULLOG02<br>ULLOG03<br>ULLOG04</td><td>Demonstrates how to retrieve the name of a binary log file.</td></tr>
+
+<tr><td><a href="../Function_Reference/Device-Discovery-NET/GetNetDeviceDescriptor.htm">GetNetDeviceDescriptor()</a></td>
+<td>DaqDevDiscovery02</td><td>Discovers network DAQ devices and assigns board numbers to the detected devices.</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetPreferences.htm">GetPreferences()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Revision_Control_Functions_for_NET/GetRevision.htm">GetRevision()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/DataLogger_Functions_for_NET/GetSampleInfo.htm">GetSampleInfo()</a></td>
+<td>ULLOG02<br>ULLOG03</td><td>Demonstrates how to retrieve the sample interval, sample count, and the date and time of the first data point logged in a binary file.</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a></td>
+<td>ULAI03<br>ULAI04<br>ULAI05<br>ULAI06<br>ULAI09<br>ULAIO01<br>ULCT03<br>ULDI03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/GetTCValues.htm">GetTCValues()</a></td>
+<td>DaqInScan03</td><td>Demonstrates how to retrieve analog. thermocouple, and digital data from a synchronous scan operation. Board 0 must support synchronous input.</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/InByte.htm">InByte()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/InWord.htm">InWord()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td>MccDaq.MccBoard class properties:<a href="../Function_Reference/Configuration_Functions_for_NET/BoardConfig_property.htm">BoardConfig</a>, <a href="../CLASSES/cDIOConfig_Class.htm">cDIOConfig</a>, and <a href="../CLASSES/cExpansionConfig_Class.htm">cExpansionConfig</a></td><td>ULGT03<br>ULGT04</td><td>Use the MccBoard class properties to get configuration information for a board.</td></tr>
+
+<tr><td><a href="../Function_Reference/Memory_Board_Functions_for_NET/MemRead.htm">MemRead()</a></td>
+<td>ULMM01<br>ULMM02<br>ULMM03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Memory_Board_Functions_for_NET/MemReadPretrig.htm">MemReadPretrig()</a></td>
+<td>ULMM01</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Memory_Board_Functions_for_NET/MemReset.htm">MemReset()</a></td>
+<td>ULMM03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Memory_Board_Functions_for_NET/MemSetDTMode.htm">MemSetDTMode()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Memory_Board_Functions_for_NET/MemWrite.htm">MemWrite()</a></td>
+<td>ULMM02</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Miscellaneous_Functions_for_NET/OutByte.htm">OutByte()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/OutWord.htm">OutWord()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/DataLogger_Functions_for_NET/ReadAIChannels.htm">ReadAIChannels()</a><br>
+<a href="../Function_Reference/DataLogger_Functions_for_NET/ReadCJCChannels.htm">ReadCJCChannels()</a><br>
+<a href="../Function_Reference/DataLogger_Functions_for_NET/ReadDIOChannels.htm">ReadDIOChannels()</a><br>
+<a href="../Function_Reference/DataLogger_Functions_for_NET/ReadTimeTags.htm">ReadTimeTags()</a></td>
+<td>ULLOG03</td><td>Demonstrates how to retrieve analog input data, CJC data, DIO port data, and date/time values contained in a binary log file, and then store the data in separate arrays.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Miscellaneous_Functions_for_NET/RS485.htm">RS485()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Counter_Functions_for_NET/PulseOutStart.htm">PulseOutStart()</a><br><br>
+<a href="../Function_Reference/Counter_Functions_for_NET/PulseOutStop.htm">PulseOutStop()</a></td>
+<td>PulseOutStart01</td>
+<td>Demonstrates how to send a frequency output to a timer output channel. Board 0 must have a timer output.<br><br>You enter a frequency and a duty cycle within the timer's range.</td></tr>
+
+<tr><td><a href="../Function_Reference/Device-Discovery-NET/ReleaseDaqDevice.htm">ReleaseDaqDevice()</a></td>
+<td>DaqDevDiscovery01<br>DaqDevDiscovery02</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/ScaledWinArrayToBuf.htm">ScaledWinArrayToBuf()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/ScaledWinBufAlloc.htm">ScaledWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/ScaledWinBufToArray.htm">ScaledWinBufToArray()</a></td>
+<td>ULAI15</td><td>Demonstrates how to store scaled data in an array.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Configuration_Functions_for_NET/SetDACStartup.htm">SetDACStartup()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Configuration_Functions_for_NET/SetDACUpdateMode.htm">SetDACUpdateMode()</a></td><td>ULAO03</td><td>Demonstrates difference between <a href="../Function_Reference/Configuration_Functions_for_NET/DACUpdate.htm">BoardConfig.DACUpdate</a>.Immediate and BoardConfig.DACUpdate.OnCommand D/A update modes.<br>Board 0 must support DAC update mode settings.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/DataLogger_Functions_for_NET/SetPreferences.htm">SetPreferences()</a></td>
+<td>ULLOG03</td><td>Demonstrates how to store preference settings for time stamp data, analog data, and CJC temperature data.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></td>
+<td>ULAI14</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a></td>
+<td>ULAI03<br>ULAI04<br>ULAI05<br>ULAI06<br>ULAI09<br>ULAIO01<br>ULCT03<br>ULDI03<br>ULEV02*<br>ULEV03*<br>
+ULEV04</td><td>Concurrent AInScan() and AOutScan()</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a></td>
+<td>ULTI01</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></td>
+<td>ULTI02</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Counter_Functions_for_NET/TimerOutStart.htm">TimerOutStart()</a><br><br>
+<a href="../Function_Reference/Counter_Functions_for_NET/TimerOutStop.htm">TimerOutStop()</a></td>
+<td>TimerOutStart01</td>
+<td>Demonstrates how to send a frequency output to a timer output channel. Board 0 must have a timer output.<br><br>You enter a frequency within the timer's range.</td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/ToEngUnits.htm">ToEngUnits()</a><br><br><a href="../Function_Reference/Miscellaneous_Functions_for_NET/ToEngUnits32.htm">ToEngUnits32()</a></td>
+<td>ULAI01<br>ULAI07<br>ULAI11<br>ULEV02*<br>ULEV03*</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/VIn.htm">VIn()</a><br><br><a href="../Function_Reference/Analog_IO_Functions_for_NET/VIn32.htm">VIn32()</a></td>
+<td>VIn01</td><td>Demonstrates how to read an A/D input channel.</td></tr>
+
+<tr><td><a href="../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a></td>
+<td>VOut01</td><td>Demonstrates how to write to a D/A output channel.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinArrayToBuf.htm">WinArrayToBuf()</a></td><td>ULAIO01<br>ULAO02<br>ULEV04*</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc.htm">WinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc32.htm">WinBufAlloc32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>
+<br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc64.htm">WinBufAlloc64()</a>
+<br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc64Ex.htm">WinBufAlloc64Ex()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufFree.htm">WinBufFree()</a>
+<br><br><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufFreeEx.htm">WinBufFreeEx()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufToArray.htm">WinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufToArray32.htm">WinBufToArray32()</a></td><td>ULAI02<br>ULAI03<br>ULAI04<br>ULAI05<br>ULAI06<br>ULAI08<br>ULAI09<br>ULAI010<br>ULAI012<br>ULAI013<br>ULAI014<br>ULAIO01<br>ULAO02<br>ULCT03*<br>ULDI03<br>ULEV02*<br>ULEV03*<br>ULEV04*</td><td>ULEV04 features WinBufAlloc() and WinBufFree() only</td></tr>
+
+<tr><td><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc32.htm">WinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a></td><td>CInScan01<br>CInScan02</td><td>Demonstrates how to allocate a Windows global memory buffer for use with 32-bit or 64-bit scan functions.</td></tr>
+
+<tr><td><a href="../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc32.htm">WinBufToArray32()</a></td>
+<td>CInScan01<br>CInScan02</td>
+<td>Demonstrates how to copy 32-bit data from a Windows global memory buffer into an array.</td></tr>
+
+<tr>
+<td colspan="3">* Example programs <em>ULEV01, ULEV02, ULEV03 and ULEV04</em> are not available for the C Console. ULEV04 is only available for Visual Basic for Windows.</td></tr>
+
+</table>
+
+</body>
+
+</html>

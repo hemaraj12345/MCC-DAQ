@@ -1,0 +1,254 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CIO-DAS08 Series, PCI-DAS08, and PC104-DAS08</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CIO-DAS08 Series, PCI-DAS08, and PC104-DAS08</h1>
+<p>The CIO-DAS08 Series includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DAS08</li>	
+	<li>CIO-DAS08-AOH</li>	
+	<li>CIO-DAS08-AOL</li>	
+	<li>CIO-DAS08-AOM</li>	
+	<li>CIO-DAS08-PGH</li>	
+	<li>CIO-DAS08-PGL</li>	
+	<li>CIO-DAS08-PGM</li>
+</ul>
+
+<p>This topic also includes the following hardware:</p>
+
+<ul>	
+	<li>PCI-DAS08</li>	
+	<li>PC104-DAS08</li>
+</ul>
+
+<p>The CIO-DAS08 Series, PCI-DAS08, and PC104-DAS08 support the following UL and UL for .NET features.</p>
+
+
+<!-- Analog input ==========================================================-->
+<h2>Analog input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, 
+ <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, 
+ <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p><strong>Options</strong></p>
+
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, SINGLEIO, EXTTRIGGER</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">7</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">From 63 up to 50000 (refer to the <a href="AI-hardware.htm">Analog Input Hardware</a> topic regarding SINGLEIO scans).</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">The CIO-DAS08, PCI-DAS08, and PC104-DAS08 boards do not have programmable gain, so the Range argument to analog input functions is ignored. However, the following are valid ranges for switch settings on these boards, and can also be used with <a href="../../Function_Reference/Miscellaneous_Functions/cbToEngUnits.htm">cbToEngUnits()</a>/<a  href="../../Function_Reference/Miscellaneous_Functions_for_NET/ToEngUnits.htm">ToEngUnits()</a>.</p>
+
+<p class="indent1">PCI-DAS08:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td></tr>
+</table>
+</div>
+<p class="indent1">CIO-DAS08 and PC104-DAS08:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">The CIO-DAS08-PGH and CIO-DAS08-AOH support the following programmable ranges:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI1VOLTS (0 to 1 volts)</td></tr>
+<tr><td>BIP1VOLTS (&plusmn;1 volts)</td><td>UNIPT1VOLTS (0 to 0.1 volts)</td></tr>
+<tr><td>BIPPT5VOLTS (&plusmn;0.5 volts)</td><td>UNIPT01VOLTS (0 to 0.01 volts)</td></tr>
+<tr><td>BIPPT1VOLTS (&plusmn;0.1 volts)</td></tr>
+<tr><td>BIP1PT05VOLTS (&plusmn;0.05 volts)</td></tr>
+<tr><td>BIP1PT01VOLTS (&plusmn;0.01 volts)</td></tr>
+<tr><td>BIP1PT005VOLTS (&plusmn;0.005 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">The CIO-DAS08-PGL and CIO-DAS08-AOL support the following programmable ranges:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volts)</td><td>UNI1PT25VOLTS (0 to 1.25 volts)</td></tr>
+<tr><td>BIPPT625VOLTS (&plusmn;0.625 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">The CIO-DAS08-PGM and CIO-DAS08-AOM support the following programmable ranges:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI1VOLTS (0 to 1 volts)</td></tr>
+<tr><td>BIPPT5VOLTS (&plusmn;0.5 volts)</td><td>UNIPT1VOLTS (0 to 0.1 volts)</td></tr>
+<tr><td>BIPPT1VOLTS (&plusmn;0.1 volts)</td><td>UNIPT01VOLTS (0 to 0.01 volts)</td></tr>
+<tr><td>BIPPT05VOLTS (&plusmn;0.05 volts)</td></tr>
+</table>
+</div>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog output (CIO-DAS08-AOH, CIO-DAS08-AOL, and CIO-DAS08-AOM only)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a> 
+</p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">SIMULTANEOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 max</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2 max</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored - not programmable; fixed at one of eight switch-selectable  ranges:</p>
+
+<div class="tblnoborder"> 
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+<tr><td>BIP1PT67VOLTS (&plusmn;1.67 volts)</td><td>UNI1PT67VOLTS (0 to 1.67 volts)</td></tr>
+</table>
+</div>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p>Functions</p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">CIO-DAS08 and CIO-DAS08-AOH, -AOL, and -AOM also support:</p>
+<p class="indent2">UL: 
+<a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a> for FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p class="indent2">UL for .NET:
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a> for FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT</p>
+<p class="indent1">CIO-DAS08 and CIO-DAS08-AOH, -AOL, and -AOM also support these digital ports:</p>
+<p class="indent2">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 15 using <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a> 
+ or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p class="indent1">0 to 7 using <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a> 
+ or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a> 
+ </p>
+
+<p class="indent1">CIO-DAS08 and CIO-DAS08-AOH, -AOL, and -AOM also support these values:</p>
+<p class="indent2">0 to 255 using FIRSTPORTA or FIRSTPORTB</p>
+<p class="indent2">0 to 15 using FIRSTPORTCL or FIRSTPORTCH</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 3 using <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a> 
+ or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">0 to 2 using <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a> 
+ or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a></p>
+
+<p class="indent1">CIO-DAS08 and CIO-DAS08-AOH, -AOL, and -AOM also support these values:</p>
+<p class="indent2">0 to 23 using FIRSTPORTA</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC8254Config.htm">cbC8254Config()</a>, 
+ <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, 
+ <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C8254Config.htm">C8254Config()</a>, 
+ <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, 
+ <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1 to 3</p>
+
+<p>Config</p>
+<p class="indent1">HIGHONLASTCOUNT, ONESHOT, RATEGENERATOR, SQUAREWAVE, SOFTWARESTROBE, HARDWARESTROBE</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit 
+ values using a signed integer data type</a> for information on 16-bit 
+ values using unsigned integers.)</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Pacing analog input</h5>
+<p class="indent1">Hardware pacing, external or internal clock supported.</p>
+
+<p class="indent1">Before using the <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> function or the <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> method for timed analog input with a CIO-DAS08 or PC104-DAS08 series board, the output of counter 1 must be wired to the Interrupt input.</p>
+
+<p class="indent1">If you have a CIO-DAS08 board revision 3 or higher, a jumper is provided on the board to accomplish this. An interrupt level must have been selected in InstaCal 
+ and the CB.CFG file saved.</p>
+
+<h5>Triggering and gating</h5>
+<p class="indent1">Polled digital input triggering (TTL) supported. Refer to <a href="AI-hardware.htm#Trigger support">Trigger support</a> in the Analog Input Hardware topic for more information.</p>
+
+<p class="indent1">Use pin 25 as the trigger input.</p>
+
+<h5>Pacing analog output</h5>
+<p class="indent1">Software pacing only</p>
+
+<h5>Digital output</h5>
+<p class="indent1">Since the channel settings and DOut bits share a register, attempting to change the digital output value during an analog input scan may result in no change or unexpected values in digital output ports.</p>
+
+</body>
+
+</html>

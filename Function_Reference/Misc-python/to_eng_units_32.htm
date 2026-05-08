@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>to_eng_units_32()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>to_eng_units_32()</h1>
+<p>Converts an integer count value to an equivalent double precision voltage (or current) value.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1 code1">to_eng_units_32(board_num, ul_range, data_value)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>ul_range (<a href="../../Enumerations/py.ULRange.htm">ULRange</a>)</em></p>
+<p class="indent2">Voltage (or current) range to use for the conversion to engineering units. When using this function to obtain engineering units from a value received from an A/D board, keep in mind that some A/D boards have programmable voltage ranges, and others set the voltage range via switches on the board. In either case, the desired range must be passed to this function; refer to board-specific information for a list of the supported A/D ranges of each board.</p>
+
+<p class="indent1"><em>data_value (int)</em></p>
+<p class="indent2">An integer count value (typically, one returned from an A/D board).</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>The engineering units value equivalent to data_value (float).</li>		
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li>This function is typically used to obtain a voltage (or current) value from data received from an A/D with functions such as <a href="../AI-python/a_in_32.htm">a_in_32()</a>.</li>
+
+	<li>This function should be used for devices with a resolution of 20-bits or more.</li>
+	<li class="none">The default resolution of this function is 32 bits, so if the device referenced by board_num has neither analog input nor analog output, the result will be a 32-bit conversion.</li>
+	<li class="none">If the device referenced by board_num has both analog input and analog output, the resolution and transfer function of the A/D converter on the device is used.</li>
+	
+</ul>
+
+</body>
+</html>

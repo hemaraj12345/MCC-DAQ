@@ -1,0 +1,55 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Device Discovery with the UL for .NET</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Device Discovery with the UL for .NET</h1>
+
+<!-- Functions ============================================================================-->
+<h4>Detecting and creating devices</h4>
+
+<p>The DaqDeviceManager class includes members for detecting and creating USB, Bluetooth, and Ethernet devices within the Universal Library without running InstaCal.</p>
+
+<ul>	
+	<li><a href="../../Function_Reference/Device-Discovery-NET/GetDaqDeviceInventory.htm">GetDaqDeviceInventory()</a> &ndash; Detects USB, Bluetooth, and Ethernet DAQ devices, and returns device descriptors of the detected devices.</li>
+
+	<li><a href="../../Function_Reference/Device-Discovery-NET/GetNetDeviceDescriptor.htm">GetNetDeviceDescriptor()</a> &ndash; Returns the DAQ device descriptor at the specified IP address or host name.</li>
+
+	<li><a href="../../Function_Reference/Device-Discovery-NET/CreateDaqDevice.htm">CreateDaqDevice()</a>
+	 &ndash; Creates a device object within the Universal Library for the DAQ device specified by the descriptor, and assigns the specified board number to the DAQ device.</li>
+
+		<li><a href="../../Function_Reference/Device-Discovery-NET/GetBoardNumber.htm">GetBoardNumber()</a> &ndash; Returns the board number of a DAQ device.</li>
+
+	<li><a href="../../Function_Reference/Device-Discovery-NET/IgnoreInstaCal.htm">IgnoreInstaCal()</a> &ndash; Prevents the Universal Library from automatically adding a DAQ device that has been stored in the cb.cfg file by InstaCal.</li>
+
+	<li><a href="../../Function_Reference/Device-Discovery-NET/ReleaseDaqDevice.htm">ReleaseDaqDevice()</a> &ndash; Removes the specified DAQ device from the Universal Library, and releases all resources associated with that device.</li>
+</ul>
+
+<!-- Configuration functions ========================================================-->	
+<h4>Retrieving and setting device configuration options</h4>
+
+<p>The <a href="../../CLASSES/cBoardConfig_Class.htm">cBoardConfig Class</a> contains members for retrieving and setting board-level configuration. You access the methods in this class using the <a href="../../Function_Reference/Configuration_Functions_for_NET/BoardConfig_property.htm">BoardConfig property</a>. Before calling any configuration method, you must first create an instance of an MccBoard object. If the default configuration is not adequate for your application, and you aren't using InstaCal for board configuration, then you'll need to use these features to change the configuration.</p>
+
+<!-- Example programs ======================================================-->
+<h4>Example programs</h4>
+<p>The following example programs demonstrate how to detect USB, Bluetooth or Ethernet devices:</p>
+<ul>
+	<li>DaqDevDiscovery01 &ndash; discovers DAQ devices, and assigns board numbers to the detected devices.</li>
+	<li>DaqDevDiscovery02 &ndash; discovers network DAQ devices, and assigns board numbers to the detected devices. This example allows specification of parameters to allow detection on a different subnet than the host.</li>
+</ul>
+<p>Universal Library example programs are installed by default when you install the UL software.</p>
+
+
+
+</body>
+</html>

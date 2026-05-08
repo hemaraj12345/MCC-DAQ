@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>c_in_scan</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>c_in_scan()</h1>
+<p>Scans a range of counter channels, and stores the samples in an array.</p>
+
+<h2>Prototype</h2>
+<p class="indent1 code1">c_in_scan(board_num, first_ctr, last_ctr, count, rate, memhandle, options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>first_ctr (int)</em></p>
+<p class="indent2">First counter channel of the scan. This parameter is zero-based, 
+ so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent1"><em>last_ctr</em></p>
+<p class="indent2">Last counter channel of the scan. This parameter is zero-based, 
+ so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent2">TThe maximum allowable channel for both first_ctr and last_ctr depends on how many scan counters are available on the device in use.</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">The total number of counter samples to collect. If more than one channel is being sampled then the number of samples collected per channel is equal to count / (last_ctr &ndash; first_ctr + 1)</p>
+
+<p class="indent1"><em>rate (int)</em></p>
+<p class="indent2">The rate at which samples are taken in samples per second. The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">The handle for the Windows buffer to store data. This buffer must have been previously allocated with <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a>.</p>
+
+<p class="indent1"><em>options (<a href="../../Enumerations/py.ScanOptions.htm">ScanOptions</a>)</em></p>
+<p class="indent2">Flags that control various options. May contain any combination of non-contradictory choices in the &quot;<a href="#Options">options parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+	<li>The actual rate set, which may be different from the requested rate because of pacer limitations. (int)</li>
+</ul>
+
+<!-- Options parameter values =========================================================-->
+<h3><a name="options">options parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options parameter values">
+
+<tr><td width="20%">BACKGROUND</td><td>When the BACKGROUND option is used, control returns immediately to the next line in your program and the data collection from the counters into the buffer continues in the background. If the BACKGROUND option is not used, the c_inScan() function does not return to your program until all of the requested data has been collected and returned to the buffer.<br><br>Use <a href="../Misc-python/get_status.htm">get_status()</a> with CTRUNCTION to check on the status of the background operation. Use <a href="../Misc-python/stop_background.htm">stop_background()</a> with CTRFUNCTION to terminate the background process before it has completed. Execute <a href="../Misc-python/stop_background.htm">stop_background()</a> after normal termination of all background functions in order to clear variables and flags.</td></tr>
+
+<tr><td>BLOCKIO</td><td>A/D transfers are handled in blocks (by REP-INSW for example). BLOCKIO is not recommended for slow acquisition rates. If the rate of acquisition is very slow (for example less than 200 Hz) BLOCKIO may not be the best transfer mode, as the operation status is not available until one packet of data is collected (typically 512 samples). For example, when acquiring 100 samples at 100 Hz using BLOCKIO, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is by using <a href="../Misc-python/stop_background.htm">stop_background()</a> with CTRFUNCTION. Normally, you should use this option with BACKGROUND so that your program regains control.</td></tr>
+
+<tr><td>CTR16BIT</td><td>Sets the counter resolution to 16-bits. When using devices that return data in a 16-bit format, create the buffer using <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a>.</td></tr>
+
+<tr><td>CTR32BIT</td><td>Sets the counter resolution to 32-bits. When using devices that return data in a 32-bit format, create the buffer using <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a>.</td></tr>
+
+<tr><td>CTR48BIT</td><td>Sets the counter resolution to 48-bits. When using devices that return data in a 64-bit format, create the buffer using <a href="../Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a>.</td></tr>
+
+<tr><td>CTR64BIT</td><td>Sets the counter resolution to 64-bits. When using devices that return data in a 64-bit format, create the buffer using <a href="../Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a>.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is specified, conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal; refer to board-specific information. When this option is used the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>If this option is specified, sampling does not begin until the trigger condition is met. You can set the trigger condition to rising edge, falling edge, or the level of the digital trigger input with the <a href="../Config-python/set_trigger.htm">set_trigger()</a>; refer to board-specific information.</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>NOCLEAR</td><td>Disables the clearing of counters when the scan starts.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event (described below). The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until <a href="../Misc-python/stop_background.htm">stop_background()</a> is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count (retrigCount). Use the <a href="../Config-python/set_config.htm">set_config()</a> ConfigItem option BICTRTRIGCOUNT to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the count parameter, the trigger count is set to the value of the count parameter.
+<br><br>Specify the CONTINUOUS option with the trigger count set to zero to fill the buffer with <em>count</em> samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>SINGLEIO</td><td>A/D data is transferred to memory one sample at a time. Rates attainable using SINGLEIO are PC-dependent and generally less than 4 kHz.</td></tr>
+
+</table>
+
+</body>
+</html>

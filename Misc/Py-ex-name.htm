@@ -1,0 +1,347 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Python examples sorted by program name</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Python example programs sorted by program name</h1>
+
+<p>The tables below list example programs sorted by the program name. It includes the featured function calls, notes, and other functions included in the example program.</p>
+
+<h2>User-interface-based example programs</h2>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="100%" align="center">
+<tr><td width="20%"><strong>Python example program</strong></td><td width="20%"><strong>Featured function</strong></td><td width="30%"><strong>Notes</strong></td><td><strong>Other functions included</strong></td></tr>
+
+<tr><td>CInScan01</td><td><a href="../Function_Reference/Ctr-python/c_in_scan.htm">c_in_scan</a></td>
+<td>Scans a range of counter input channels, and writes the data to an array.<br><br>
+Board 0 must support counter scans.</td><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a></td></tr>
+
+<tr><td>CInScan02</td><td>
+<a href="../Function_Reference/Ctr-python/c_in_scan.htm">c_in_scan</a><br><br><a href="../Function_Reference/Ctr-python/c_config_scan.htm">c_config_scan()</a></td>
+<td>Scans a counter input channel in decrement mode, and writes the data to an array.<br><br>
+Board 0 must support counter scans.</td>
+<td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a></td></tr>
+
+<tr><td>CInScan03</td><td>
+<a href="../Function_Reference/Ctr-python/c_in_scan.htm">c_in_scan</a><br><br>
+<a href="../Function_Reference/Ctr-python/c_config_scan.htm">c_config_scan()</a></td>
+<td>Scans a counter input in encoder mode, and writes the sample data to an array. This example displays counts from encoder as phase A, phase B, and totalizes the index on Z.<br><br>
+Board 0 must support counter scans in encoder mode.</td><td><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a></td></tr>
+
+<tr><td>DaqInScan01</td><td>
+<a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a></td>
+<td>Synchronously scans analog input channels, digital input ports, and counter input channels in the  foreground.<br><br>Board 0 must support synchronous input.</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+<tr><td>DaqInScan02</td><td>
+<a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a></td>
+<td>Synchronously scans analog input channels, digital input ports, and counter input channels in the  background.<br><br>Board 0 must support synchronous input.</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a><br><br>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a></td></tr>
+
+<tr><td>DaqInScan03</td><td>
+<a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a><br><br><a href="../Function_Reference/Misc-python/get_tc_values.htm">get_tc_values()</a></td>
+<td>Synchronously scans analog input channels, digital input ports, and thermocouple input channels in the foreground.<br><br>Board 0 must support synchronous input.</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+
+<tr><td>DaqDevDiscovery01</td><td><a href="../Function_Reference/DevDiscovery-python/get_daq_device_inventory.htm">get_daq_device_inventory()</a></td>
+<td>Discovers DAQ devices and assigns board numbers to the detected devices.</td><td><a href="../Function_Reference/DevDiscovery-python/create_daq_device.htm">create_daq_device()</a><br><br><a href="../Function_Reference/DevDiscovery-python/release_daq_device.htm">release_daq_device()</a></td></tr>
+
+<tr><td>DaqDevDiscovery02</td><td><a href="../Function_Reference/DevDiscovery-python/get_net_device_descriptor.htm">get_net_device_descriptor()</a></td>
+<td>Discovers network DAQ devices and assigns board numbers to the detected devices.</td><td><a href="../Function_Reference/DevDiscovery-python/create_daq_device.htm">create_daq_device()</a><br><br><a href="../Function_Reference/DevDiscovery-python/release_daq_device.htm">release_daq_device()</a></td></tr>
+
+
+<tr><td>DaqOutScan01</td><td><a href="../Function_Reference/SyncIO-python/daq_out_scan.htm">daq_out_scan()</a>
+</td>
+<td>Synchronously writes to an analog output channel and a digital output port in the background.<br><br>Board 0 must support synchronous output.</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+<tr><td>DaqSetSetpoint01</td><td><a href="../Function_Reference/SyncIO-python/daq_set_setpoints.htm">daq_set_setpoints()</a></td><td>Configures setpoints, adds the setpoint status to the scan list, and performs asynchronous reads of the setpoint status.<br><br>Board 0 must support daq_in_scan().</td><td>
+<a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a><br><br>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a><br><br>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a></td></tr>
+
+<tr><td>DaqSetTrigger01</td><td>
+<a href="../Function_Reference/SyncIO-python/daq_set_trigger.htm">daq_set_trigger()</a></td>
+<td>Configures start and stop triggers. These triggers are used to initiate and terminate A/D conversion using daq_in_scan() with the EXTTRIGGER option selected.<br><br>Board 0 must support synchronous output.</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a><br><br>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a></td></tr>
+
+<tr><td>PulseOutStart01</td><td>
+<a href="../Function_Reference/Ctr-python/pulse_out_start.htm">pulse_out_start()</a><br><a href="../Function_Reference/Ctr-python/pulse_out_stop.htm">pulse_out_stop()</a></td><td>Sends a frequency output to an output timer channel. Board 0 must have a timer output.<br><br>You enter a frequency and a duty cycle within the timer range.</td><td>&nbsp;</td></tr>
+
+<tr><td>TimerOutStart01</td><td>
+<a href="../Function_Reference/Ctr-python/timer_out_start.htm">timer_out_start()</a><br><br><a href="../Function_Reference/Ctr-python/timer_out_stop.htm">timer_out_stop()</a></td><td>Sends a frequency output to an output timer channel. Board 0 must have a timer output.<br><br>You enter a frequency within the timer range.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULAI01</td><td>
+<a href="../Function_Reference/AI-python/a_in.htm">a_in()</a><br><br><a href="../Function_Reference/AI-python/a_in_32.htm">a_in_32()</a></td><td>
+&nbsp;</td><td>
+<a href="../Function_Reference/Misc-python/to_eng_units.htm">to_eng_units()</a><br><br><a href="../Function_Reference/Misc-python/to_eng_units_32.htm">to_eng_units_32()</a></td></tr>
+
+<tr><td>ULAI02</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>FOREGROUND mode</td><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI03</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>BACKGROUND mode</td><td>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+
+<tr><td>ULAI06</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>CONTINUOUS, BACKGROUND mode</td><td>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI07</td><td><a href="../Function_Reference/AI-python/a_trig.htm">a_trig()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/Misc-python/from_eng_units.htm">from_eng_units()</a></td></tr>
+
+<tr><td>ULAI08</td><td><a href="../Function_Reference/AI-python/a_pretrig.htm">a_pretrig()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI10</td><td><a href="../Function_Reference/AI-python/a_load_queue.htm">a_load_queue()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI12</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>EXTCLOCK  mode</td><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI13</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>
+Various sampling mode options</td>
+<td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI14</td><td><a href="../Function_Reference/Config-python/set_trigger.htm">set_trigger()</a></td>
+<td>EXTTRIGGER mode</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a><br><br><a href="../Function_Reference/Misc-python/from_eng_units.htm">from_eng_units()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAI15</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>SCALEDATA mode<br><br>Scans a range of A/D input channels, and stores the scaled data in an array.</td>
+<td><a href="../Function_Reference/Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/scaled_win_buf_to_array.htm">scaled_win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a></td></tr>
+
+<tr><td>ULAIO01</td><td>
+<a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a><br><br><a href="../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a></td>
+<td>concurrent analog input and output scans</td><td>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_array_to_buf.htm">win_array_to_buf()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULAO01</td><td><a href="../Function_Reference/AI-python/a_out.htm">a_out()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/Misc-python/from_eng_units.htm">from_eng_units()</a></td>
+</tr>
+
+<tr><td>ULAO02</td><td><a href="../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a>
+</td></tr>
+
+<tr><td>ULAO04</td><td>
+<a href="../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a></td>
+<td>SCALEDATA mode<br><br>Synchronously writes to analog channels in the background.</td>
+<td>&nbsp;</td>
+</tr>
+
+<tr><td>ULCT07</td><td>
+<a href="../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()</a><br><br>
+<a href="../Function_Reference/Ctr-python/c_load_64.htm">c_load_64()</a><br><br>
+<a href="../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a><br><br>
+<a href="../Function_Reference/Ctr-python/c_in_64.htm">c_in_64()</a></td>
+<td>Board 0 must have an event counter.</td>
+<td>&nbsp;</td></tr>
+
+<tr><td>ULDI01</td><td>
+<a href="../Function_Reference/DIO-python/d_in.htm">d_in()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+<tr><td>ULDI02</td><td>
+<a href="../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+<tr><td>ULDI03</td><td>
+<a href="../Function_Reference/DIO-python/d_in_scan.htm">d_in_scan()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a><br><br>
+<a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a><br><br>
+<a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_64.htm">win_buf_to_array_64()</a></td></tr>
+
+<tr><td>ULDI06</td><td><a href="../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a></td></tr>
+
+<tr><td>ULDO01</td><td><a href="../Function_Reference/DIO-python/d_out.htm">d_out()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+<tr><td>ULDO02</td><td><a href="../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/DIO-python/d_out.htm">d_out()</a><br>
+<a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td></tr>
+
+<tr><td>ULFL01</td><td><a href="../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></td>
+<td>Board 0 must have an external LED.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULGT03</td><td><a href="../Function_Reference/Config-python/get_config.htm">get_config()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/Misc-python/get_board_name.htm">get_board_name()</a></td></tr>
+
+<tr><td>ULGT04</td><td><a href="../Function_Reference/Misc-python/get_board_name.htm">get_board_name()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/Config-python/get_config.htm">get_config()</a></td></tr>
+
+<tr><td>ULTI01</td><td><a href="../Function_Reference/TempIn-python/t_in.htm">t_in()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/Config-python/get_config.htm">get_config()</a></td></tr>
+
+<tr><td>ULTI02</td><td><a href="../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a></td>
+<td>&nbsp;</td><td><a href="../Function_Reference/Config-python/get_config.htm">get_config()</a></td></tr>
+
+<tr><td>VIn01</td><td><a href="../Function_Reference/AI-python/v_in.htm">v_in()</a></td>
+<td>Reads an A/D input channel.</td><td>&nbsp;</td></tr>
+
+<tr><td>VOut01</td><td>
+<a href="../Function_Reference/AI-python/v_out.htm">v_out()</a></td>
+<td>Writes to a D/A output channel.</td><td>&nbsp;</td></tr>
+
+</table>
+
+<!-- Console programs ====================================================================================-->
+<h2>Console-based example programs</h2>
+
+<table class="bordered" width="100%" align="center">
+<tr><td width="20%"><strong>Python example program</strong></td><td width="20%"><strong>Featured function</strong></td><td width="30%"><strong>Notes</strong></td><td><strong>Other functions included</strong></td></tr>
+
+<tr><td>a_in.py</td><td><a href="../Function_Reference/AI-python/a_in.htm">a_in()</a></td>
+<td>Returns a single analog input value in counts and converts the data to voltage.</td><td>&nbsp;</td></tr>
+
+<tr><td>v_in.py</td><td><a href="../Function_Reference/AI-python/v_in.htm">v_in()</a></td>
+<td>Returns a single analog input value in voltage.</td><td>&nbsp;</td></tr>
+
+<tr><td>a_in_scan_foreground.py</td><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>Runs an analog input scan in the foreground at a slow rate and shows the last 10 samples per channel in the buffer on the console.</td><td>&nbsp;</td></tr>
+
+<tr><td>a_in_scan_background.py</td><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>Runs an analog input scan in the background at a slow rate and shows some of the samples in the buffer on the console.</td><td>&nbsp;</td></tr>
+
+<tr><td>a_in_scan_file.py</td><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>Runs an analog input scan using a circular buffer and writes the data to a file.</td><td>&nbsp;</td></tr>
+
+<tr><td>v_out.py</td><td>&nbsp;<a href="../Function_Reference/AI-python/v_out.htm">a_in()</a></td>
+<td>Outputs a single analog output voltage value.</td><td>&nbsp;</td></tr>
+
+<tr><td>a_out_scan.py</td><td><a href="../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a></td>
+<td>Performs an analog output scan; a slow sine wave from one analog output channel will be demonstrated.</td><td>&nbsp;</td></tr>
+
+<tr><td>digital_in.py</td><td><a href="../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a><br><br><a href="../Function_Reference/DIO-python/d_in.htm">d_in()</a></td>
+<td>Acquires data from a single digital bit as well as from a digital input port.</td><td>&nbsp;</td></tr>
+
+<tr><td>digital_out.py</td><td><a href="../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a><br><br><a href="../Function_Reference/DIO-python/d_out.htm">d_out()</a></td>
+<td>Updates a single digital bit as well as a digital output port.</td><td>&nbsp;</td></tr>
+
+<tr><td>c_in.py</td><td><a href="../Function_Reference/Ctr-python/c_in.htm">c_in()</a></td>
+<td>Reads events from a counter.</td><td>&nbsp;</td></tr>
+
+<tr><td>timer_out.py</td><td><a href="../Function_Reference/Ctr-python/timer_out_start.htm">timer_out_start()</a></td>
+<td>Performs a timer output operation.</td><td>&nbsp;</td></tr>
+
+<tr><td>pulse_out.py</td><td><a href="../Function_Reference/Ctr-python/pulse_out_start.htm">pulse_out_start()</a></td>
+<td>Performs a pulse output operation.</td><td>&nbsp;</td></tr>
+
+<tr><td>thermocouple.py</td><td><a href="../Function_Reference/TempIn-python/t_in.htm">t_in()</a></td>
+<td>Sets up and configures device-specific properties for our thermocouple products and read analog input data as temperature.</td><td>&nbsp;</td></tr>
+
+<tr><td>usb_2408_2416.py</td><td><a href="../Function_Reference/TempIn-python/t_in.htm">t_in()</a></td>
+<td>Sets up and configures device-specific properties to perform analog input operations on the USB-2408 and USB-2416 devices.</td><td>&nbsp;</td></tr>
+
+<tr><td>daq_in_scan_USB-1800.py</td><td><a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a></td>
+<td>Sets up and configures device-specific properties to perform a DaqInScan operation on the USB-1808 and USB-1808X devices</td><td>&nbsp;</td></tr>
+</table>
+
+</body>
+</html>

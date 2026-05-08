@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbScaledWinBufAlloc()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbScaledWinBufAlloc()</h1>
+
+<p>Allocates a Windows global memory buffer large enough to hold scaled data obtained from scan operations in which the SCALEDATA scan option is selected, and returns a memory handle for it.</p>
+
+<p>The buffer is used by devices that support scanning of scaled data, for example devices that call cbAOutScan() using the SCALEDATA option. See hardware-specific information to determine if the device supports scaled data.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbScaledWinBufAlloc(int NumPoints);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbScaledWinBufAlloc(ByVal NumPoints&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>NumPoints</em></p>
+<p class="indent2">The size of the buffer to allocate. Specifies the number of double precision values (8-byte or 64-bit) that the buffer will hold.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>0 if the buffer could not be allocated, or a non-zero integer handle to the buffer.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>
+<li>This function is used in conjunction with the SCALEDATA scan option and <a href="cbScaledWinBufToArray.htm">cbScaledWinBufToArray()</a> or <a href="cbScaledWinArrayToBuf.htm">cbScaledWinArrayToBuf().</a></li>
+
+<li>Unlike most other functions in the library, this function does not return an error code. It returns a Windows global memory handle which can then be passed to the scan functions in the library. If an error occurs, the handle will come back as 0 to indicate that the buffer was not allocated.</li></ul>
+
+</body>
+</html>

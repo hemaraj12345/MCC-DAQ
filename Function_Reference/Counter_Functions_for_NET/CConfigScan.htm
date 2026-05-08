@@ -1,0 +1,264 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>CConfigScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)=======================================================-->
+<body>
+<h1>CConfigScan()</h1>
+
+<p>Configures a counter channel. This method only works with counter boards that have counter scan capability.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCConfigScan()">CConfigScan</a>(ByVal counterNum As Integer, ByVal mode As <a href="javascript:void(0)" onclick="countermodePopup()">MccDaq.CounterMode</a>, ByVal debounceTime As <a href="javascript:void(0)" onclick="counterdebouncetimePopup()">MccDaq.CounterDebounceTime</a>, ByVal debounceMode As <a href="javascript:void(0)" onclick="counterdebouncemodePopup()">MccDaq.CounterDebounceMode</a>, ByVal edgeDetection As <a href="javascript:void(0)" onclick="counteredgedetectionPopup()">MccDaq.CounterEdgeDetection</a>, ByVal tickSize As <a href="javascript:void(0)" onclick="counterticksizePopup()">MccDaq.CounterTickSize</a>, ByVal mapCounter As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br>
+<p class="code">Public Function CConfigScan(ByVal counterNum As Integer, ByVal mode As MccDaq.CounterMode, ByVal debounceTime As MccDaq.CounterDebounceTime, ByVal debounceMode As MccDaq.CounterDebounceMode, ByVal edgeDetection As MccDaq.CounterEdgeDetection, ByVal tickSize As Integer, ByVal mapCounter As Integer) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CConfigScan(int counterNum, <a href="javascript:void(0)" onclick="countermodePopup()">MccDaq.CounterMode</a> mode, <a href="javascript:void(0)" onclick="counterdebouncetimePopup()">MccDaq.CounterDebounceTime</a> debounceTime, <a href="javascript:void(0)" onclick="counterdebouncemodePopup()">MccDaq.CounterDebounceMode</a> debounceMode, <a href="javascript:void(0)" onclick="counteredgedetectionPopup()">MccDaq.CounterEdgeDetection</a> edgeDetection, <a href="javascript:void(0)" onclick="counterticksizePopup()">MccDaq.CounterTickSize</a> tickSize, int mapCounter)</p>
+<br>
+<p class="code">public MccDaq.ErrorInfo CConfigScan(int counterNum, MccDaq.CounterMode mode, MccDaq.CounterDebounceTime debounceTime, MccDaq.CounterDebounceMode debounceMode, MccDaq.CounterEdgeDetection edgeDetection, int tickSize, int mapCounter)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>counterNum</em></p>
+<p class="indent2">The counter number to configure. This parameter is zero-based, so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent1"><em>mode</em></p>
+<p class="indent2">Bit fields that control various options. All of the mode settings are <a href="javascript:void(0)" onclick="countermodePopup()">MccDaq.CounterMode</a> enumerated constants. Set it to one of the constants in the &quot;<a href="#mode">mode parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>debounceTime</em></p>
+<p class="indent2">Used to bypass the debounce mode, or to set a channel's comparator output to one of 16 debounce times. Debounce is used to eliminate switch-induced transients typically associated with electromechanical devices including relays, proximity switches, and encoders.</p>
+<p class="indent2">All of the debounceTime settings are <a href="javascript:void(0)" onclick="counterdebouncetimePopup()">MccDaq.CounterDebounceTime</a> enumerated constants. Set it to one of the constants in the &quot;<a href="#debounceTime">debounceTime parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>debounceMode</em></p>
+<p class="indent2">Sets the mode of the debounce module. The debounceMode settings are <a href="javascript:void(0)" onclick="counterdebouncemodePopup()">MccDaq.CounterDebounceMode</a> enumerated constants. Set it to one of the constants in the &quot;<a href="#debounceMode">debounceMode parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>edgeDetection</em></p>
+<p class="indent2">Selects whether to detect a rising edge or falling edge. The edgeDetection settings are <a href="javascript:void(0)" onclick="counteredgedetectionPopup()">MccDaq.CounterEdgeDetection</a> enumerated constants. Choices are RisingEdge and FallingEdge.</p>
+
+<p class="indent2">For counter devices that use channel mapping, if a counter is configured for FallingEdge, calling <a href="CIn.htm">CIn()</a> or <a href="CIn32.htm">CIn32()</a> for that counter will result in a <a href="../../Misc/Error_Codes.htm#BADCOUNTERMODE">BADCOUNTERMODE</a> error.</p>
+
+<p class="indent1"><em>tickSize</em></p>
+<p class="indent2">Sets the tick size, which is the fundamental unit of time for period, pulsewidth, and timing measurements. All of the tickSize settings are <a href="javascript:void(0)" onclick="counterticksizePopup()">MccDaq.CounterTickSize</a> enumerated constants. Set it to one of the constants in the &quot;<a href="#tickSize">tickSize parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>mapCounter</em></p>
+<p class="indent2">Used to select the mapped channel. A mapped channel is one of the counter input channels other than counterNum that can participate with the input signal of the counter defined by counterNum by gating the counter or decrementing the counter.</p>
+
+<!-- Returns ===================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- mode parameter values =====================================-->
+<h3><a name="mode">mode parameter values</a></h3>
+
+<!-- Totalize mode =============================================-->
+<ul>
+<li><strong>Totalize mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to totalize mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+
+<table class="bordered" width="90%" align="center" summary="totalize mode options">
+
+<tr><td width="30%">Bit32</td><td>Selects a 32-bit counter for asynchronous mode. This argument value only affects counter resolution for asynchronous calls (<a href="CIn.htm">CIn()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn64.htm">CIn64()</a>). Recommended for use only with CIn32(). (Using the Bit32 option with CIn() is not very useful, since the value returned by CIn() is only 16 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping.)<br>Refer to board-specific information for the product you are using for details on how this affects asynchronous reads on a specific device.</td></tr>
+
+<tr><td>Bit48</td><td>Selects a 48-bit counter for asynchronous mode. This argument value only affects counter resolution for asynchronous calls (<a href="CIn.htm">CIn()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn64.htm">CIn64()</a>). (Using the Bit48 option with CIn() and CIn32() is not very useful, since the value returned by CIn() is only 16 bits, and the value returned by CIn32() is only 32 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping, and the value returned by CIn32() rolls over 65,535 times before stopping.)<br>Refer to board-specific information for the product you are using for details on how this affects asynchronous reads on a specific device.</td></tr>
+
+<tr><td>ClearOnRead</td><td>The counter is cleared after every read.</td></tr>
+
+<tr><td>CountDownOff</td><td>The counter counts up.</td></tr>
+
+<tr><td>CountDownOn</td><td>The counter counts down.</td></tr>
+
+<tr><td>DecrementOn</td><td>Allows the mapped channel to decrement the counter. With this option, the main counter channel will increment the counter, and the mapped channel can be used to decrement the counter. By default, the counter decrement option is set to &quot;off&quot;.<br><br>This mode is not compatible with <a href="CIn.htm">CIn()</a> or <a href="Cin32.htm">CIn32()</a>. If a counter is configured for DecrementOn, calling CIn() or CIn32() for that counter will result in a <a href="../../Misc/Error_Codes.htm#BADCOUNTERMODE">BADCOUNTERMODE</a>  error.</td></tr>
+
+<tr><td>GateClrsCtr</td><td>The gate input clears the counter. By default, the counter is cleared when the gate input is high.</td></tr>
+
+<tr><td>GateControlsDir</td><td>The gate input controls the direction of the counter. By default, the counter increments when the gate pin is high, and decrements when the gate pin is low.</td></tr>
+
+<tr><td>GateTrigSrc</td><td>The counter starts counting when the gate input goes active. By default, active is on the rising edge. The gate is re-armed when the counter is loaded and when CConfigScan() is called.</td></tr>
+
+<tr><td>GatingOn</td><td>Selects gating &quot;on.&quot; When &quot;on&quot;, the counter is enabled when the mapped channel or the gate pin that is used to gate the counter is high. When the mapped channel/gate pin is low, the counter is disabled but holds the count value. By default, the counter gating option is set to &quot;off.&quot;<br><br>For counter devices that use channel mapping, this mode is not compatible with <a href="CIn.htm">CIn()</a> or <a href="Cin32.htm">CIn32()</a>. If a counter is configured for GatingOn, calling CIn() or CIn32() for that returns a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>InvertGate</td><td>Inverts the polarity of the gate input.</td></tr>
+
+<tr><td>LatchOnMap</td><td>Causes the count to be latched by the signal on the mapped channel. By default, the count is latched by the internal &quot;start of scan&quot; signal, so the count is updated each time it's read.<br><br>This mode is not compatible with <a href="CIn.htm">CIn()</a> or <a href="Cin32.htm">CIn32()</a>. If a counter is configured for LatchOnMap, calling CIn() or CIn32() for that counter will result in a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>ModuloNOn</td><td>Enables modulo-n counting mode. In modulo-n mode, an upper limit is set by loading the max limit register with a maximum count. When counting up, the counter will roll-over to 0 when the maximum count is reached, and then continue counting up. Likewise when counting down, the counter will roll over to the maximum count (in the max limit register) whenever the count reaches 0, and then continue counting down.</td></tr>
+
+<tr><td>NoRecycleOn</td><td>Enables non-recycle counting mode. In non-recycle mode, the counter stops counting whenever a count overflow or underflow takes place. Counting restarts when a clear or a load operation is performed on the counter or the count direction changes.</td></tr>
+
+<tr><td>OutputInitialStateHigh</td><td>Sets the initial state of the counter output pin high.</td></tr>
+
+<tr><td>OutputInitialStateLow</td><td>Sets the initial state of the counter output pin low.</td></tr>
+
+<tr><td>OutputOn</td><td>Enables the counter output. By default, the counter output goes high when the counter reaches the value of output register 0, and low when the counter reaches the value of output register 1.  Use <a href="CLoad.htm">CLoad</a>, <a href="CLoad32.htm">CLoad32</a>, or <a href="CLoad64.htm">CLoad64</a> to set or read the value of the output registers.</td></tr>
+
+<tr><td>RangeLimitOn</td><td>Enables range limit counting mode. In range limit mode, an upper and lower limit is set, mimicking limit switches in the mechanical counterpart. Use <a href="CLoad.htm">CLoad</a>, <a href="CLoad32.htm">CLoad32</a>, or <a href="CLoad64.htm">CLoad64</a> to set the upper and lower limits &ndash; set the upper limit by loading the max limit register, and the lower limit by loading the min limit register. Note that on some devices the lower limit is programmable, but on other devices the lower limit is always 0.
+<br><br>When counting up, the counter rolls over to min limit when the max limit is reached. When counting down, the counter rolls over to max limit when the min limit is reached. When counting up with NoRecycleOn enabled, the counter freezes whenever the count reaches the value that was loaded into the max limit register. When counting down with NoRecycleOn enabled, the counter freezes whenever the count reaches the value that was loaded into the min limit register. Counting resumes if the counter is reset or the direction changes.</td></tr>
+
+<tr><td>StopAtMax</td><td>The counter will stop at the top of its count. For the <a href="Cin32.htm">CIn32()</a> method, the top of the count depends on whether the Bit32 option is used. If it is, the top of the count is FFFFFFFF hex. If not, the top of the count is FFFF hex. By default, the counter counts upward and rolls over on the 32-bit boundary.</td></tr>
+
+<tr><td>UpDownOn</td><td>Enables up/down counting mode.</td></tr>
+
+</table>
+
+<!-- Encoder mode ==========================================================-->
+<ul>
+<li><strong>Encoder mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to encoder measurement mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+
+<table class="bordered" width="90%" align="center" summary="encoder mode options">
+
+<tr><td width="30%">EncoderModeBit16</td><td>Selects a 16-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn().</td></tr>
+
+<tr><td>EncoderModeBit32</td><td>Selects a 32-bit counter for asynchronous mode.  This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn32(). (Using the EncoderModeBit32 option with CIn() is not very useful, since the value returned by CIn() is only 16 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping.)</td></tr>
+
+<tr><td>EncoderModeBit48</td><td>Selects a 48-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn64(). (Using the EncoderModeBit48 option with CIn() and CIn32() is not very useful, since the value returned by CIn() is only 16 bits, and the value returned by CIn32() is only 32 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping, and the value returned by CIn32() rolls over 65,535 times before stopping.)</td></tr>
+
+<tr><td>EncoderModeClearOnZOn</td><td>Selects &quot;clear on Z&quot; on. The counter is cleared when the index (Z input) goes active. By default, the &quot;ClearOnZ&quot; option is off, and the counter is not cleared.</td></tr>
+
+<tr><td>EncoderModeLatchOnZ</td><td>Selects the Encoder Z mapped signal to latch the counter outputs. This allows the user to know the exact counter value when an edge is present on another counter.</td></tr>
+
+<tr><td>EncoderModeModuloNOn</td><td>Enables Modulo-N counting mode. In Modulo-N mode, an upper limit is set by loading the max limit register with a maximum count. When counting up, the counter will roll-over to 0 when the maximum count is reached, and then continue counting up. Likewise when counting down, the counter will roll over to the maximum count (in the max limit register) whenever the count reaches 0, and then continue counting down.</td></tr>
+
+<tr><td>EncoderModeNoRecycleOn</td><td>Enables Non-recycle counting mode. In Non-recycle mode, the counter is disabled whenever a count overflow or underflow takes place. The counter is re-enabled when a clear or a load operation is performed on the counter</td></tr>
+
+<tr><td>EncoderModeRangeLimitOn</td><td>Enables Range Limit counting mode. In Range Limit mode, an upper and lower limit is set, mimicking limit switches in the mechanical counterpart. The upper limit is set by loading the max limit register with the <a href="CLoad.htm">CLoad</a>, <a href="CLoad32.htm">CLoad32</a>, or <a href="CLoad64.htm">CLoad64</a> functions. The lower limit is always 0. 
+<br><br>When counting up, the counter rolls over to min limit when the max limit is reached. When counting down, the counter rolls over to max limit when the min limit is reached. When counting up with EncoderModeNoRecycleOn enabled, the counter freezes whenever the count reaches the value that was loaded into the max limit register. When counting down with EncoderModeNoRecycleOn enabled, the counter freezes whenever the count reaches the value that was loaded into the min limit register. Counting resumes if the counter is reset or the direction changes.
+</td></tr>
+
+<tr><td>EncoderModeX1</td><td>Sets the encoder measurement mode to X1.</td></tr>
+
+<tr><td>EncoderModeX2</td><td>Sets the encoder measurement mode to X2.</td></tr>
+
+<tr><td>EncoderModeX4</td><td>Sets the encoder measurement mode to X4.</td></tr>
+
+</table>
+
+<!-- Period mode ==========================================================-->
+<ul>
+<li><strong>Period mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to period measurement mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+
+<table class="bordered" width="90%" align="center" summary="Period mode options">
+
+<tr><td width="30%">PeriodModeBit16</td><td>Selects a 16-bit counter for asynchronous mode. This argument value only affects counter resolution for asynchronous calls (<a href="CIn.htm">CIn()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn64.htm">CIn64()</a>). Recommended for use only with CIn(). </td></tr>
+
+<tr><td>PeriodModeBit32</td><td>Selects a 32-bit counter for asynchronous mode. This argument value only affects counter resolution for asynchronous calls (<a href="CIn.htm">CIn()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn64.htm">CIn64()</a>). Recommended for use only with CIn32(). (Using the PeriodModeBit32 option with CIn() is not very useful, since the value returned by CIn() is only 16 bits. The effect is that the value returned by CIn() rolls over at 64k 65,535 times before stopping.)</td></tr>
+
+<tr><td>PeriodModeBit48</td><td>Selects a 48-bit counter for asynchronous mode. This argument value only affects counter resolution for asynchronous calls (<a href="CIn.htm">CIn()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn64.htm">CIn64()</a>). Recommended for use only with CIn64(). (Using the PeriodModeBit48 option with CIn() and CIn32() is not very useful, since the value returned by CIn() is only 16 bits, and the value returned by CIn32() is only 32 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping, and the value returned by CIn32() rolls over 65,535 times before stopping.)</td></tr>
+
+<tr><td>PeriodModeGatingOn</td><td>Selects gating &quot;on.&quot; When &quot;on&quot;, the counter is enabled when the mapped channel or the gate pin that is used to gate the counter is high. When the mapped channel/gate pin is low, the counter is disabled but holds the count value. By default, the counter gating option is set to &quot;off.&quot;<br><br>For counter devices that use channel mapping, this mode is not compatible with <a href="CIn.htm">CIn()</a> or <a href="Cin32.htm">CIn32()</a>. If a counter is configured for PeriodModeGatingOn, calling CIn() or CIn32() for that returns a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>PeriodModeInvertGate</td><td>Inverts the polarity of the gate input.</td></tr>
+
+<tr><td>PeriodModeX1</td><td>The measurement is latched each time one complete period is observed.</td></tr>
+<tr><td>PeriodModeX10</td><td>The measurement is latched each time 10 complete periods are observed.</td></tr>
+<tr><td>PeriodModeX100</td><td>The measurement is latched each time 100 complete periods are observed.</td></tr>
+<tr><td>PeriodModeX1000</td><td>The measurement is latched each time 1000 complete periods are observed.</td></tr>
+</table>
+
+<!-- Pulsewidth mode ==========================================================-->
+<ul>
+<li><strong>PulseWidth mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to Pulsewidth measurement mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+
+<table class="bordered" width="90%" align="center" summary="Period mode options">
+
+<tr><td width="30%">PulseWidthModeBit16</td><td>Selects a 16-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn().</td></tr>
+
+<tr><td>PulseWidthModeBit32</td><td>Selects a 32-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn32(). (Using the PulseWidthModeBit32 option with CIn() and CIn32() is not very useful, since the value returned by CIn() is only 16 bits, and the value returned by CIn32() is only 32 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping, and the value returned by CIn32() rolls over 65,535 times before stopping.)</td></tr>
+
+<tr><td>PulseWidthModeBit48</td><td>Selects a 48-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn64(). (Using the PulseWidthModeBit48 option with CIn() and CIn32() is not very useful, since the value returned by CIn() is only 16 bits, and the value returned by CIn32() is only 32 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping, and the value returned by CIn32() rolls over 65,535 times before stopping.)</td></tr>
+
+<tr><td>PulseWidthModeGatingOn</td><td>Selects gating &quot;on.&quot; When &quot;on&quot;, the counter is enabled when the mapped channel or the gate pin that is used to gate the counter is high. When the mapped channel/gate pin is low, the counter is disabled but holds the count value. By default, the counter gating option is set to &quot;off.&quot;<br><br>For counter devices that use channel mapping, this mode is not compatible with <a href="CIn.htm">CIn()</a> or <a href="Cin32.htm">CIn32()</a>. If a counter is configured for PulseWidthModeGatingOn, calling CIn() or CIn32() for that returns a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>PulseWidthModeInvertGate</td><td>Inverts the polarity of the gate input.</td></tr>
+
+</table>
+
+<!-- Timing mode ==========================================================-->
+<ul>
+<li><strong>TIMING mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to timing mode. This mode supports the following option:</p>
+<table class="bordered" width="90%" align="center" summary="Timing mode options">
+
+<tr><td width="30%">TimingModeBit16</td><td>Selects a 16-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn().</td></tr>
+
+<tr><td>TimingModeBit32</td><td>Selects a 32-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn32(). (Using the TimingModeBit32 option with CIn() is not very useful, since the value returned by CIn() is only 16 bits. The effect is that the value returned by CIn() rolls over at 64k 65,535 times before stopping.)</td></tr>
+
+<tr><td>TimingModeBit48</td><td>Selects a 48-bit counter for asynchronous mode. This argument value only affects <a href="CIn64.htm">CIn64()</a>, <a href="Cin32.htm">CIn32()</a>, and <a href="CIn.htm">CIn()</a>. Recommended for use only with CIn64(). (Using the TimingModeBit48 option with CIn() and CIn32() is not very useful, since the value returned by CIn() is only 16 bits, and the value returned by CIn32() is only 32 bits. The effect is that the value returned by CIn() rolls over 4,294,967,295 times before stopping, and the value returned by CIn32() rolls over 65,535 times before stopping.)</td></tr>
+
+<tr><td>TimingModeInvertGate</td><td>Inverts the polarity of the gate input.</td></tr>
+</table>
+
+<!-- debounceTime parameter values ==================================================-->
+<h3><a name="debounceTime">debounceTime parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="debounceTime parameter values">
+<tr><td width="30%">Debounce500ns</td><td>Sets the counter channel's comparator output to 500 ns.</td></tr>
+<tr><td>Debounce1500ns</td><td>Sets the counter channel's comparator output to 1500 ns.</td></tr>
+<tr><td>Debounce3500ns</td><td>Sets the counter channel's comparator output to 3500 ns.</td></tr>
+<tr><td>Debounce7500ns</td><td>Sets the counter channel's comparator output to 7500 ns.</td></tr>
+<tr><td>Debounce15500ns</td><td>Sets the counter channel's comparator output to 15500 ns.</td></tr>
+<tr><td>Debounce31500ns</td><td>Sets the counter channel's comparator output to 31500 ns.</td></tr>
+<tr><td>Debounce63500ns</td><td>Sets the counter channel's comparator output to 63500 ns.</td></tr>
+<tr><td>Debounce127500ns</td><td>Sets the counter channel's comparator output to 127500 ns.</td></tr>
+<tr><td>Debounce100us</td><td>Sets the counter channel's comparator output to 100 us.</td></tr>
+<tr><td>Debounce300us</td><td>Sets the counter channel's comparator output to 300 us.</td></tr>
+<tr><td>Debounce700us</td><td>Sets the counter channel's comparator output to 700 us.</td></tr>
+<tr><td>Debounce1500us</td><td>Sets the counter channel's comparator output to 1500 us.</td></tr>
+<tr><td>Debounce3100us</td><td>Sets the counter channel's comparator output to 3100 us.</td></tr>
+<tr><td>Debounce6300us</td><td>Sets the counter channel's comparator output to 6300 us.</td></tr>
+<tr><td>Debounce12700us</td><td>Sets the counter channel's comparator output to 12700 us.</td></tr>
+<tr><td>Debounce25500us</td><td>Sets the counter channel's comparator output to 25500 us.</td></tr>
+<tr><td>DebounceNone</td><td>Disables the debounce feature.</td></tr>
+</table>
+
+<!-- debounceMode parameter values ==================================================-->
+<h3><a name="debounceMode">debounceMode parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="debounceMode parameter values">
+<tr><td width="30%">TriggerBeforeStable</td><td>Use this mode when the input signal has groups of glitches and each group is to be counted as one. The trigger before stable mode will recognize and count the first glitch within a group but reject the  subsequent glitches within the group if the debounce time is set accordingly. In this case the debounce time should be set to encompass one entire group of glitches.</td></tr>
+
+<tr><td>TriggerAfterStable</td><td>This mode rejects glitches and only passes state transitions after a specified period of stability (the debounce time). This mode is used with electromechanical devices like encoders and mechanical switches to reject switch bounce and disturbances due to a vibrating encoder that is not otherwise moving. The debounce time should be set short enough to accept the desired input pulse but longer than the period of the undesired disturbance.</td></tr>
+</table>
+
+<!-- tickSize parameter values ==================================================-->
+<h3><a name="tickSize">tickSize parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="debounceMode parameter values">
+<tr><td width="30%">Tick20ns</td><td>Sets the counter channel's tick size to 20 ns.</td></tr>
+<tr><td>Tick20pt83ns</td><td>Sets the counter channel's tick size to 20.83 ns.</td></tr>
+<tr><td>Tick200ns</td><td>Sets the counter channel's tick size to 200 ns.</td></tr>
+<tr><td>Tick208pt3ns</td><td>Sets the counter channel's tick size to 208.3 ns.</td></tr>
+<tr><td>Tick2000ns</td><td>Sets the counter channel's tick size to 2000 ns.</td></tr>
+<tr><td>Tick2083pt3ns</td><td>Sets the counter channel's tick size to 2083.3 ns.</td></tr>
+<tr><td>Tick20000ns</td><td>Sets the counter channel's tick size to 20000 ns.</td></tr>
+<tr><td>Tick20833pt3ns</td><td>Sets the counter channel's tick size to 20833.3 ns.</td></tr>
+</table>
+
+</body>
+
+</html>

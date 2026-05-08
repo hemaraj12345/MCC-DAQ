@@ -1,0 +1,171 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbSelectSignal()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>cbSelectSignal()</h1>
+<p>Configures timing and control signals to use specific Auxiliary or DAQ Sync connections as a source or destination.</p> 
+<p>This function is intended for advanced users. Except for the SYNC_CLK input, you can easily configure all the timing and control signals using InstaCal.</p>
+
+<p>Note: This function is not supported by all board types. Please refer to board specific information for details.</p>
+
+<!-- Prototype =====================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbSelectSignal(int BoardNum, int Direction, int Signal, int Connection, int Polarity);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbSelectSignal(ByVal BoardNum&amp;, ByVal Direction&amp;, ByVal Signal&amp;, ByVal Connection&amp;, ByVal Polarity&amp;) as Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have configurable signal inputs and outputs.</p>
+
+<p class="indent1">Direction</p>
+<p class="indent2">Direction of the specified signal type to be assigned  a connector pin. For most signal types, this should be either SIGNAL_IN or SIGNAL_OUT. For the SYNC_CLK , ADC_TB_SRC and DAC_TB_SRC signals, the external source can also be disabled by specifying DISABLED(=0) such that it is neither input nor output. Set it in conjunction with the Signal, Connection, and Polarity arguments using the information listed in the <a href="#Direction">Direction argument values</a> section below.</p>
+
+<p class="indent1"><em>Signal</em></p>
+<p class="indent2">Signal type to be associated with a connector pin. Set it to one of the constants listed in the &quot;<a href="#Signal">Signal argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>Connection</em></p>
+<p class="indent2">Designates the connector pin to associate the signal type and direction. Since individual pin selection is not allowed for the DAQ-Sync connectors, all DAQ-Sync pin connections are referred to as DS_CONNECTOR. The AUXIN and AUXOUT settings match their corresponding hardware pin names.</p>
+
+<p class="indent1"><em>Polarity</em></p>
+<p class="indent2">ADC_TB_SRC and DAC_TB_SRC input signals (SIGNAL_IN) can be set for either rising edge (POSITIVEEDGE) or falling edge (NEGATIVEEDGE) signals. The AUXOUT connections can be set to INVERTED or NONINVERTED from their internal polarity.</p>
+
+<!-- Returns =======================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- Signal argument values ========================================-->
+<h3><a name="Signal">Signal argument values</a></h3>
+<table class="bordered" width="70%" align="center">
+<tr><td width="30%"><strong>Signal</strong></td><td><strong>Connection</strong></td></tr>
+
+<tr><td>ADC_CONVERT</td><td>A/D conversion pulse or clock.</td></tr>
+
+<tr><td>ADC_GATE</td><td>External gate for A/D conversions.</td></tr>
+
+<tr><td>ADC_SCANCLK</td><td>A/D channel scan signal.</td></tr>
+<tr><td>ADC_SCAN_STOP</td><td>A/D scan completion signal.</td></tr>
+<tr><td>ADC_SSH</td><td>A/D simultaneous sample and hold signal.</td></tr>
+<tr><td>ADC_STARTSCAN</td><td>Start of the A/D channel-scan sequence signal.</td></tr>
+<tr><td>ADC_START_TRIG</td><td>A/D scan start trigger.</td></tr>
+<tr><td>ADC_STOP_TRIG</td><td>A/D stop- or pre- trigger.</td></tr>
+<tr><td>ADC_TB_SRC</td><td>A/D pacer timebase source.</td></tr>
+<tr><td>CTR1_CLK</td><td>CTR1 clock source.</td></tr>
+<tr><td>CTR2_CLK</td><td>CTR2 clock source.</td></tr>
+<tr><td>DAC_START_TRIG</td><td>D/A start trigger.</td></tr>
+<tr><td>DAC_TB_SRC</td><td>D/A pacer timebase source.</td></tr>
+<tr><td>DAC_UPDATE</td><td>D/A update signal.</td></tr>
+<tr><td>DGND</td><td>Digital ground.</td></tr>
+<tr><td>SYNC_CLK</td><td>STC timebase signal.</td></tr>
+</table>
+
+
+<!-- argument values ==================================================-->
+<h3><a name="Direction">Direction argument values</a></h3>
+
+<p>Valid input (<strong>Direction=SIGNAL_IN</strong>) connection pin and polarity settings include:</p>
+<table class="bordered" width="70%" align="center">
+<tr><td width="30%"><strong>Signal</strong></td><td width="25%"><strong>Connection</strong></td><td><strong>Polarity</strong></td></tr>
+
+<tr><td>ADC_CONVERT</td><td>AUXIN0..AUXIN5<br>DS_CONNECTOR</td><td>POSITIVEEDGE or NEGATIVEEDGE</td></tr>
+<tr><td>ADC_GATE</td><td>AUXIN0..AUXIN5</td><td>See <a href="cbSetTrigger.htm">cbSetTrigger()</a></td></tr>
+
+<tr><td>ADC_START_TRIG</td><td>AUXIN0..AUXIN5<br>DS_CONNECTOR</td><td>See <a href="cbSetTrigger.htm">cbSetTrigger()</a></td></tr>
+<tr><td>ADC_STOP_TRIG</td><td>AUXIN0..AUXIN5<br>DS_CONNECTOR</td><td>See <a href="cbSetTrigger.htm">cbSetTrigger()</a></td></tr>
+<tr><td>ADC_TB_SRC</td><td>AUXIN0..AUXIN5</td><td>POSITIVEEDGE or NEGATIVEEDGE</td></tr>
+<tr><td>DAC_START_TRIG</td><td>AUXIN0..AUXIN5<br>DS_CONNECTOR</td><td>Not assigned here.</td></tr>
+<tr><td>DAC_TB_SRC</td><td>AUXIN0..AUXIN5</td><td>POSITIVEEDGE or NEGATIVEEDGE</td></tr>
+<tr><td>DAC_UPDATE</td><td>AUXIN0..AUXIN5<br>DS_CONNECTOR</td><td>POSITIVEEDGE or NEGATIVEEDGE</td></tr>
+<tr><td>SYNC_CLK</td><td>DS_CONNECTOR</td><td>Not assigned here.</td></tr>
+</table>
+
+<!-- connection pin and polarity settings values ==================================================-->
+<p>Valid output (<strong>Direction=SIGNAL_OUT</strong>) connection pin and polarity settings include:</p>
+
+<table class="bordered" width="70%" align="center">
+<tr><td width="30%"><strong>Signal</strong></td><td width="25%"><strong>Connection</strong></td><td><strong>Polarity</strong></td></tr>
+
+<tr><td>ADC_CONVERT</td><td>AUXIN0..AUXIN2<br>DS_CONNECTOR</td><td rowspan="11">INVERTED* or NONINVERTED</td></tr>
+<tr><td>ADC_SCANCLK</td><td>AUXIN0..AUXIN2</td></tr>
+<tr><td>ADC_SCAN_STOP</td><td>AUXIN0..AUXIN2</td></tr>
+<tr><td>ADC_SSH</td><td>AUXIN0..AUXIN2</td></tr>
+<tr><td>ADC_STARTSCAN</td><td>AUXIN0..AUXIN2</td></tr>
+<tr><td>ADC_START_TRIG</td><td>AUXIN0..AUXIN2<br>DS_CONNECTOR</td></tr>
+<tr><td>ADC_STOP_TRIG</td><td>AUXIN0..AUXIN2<br>DS_CONNECTOR</td></tr>
+<tr><td>CTR1_CLK</td><td>AUXIN0..AUXIN2</td></tr>
+<tr><td>CTR2_CLK</td><td>AUXIN0..AUXIN2</td></tr>
+<tr><td>DAC_START_TRIG</td><td>AUXIN0..AUXIN2<br>DS_CONNECTOR</td></tr>
+<tr><td>DAC_UPDATE</td><td>AUXIN0..AUXIN2<br>DS_CONNECTOR</td></tr>
+<tr><td>DGND</td><td>AUXIN0..AUXIN2</td><td rowspan="2">Not assigned here.</td></tr>
+<tr><td>SYNC_CLK</td><td>DS_CONNECTOR</td></tr>
+</table>
+
+<p><strong>*</strong> INVERTED is only valid for Auxiliary Output (AUXOUT) connections.</p>
+
+
+<!-- new section ==========================================================-->
+<p>Valid disabled settings (Direction=DISABLED):</p>
+
+<table class="bordered" width="70%" align="center">
+<tr>
+<td width="30%"><strong>Signal</strong></td>
+<td width="25%"><strong>Connection</strong></td><td><strong>Polarity</strong></td></tr>
+
+<tr><td><a href="#ADC_DAC" title="See note below">ADC_TB_SRC</a></td><td rowspan="3">Not assigned here.</td><td rowspan="3">Not assigned here.</td></tr>
+<tr><td><a title="See note below" href="#ADC_DAC">DAC_TB_SRC</a></td></tr>
+<tr><td>SYNC_CLK</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h3>Notes</h3>
+
+<ul>	
+	<li>You can view and edit the above timing and control configuration information from InstaCal. Open InstaCal, click on the board, and press the &quot;Configure...&quot; button or menu item. If the board supports DAQ Sync and Auxiliary Input/Output signal connections, a button labeled &quot;Advanced Timing &amp; Control Configuration&quot; displays. Press that button to open a display for viewing and modifying the above timing and control signals.</li>
+	
+	<li>Except for the ADC_TB_SRC, DAC_TB_SRC and SYNC_CLK signals, selecting an input signal connection does not necessarily activate it. However, assigning an output signal to a connection does activate the signal upon performing the respective operation. For instance, when running an EXTCLOCK cbAInScan(), ADC_CONVERT SIGNAL_IN selects the connection to use as an external clock to pace the A/D conversions; if cbAInScan() is run without setting the EXTCLOCK option, however, the selected connection is not activated and the signal at that connection is ignored. In both cases, the ADC_CONVERT signal is output via the connection(s) selected for the ADC_CONVERT SIGNAL_OUT. Since there are no scan options for enabling the Timebase Source and the SYNC_CLK, selecting an input for the A/D or D/A Timebase Source, or SYNC_CLK does activate the input source for the next respective operations.</li>
+	
+	<li>Multiple input signals can be mapped to the same AUXIN<em>n</em> connection by successive calls to cbSelectSignal; however, only one connection can be mapped to each input signal. If another connection had already been assigned to an input signal, the former selection is de-assigned and the new connection is assigned.</li>
+	
+	<li>Only one output signal can be mapped to the same AUXOUT<em>n</em> connection; however, multiple connections can be mapped to the same output signal by successive calls to cbSelectSignal. If an output signal had already been assigned to a connection, then the former output signal is de-assigned and the new output signal is assigned to the connection. Note that there are at most MAX_CONNECTIONS(=4) connections that can be assigned to each output signal.</li>
+	
+	<li><a name="DS_Connector"></a>When selecting DS_CONNECTOR for a signal, only one direction per signal type can be defined at a given time. Attempting to assign both directions of a signal to the DS_CONNECTOR results in only the latest selection being applied. If the signal type had formerly been assigned an input direction from the DS_CONNECTOR, assigning the output direction for that signal type results in the input signal being reassigned to its default connection:</li>
+</ul>
+
+<table class="bordered" width="40%" align="center">
+<tr><th colspan="2">Default input signal connections</th></tr>
+<tr><td width="50%"><strong>Input signal</strong></td><td><strong>Default connection</strong></td></tr>
+<tr><td>ADC_CONVERT</td><td>AUXIN0</td></tr>
+<tr><td>ADC_GATE</td><td>AUXIN5</td></tr>
+<tr><td>ADC_START_TRIG</td><td>AUXIN1</td></tr>
+<tr><td>ADC_STOP_TRIG</td><td>AUXIN2</td></tr>
+<tr><td>DAC_UPDATE</td><td>AUXIN3</td></tr>
+<tr><td>DAC_START_TRIG</td><td>AUXIN3</td></tr>
+</table>
+
+<ul>	
+	<li><a name="ADC_DAC"><strong>ADC_TB_SRC</strong> and <strong>DAC_TB_SRC</strong></a> are intended to synchronize the timebase of the analog input and output pacers across two or more boards. Internal calculations of sampling and update rates assume that the external timebase has the same frequency as its internal clock. Adjust sample rates to compensate for differences in clock frequencies.</li>
+	<li class="none">For instance, if the external timebase has a frequency of 10&nbsp;MHz on a board that has a internal clock frequency of 40&nbsp;MHz, the scan function samples or updates at a rate of about 1/4 the rate entered. However, while compensating for differences in external timebase and internal clock frequency, if  the rate entered results in an invalid pacer count, the function returns a BADRATE error.</li>
+</ul>
+	
+</body>
+</html>

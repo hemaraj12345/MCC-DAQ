@@ -1,0 +1,231 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PCM-DAS16 Series and PC-CARD-DAS16 Series</title>
+
+<!--(Meta) insert after title =====================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>PCM-DAS16 Series and PC-CARD-DAS16 Series</h1>
+<p>The PCM-DAS16 Series and PC-CARD-DAS16 Series includes the following hardware:</p>
+
+<ul>	
+	<li>PCM-DAS16D/12</li>	
+	<li>PCM-DAS16D/12AO</li>	
+	<li>PCM-DAS16D/16</li>
+	<li>PCM-DAS16S/12</li>
+	<li>PCM-DAS16S/16</li>
+	<li>PCM-DAS16S/330</li>
+</ul>
+
+<p>The PCM-DAS16 Series and PC-CARD-DAS16 Series includes the following hardware:</p>
+
+<ul>	
+	<li>PC-CARD-DAS16/12</li>	
+	<li>PC-CARD-DAS16/12AO</li>	
+	<li>PC-CARD-DAS16/16</li>
+	<li>PC-CARD-DAS16/16AO</li>
+	<li>PC-CARD-DAS16/330</li>
+</ul>
+
+<p>The PCM-DAS16 Series and PC-CARD-DAS16 Series support the following UL and UL for .NET features.</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>,  <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p><strong>Options</strong></p>
+
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, SINGLEIO, 
+ BLOCKIO, EXTTRIGGER, NOTODINTS, NOCALIBRATEDATA</p>
+
+<p class="indent1">The PC-CARD-DAS16 series also supports BURSTMODE.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">DAS16/S and DAS16/330: 0 to 15</p>
+<p class="indent1">DAS16/D: 0 to 7</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">DAS16/330: 330000 </p>
+<p class="indent1">PC-CARD-DAS16/16: 200000</p>
+<p class="indent1">All others in this series: 100000</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">DAS16x/12:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volts)</td><td>UNI1PT25VOLTS (0 to 1.25 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">DAS16x/16:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">DAS16/330:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td></tr>
+</table>
+</div>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog Output</h2>
+
+<p>PCM-DAS16D/12AO and PC-CARD-DAS16/xxAO only.</p>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">SIMULTANEOUS (PCM version only)</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 max</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2 max</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">PC-CARD-DAS16/12AO and PCM-DAS16D/12AO:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">All others in this series:</p>
+<p class="indent2">Ignored - not programmable; fixed at BIP10VOLTS (&plusmn;10 volts)</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+<p class="indent1">For PC-CARD-DAS16/16AO, the following argument values is also valid:</p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Software pacing only</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>,  <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut(),</a> <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">PC-CARD-DAS16/xxAO:</p>
+<p class="indent2"><span style="margin-bottom: 0;">FIRSTPORTA </span></p>
+<p class="indent1">All others in this series: </p>
+<p class="indent2">FIRSTPORTA, <span class=codefont>FIRSTPORTB</span></p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">PC-CARD-DAS16/xxAO:</p>
+<p class="indent2">0 to 15 for FIRSTPORTA </p>
+<p class="indent1">All others in this series</p>
+<p class="indent2">0 to 15 for FIRSTPORTA or FIRSTPORTB</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">PC-CARD-DAS16/xxAO:</p>
+<p class="indent2">0 to 3 for FIRSTPORTA </p>
+<p class="indent1">All others in this series:</p>
+<p class="indent2">0 to 7 for FIRSTPORTA</p>
+
+<p class="page-break-before"></p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC8254Config.htm">cbC8254Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C8254Config.htm">C8254Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1 to 3</p>
+
+<p><strong>Config</strong></p>
+<p class="indent1">HIGHONLASTCOUNT, ONESHOT, RATEGENERATOR, SQUAREWAVE, SOFTWARESTROBE, HARDWARESTROBE</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">LOADREG1, LOADREG2, LOADREG3</p>
+
+<!-- Triggering ==========================================================-->
+<h2>Triggering</h2>
+
+<p>PC-CARD only</p>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></p>
+
+<p><strong>TrigType</strong></p>
+<p class="indent1">TRIGPOSEDGE, TRIGNEGEDGE, GATEHIGH, GATELOW</p>
+<p class="indent1">All at External Trigger input.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Pacing analog input</h5>
+
+<ul>	
+	<li>Internal or external clock</li>	
+	<li>The packet size is 256 samples for PCM boards; 2,048 samples for PC-CARD boards.</li>	
+	<li>For CONTINUOUS mode scans, the sample count should be at least one packet size (&gt;=2,048 
+ samples) for the PC-CARD boards.</li>
+</ul>
+
+<p>These cards do not have residual counters, so BLOCKIO transfers must acquire integer multiples of the packet size before completing the scan. This can be lengthy for the PC-CARDs which must acquire 2,048 samples between interrupts for BLOCKIO transfers. In general, it is best to allow the library to determine the best transfer mode (SINGLEIO vs. BLOCKIO) for these boards.</p>
+
+<h5>Triggering and gating</h5>
+<ul>	
+	<li>External digital (TTL) polled gate trigger supported on PCM versions. Refer to <a 
+ href="AI-hardware.htm#Trigger support">Trigger support</a> in the Analog Input Hardware topic.</li>	
+	<li>External digital (TTL) hardware trigger supported on PC-CARD versions.</li>
+</ul>
+
+</body>
+
+</html>

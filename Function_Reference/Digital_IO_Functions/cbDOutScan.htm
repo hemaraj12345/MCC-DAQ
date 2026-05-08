@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDOutScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDOutScan()</h1>
+
+<p>Writes a series of bytes or words to the digital output port on a board with a pacer clock.</p>
+
+<!-- Prototype ======================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDOutScan(int BoardNum, int PortType, long Count, long *Rate, int MemHandle, int Options)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDOutScan(ByVal BoardNum&amp;, ByVal PortType&amp;, ByVal Count&amp;, Rate&amp;, ByVal MemHandle&amp;, ByVal Options&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>PortType</em></p>
+<p class="indent2">Specifies which digital I/O port to write to(usually FIRSTPORTA or FIRSTPORTB). The port must be configured for output.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">The number of times to write the digital output.</p>
+
+<p class="indent1"><em>Rate</em></p>
+<p class="indent2">Number of times per second (Hz) to write to the port. The actual update rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated with <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a>.</p>
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. Refer to the constants in the &quot;<a href="#Options">Options argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>Error code or 0 if no errors.</li>	
+	<li>Rate &ndash; the actual sampling rate.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- Options argument values ==========================================-->
+<h3><a name="Options">Options argument values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="20%">ADCCLOCK</td><td>Paces the data output operation using the ADC clock.</td></tr> 
+<tr><td>ADCCLOCKTRIG</td><td>Triggers a data output operation when the ADC clock starts.</td></tr>
+
+<tr><td>BACKGROUND</td><td>If the BACKGROUND option is not used, then the cbDOutScan() function will not return control to your program until all of the requested data has been output.<br><br>When the BACKGROUND option is used, control returns immediately to the next line in your program and the transfer to the digital output port from MemHandle will continue in the background. Use <a href="../Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> with DOFUNCTION to check on the status of the background operation. Use <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with DOFUNCTION to terminate the background process before it has completed.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it transfers the required number of bytes, it resets to the start of the buffer and begins again. The only way to stop this operation is with <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with DOFUNCTION. Normally this option should be used in combination with BACKGROUND so that your program will regain control.</td></tr>
+
+<tr><td>DWORDXFER</td><td>Normally this function writes to a single (byte) 16-bit port. When DWORDXFER is specified, it writes to two adjacent 16-bit ports at a time as the low and high byte of a single array element in the buffer. It is usually required to set PortType to AUXPORT0.
+</td></tr>
+
+<tr><td>EXTCLOCK</td><td>When this option is used, transfers are controlled by the signal on the external clock input rather than by the internal pacer clock. Each transfer will be triggered on the appropriate edge of the clock input signal (refer to board-specific information contained in the <em>UL Users Guide</em>).<br><br>When this option is used, the Rate argument is used for reference only. The transfer rate is dependent on the clock signal. An approximation of the external clock rate is used to determine the size of the packets to transfer from the board. Set the Rate argument to an approximate maximum value.</td></tr>
+
+<tr><td>NONSTREAMEDIO</td><td>When this option is used, you can output non-streamed data to a specific DAC output channel.<br><br>To load the data output buffer into the device's internal output FIFO, the aggregate size of the data output buffer must be &le; the size of the internal data output FIFO in the device. Once the sample data are transferred or downloaded to the device, the device is responsible for outputting the data. You can't make any changes to the output buffer once the output begins.<br><br>With NONSTREAMEDIO mode, you do not have to periodically feed output data through the program to the device for the data output to continue. However, the size of the buffer is limited.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of digital output samples to generate per trigger - this is the trigger count. The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until cbStopBackground() is called.
+<br><br>You specify the trigger count with the <a href="../Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> ConfigItem option BIDOTRIGCOUNT. If you specify a trigger count that is either zero or greater than the value of the cbDInScan() Count argument, the trigger count is set to the value of the Count argument.
+<br><br>Specify the CONTINUOUS option with the trigger count set to zero to fill the buffer with Count samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>WORDXFER</td><td>Normally this function writes to a single (byte) 8-bit port. When WORDXFER is specified, it  writes to two adjacent 8-bit ports as the low and high byte of a single array element in the buffer. When WORDXFER is used, it is generally required to set PortType to FIRSTPORTA.</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>BYTEXFER is the default option. Make sure you are using an array when your data is arranged in bytes. Use the WORDXFER option for word array transfers.</li>	
+	<li>NONSTREAMEDIO can only be used with the number of samples (Count) set equal to the size 
+ of the FIFO or less.</li>	
+	<li>Transfer Method may not be specified. DMA is used.</li>
+</ul>
+
+</body>
+</html>

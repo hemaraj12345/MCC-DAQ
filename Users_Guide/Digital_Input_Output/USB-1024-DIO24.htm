@@ -1,0 +1,142 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-1024 Series and USB-DIO24 Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>USB-1024 Series and USB-DIO24 Series</h1>
+
+<p>The USB-1024 Series includes the following hardware:</p>
+<ul>	
+	<li>USB-1024LS</li>	
+	<li>USB-1024HLS</li>
+</ul>
+
+<p>The USB-DIO24 Series includes the following hardware:</p>
+<ul>	
+	<li>USB-DIO24/37</li>	
+	<li>USB-DIO24H/37</li>
+</ul>
+
+<p>The USB-1024 and USB-DIO24 Series supports the following features.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p>The table below lists the port numbers and corresponding bit numbers set by the digital I/O functions for hardware designed with the 82C55 chip or 82C55 emulation.</p>
+
+<table class="bordered" align="center" style="width:90%">
+<tr>
+<td style="border-right:thick solid;"><strong>cbDConfigPort() port reference</strong></td>
+<td style=""><strong>cbDIn(), cbDOut() port reference</strong></td>
+<td style="border-right:thick solid;"><strong>Values</strong></td>
+<td style=""><strong>cbDBitIn(), cbDBitOut() port reference</strong></td>
+<td style=""><strong>Bit Number</strong></td>
+</tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTA</td><td>FIRSTPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>0 to 7</td></tr>
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTB</td><td>FIRSTPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>8 to 15</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTCL</td><td>FIRSTPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>16 to 19</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTCH</td><td>FIRSTPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>20 to 23</td></tr>
+</table>
+
+<!-- Configuration ==========================================================-->
+<p><strong>Configuration functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH </p>
+
+<p><strong>Port I/O functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+ <p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 15 for FIRSTPORTCL or FIRSTPORTCH</p>
+<p class="indent1">0 to 255 for FIRSTPORTA or FIRSTPORTB</p>
+
+<p><strong>Bit I/O functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">FIRSTPORTA</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 23 on FIRSTPORTA </p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>*,  <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>**, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a>**</p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>*,  <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>**, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a>**</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/c_clear.htm">c_clear()</a>, <a href="../../Function_Reference/Ctr-python/c_in.htm">c_in()</a>*, <a href="../../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a>, <a href="../../Function_Reference/Ctr-python/c_load.htm">c_load()</a>**, <a href="../../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()**</a></p>
+
+<p class="indent2">*Although cbCIn()/CIn()/c_in() are valid for use with this counter, cbCIn32()/CIn32()/c_in_32() may be more appropriate, since the values returned may be greater than the data types used by cbCIn(), CIn(), and c_in() can handle.</p>
+
+<p class="indent2">**cbCLoad()/cbCLoad32(), CLoad()/CLoad32(), and c_load()/c_load32() only accept Count=0. These functions are used to reset the counter.</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">0 to 2<sup>32</sup>&ndash;1 when reading the counter.</p>
+<p class="indent1">0 when loading the counter.</p>
+
+<p class="indent1">cbCLoad() and cbCLoad32() / CLoad() and CLoad32() are only used to reset the counter for this board to 0. No other values are valid.</p>
+
+<p class="indent1">The <a href="DIO-hardware.htm#BasicSignedIntegers">Basic signed integers</a> guidelines apply when using cbCIn() or CIn() for values greater than 32,767, and when using cbCIn32() or CIn32() for values greater than 2,147,483,647.</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">LOADREG1</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+
+<p class="indent1">Causes the LED on a USB device to blink. When you have several USB devices connected, use this function to identify a particular device.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<p>Refer to the &quot;<a href="DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional details on using digital I/O boards with the Universal Library's digital I/O functions and methods.</p>
+
+</body>
+</html>

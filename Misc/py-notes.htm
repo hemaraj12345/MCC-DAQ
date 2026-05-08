@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Notes on Python Support</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>Notes on Python Support</h1>
+
+<p>The UL Python API for Windows is a wrapper around Universal Library functions. The device discovery functions can be used with Measurement Computing USB, Bluetooth, and Ethernet devices. For other board types that don't support device discovery, use InstaCal to install and configure the hardware. When running Python examples with other board types, set the use_device_detection variable in the example program to <em>False</em>. Refer to the <a href="../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> topic for more information about using the UL Python API with InstaCal.</p>
+
+<p>Equivalent Python function calls are added to Ethernet, USB, and Bluetooth hardware topics. For other board types such as CIO and PCI, refer to the Python topics in the Function Reference for equivalent discovery, configuration, and subsystem function calls.<p>
+
+<p>The following UL function calls have no equivalent Python functions. These calls are used mainly by obsolete hardware, so should not impact most users.</p>
+
+<div class="tblnoborder">
+<table  width="80%" align="center" summary="UL functions with no Python equivalent">
+<td><td colspan="4"><strong>UL Functions with No Equivalent Python Functions</strong></td>
+<tr><td width="25%">cbGetRevision()<br>cbC7266Config()<br>cbC8536Config()<br>cbC9513Config()<br>cbCFreqIn()<br>cbCStatus()<br>cbCStoreOnInt()
+<br>cbFileAInScan()<br>cbFileGetInfo()</td>
+<td width="25%">cbFilePretrig()<br>cbFileRead()<br>cbRS485()<br>cbMemSetDTMode()<br>cbMemReset()<br>cbMemRead()<br>cbMemWrite()<br>cbMemReadPretrig()</td>
+<td width="25%">cbSelectSignal()<br>cbGetSignal()<br>cbSetCalCoeff()<br>cbGetCalCoeff()<br>cbLogSetPreferences()<br>cbLogGetPreferences()<br>cbLogGetFileName()<br>cbLogGetFileInfo()<br>cbLogGetSampleInfo()</td>
+<td>cbLogGetAIChannelCount()<br>cbLogGetAIInfo()<br>cbLogGetCJCInfo()<br>cbLogGetDIOInfo()<br>cbLogReadTimeTags()<br>cbLogReadAIChannels()<br>cbLogReadCJCChannels()<br>cbLogReadDIOChannels()<br>cbLogConvertFile()</tr>
+</table>
+
+<p>Note that cbAConvertData() and cbGetTCValues() also have no equivalent Python functions, as these calls are handled by the UL wrapper.</p>
+
+</body>
+</html>
+

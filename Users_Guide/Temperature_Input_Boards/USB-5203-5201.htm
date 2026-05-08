@@ -1,0 +1,294 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-5200 Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>USB-5200 Series</h1>
+
+<p>The USB-5200 Series includes the following devices:</p>
+<ul>
+<li>USB-5201</li>
+<li>USB-5203</li>
+</ul>
+
+<p>The USB-5200 Series supports the following features.</p>
+
+<!-- Temp input ====================================================-->
+<h2>Temperature input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>,  <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></p>
+
+<p class="indent1">UL for .NET:<a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a>, <a href="../../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">N/A</p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN, NOSCALE*</p>
+<p class="indent1">*Refer to <a href="#noscale">NOSCALE</a> in the <em>Hardware considerations</em> section below for more information on this option.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Configuration</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p><strong>Port I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+ 
+ <p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255 for AUXPORT</p>
+
+<p><strong>Bit I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+ 
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 7 on AUXPORT</p>
+
+<!-- Data logging ==========================================================-->
+<h2>Data Logging</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/DataLogger_Functions/cbLogConvertFile.htm">cbLogConvertFile()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetAIChannelCount.htm">cbLogGetAIChannelCount()</a>,  <a href="../../Function_Reference/DataLogger_Functions/cbLogGetAIInfo.htm">cbLogGetAIInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetCJCInfo.htm">cbLogGetCJCInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetDIOInfo.htm">cbLogGetDIOInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetFileInfo.htm">cbLogGetFileInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetFileName.htm">cbLogGetFileName()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetPreferences.htm">cbLogGetPreferences()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadAIChannels.htm">cbLogReadAIChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadCJCChannels.htm">cbLogReadCJCChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadDIOChannels.htm">cbLogReadDIOChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadTimeTags.htm">cbLogReadTimeTags()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogSetPreferences.htm">cbLogSetPreferences()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/DataLogger_Functions_for_NET/ConvertFile.htm">ConvertFile()</a>, 
+<a href="../../Function_Reference/DataLogger_Functions_for_NET/GetAIChannelCount.htm">GetAIChannelCount()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetAIInfo.htm">GetAIInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetCJCInfo.htm">GetCJCInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetDIOInfo.htm">GetDIOInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetFileInfo.htm">GetFileInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetFileName.htm">GetFileName()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetPreferences.htm">GetPreferences()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetSampleInfo.htm">GetSampleInfo()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadAIChannels.htm">ReadAIChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadCJCChannels.htm">ReadCJCChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadDIOChannels.htm">ReadDIOChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadTimeTags.htm">ReadTimeTags()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/SetPreferences.htm">SetPreferences()</a></p>
+
+<p class="indent1">Python for Windows: None; operation in data logging mode is not supported.</p>
+
+<p class="indent1">The cbLogGetCJCInfo() function and the GetCJCInfo() method return the number of CJC temperature channels logged in the binary file (&quot;0&quot; or &quot;2&quot;.) </p>
+
+<p class="indent1">The cbLogGetDIOInfo() function and the GetDIOInfo() method return the number of digital I/O channels logged in the binary file (&quot;0&quot; to &quot;8&quot;.)</p>
+
+<p><strong>Delimiter</strong></p>
+<p class="indent1">Comma, Semicolon, Space, Tab</p>
+
+<p><strong>LoggingUnits</strong></p>
+<p class="indent1">Temperature, Raw</p>
+
+<p><strong>Units</strong></p>
+<p class="indent1">Celsius, Fahrenheit, Kelvin</p>
+
+<p><strong>TimeFormat</strong></p>
+<p class="indent1">TwelveHour, TwentyFourHour</p>
+
+<p><strong>TimeZone</strong></p>
+<p class="indent1">Local, GMT</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+
+<p class="indent1">Causes the LED on a USB device to blink.</p>
+<p class="indent1">When you have several modules connected to the computer, use these functions to identify a particular device by making its LED blink.</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><em>Identifier</em> text box</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <em>Firmware Version</em> (read only)</p>
+
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1"><em>Chan 0:</em> through <em>Chan 7:</em> drop-down combo box</p>
+
+<p><strong>Time format</strong></p>
+<p class="indent1"><em>Use 24-hour Time Format</em> checkbox</p>
+
+<p><strong>Time Zone</strong></p>
+<p class="indent1"><em>Local</em>, <em>GMT</em> radio buttons</p>
+
+<p><strong>Temperature unit</strong></p>
+<p class="indent1"><em>Celcius</em>, <em>Fahrenheit</em>, and <em>Kelvin</em> radio buttons</p>
+
+<p><strong>File convert</strong></p>
+<p class="indent1"><em>Celcius</em>, <em>Fahrenheit</em>, and <em>Kelvin</em> radio buttons</p>
+
+<p><strong>Note</strong>: Alarm settings are stored on the device, and can only be changed though InstaCal.</p>	
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></p>
+<p class="indent2">ConfigItem = BIUSERDEVIDNUM</p>
+	<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceIdNum.htm">GetUserDeviceIdNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a></p>
+	<p class="indent2">config_item = USERDEVIDNUM</p>	
+	
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+<p class="indent2">InfoType = BOARDINFO</p>
+<p class="indent2">ConfigItem = BICHANTCTYPE</p>
+<p class="indent2">ConfigVal = TC_TYPE_J, TC_TYPE_K, TC_TYPE_R, TC_TYPE_S, TC_TYPE_B, TC_TYPE_E, TC_TYPE_T, TC_TYPE_N</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetChanTcType.htm">GetChanTcType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetChanTcType.htm">BoardConfig.SetChanTcType()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CHANTCTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TcType.htm">TcType</a> enum</p>
+
+<p><strong>Temperature unit</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+<p class="indent2">InfoType = BOARDINFO</p>
+<p class="indent2">ConfigItem = BITEMPSCALE</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetTempScale.htm">GetTempScale()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTempScale.htm">SetTempScale()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">info_type = BOARDINFO</p>
+	<p class="indent2">config_item = TEMPSCALE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TempScale.htm">TempScale</a> enum</p>
+
+<p><strong>Preferences</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/DataLogger_Functions/cbLogSetPreferences.htm">cbLogSetPreferences()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/DataLogger_Functions_for_NET/SetPreferences.htm">SetPreferences()</a></p>
+
+<p><strong>Logger Settings</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/DataLogger_Functions/cbLogConvertFile.htm">cbLogConvertFile()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogGetAIChannelCount.htm">cbLogGetAIChannelCount()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadAIChannels.htm">cbLogReadAIChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadCJCChannels.htm">cbLogReadCJCChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadDIOChannels.htm">cbLogReadDIOChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions/cbLogReadTimeTags.htm">cbLogReadTimeTags()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/DataLogger_Functions_for_NET/ConvertFile.htm">ConvertFile()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/GetAIChannelCount.htm">GetAIChannelCount()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadAIChannels.htm">ReadAIChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadCJCChannels.htm">ReadCJCChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadDIOChannels.htm">ReadDIOChannels()</a>, <a href="../../Function_Reference/DataLogger_Functions_for_NET/ReadTimeTags.htm">ReadTimeTags()</a></p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN</p>
+	
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVVERSION</p>
+	<p class="indent2">dev_num = MAIN</p>
+	
+<p><strong>Note</strong>: Alarm settings are stored on the device, and can only be changed though InstaCal.</p>	
+
+<!-- HW Considerations ======================================================-->
+<h3>Hardware considerations</h3>
+
+<h5>Logging and storing measurement data</h5>
+<p>Temperature measurements can be stored on a CompactFlash memory card (64 MB CF card included with hardware). Each sample is stored on the card as a binary file. You set up the following logging options through InstaCal:</p>
+<ul>	
+	<li>the temperature input channel(s) to log</li>
+	<li>the channel format &ndash; raw data or temperature</li>
+	<li>the start mode to begin a logging session</li>
+	<li>the interval in seconds between samples</li>
+	<li>the alarm conditions used to trigger the DIO bits</li>
+</ul>
+<p>InstaCal provides further options for copying, converting, and deleting the binary files. You can access log data stored on the memory card with a CompactFlash reader, or by transferring the files from InstaCal to a computer for processing and conversion using the USB bus.</p>
+
+<p><strong>Note:</strong> A card reader is not required to access log data on a device installed with firmware 3.0 and later. A device with this firmware version appears in Windows Explorer as a removable drive from which you can directly access the log data.</p>
+
+<h5>External power required for data logging</h5>
+<p>Due to processing limitations, data logging to the memory card is not allowed when the device is connected to an active USB bus on the computer. When operating as a data logger, disconnect the USB cable from the computer, and connect the external power supply shipped with the device.</p>
+
+<p><strong>Note</strong>: When using a self-powered hub, make sure it is attached to the PC USB port <em>before</em> connecting it to a USB-5200 Series device. If a powered hub is connected to the device first, it may be detected by the device as a power supply and go into logging mode.</p>
+
+<h5>Configuring the DIO channels to generate alarms</h5>
+<p>USB-5200 Series devices provide eight independent temperature alarms. Each alarm controls an associated digital I/O channel as an alarm output. The input to each alarm is one of the temperature input channels. Use InstaCal to set up the temperature conditions used to activate an alarm, and the output state of the channel when activated (active high or low).</p>
+
+<p>Digital channels that are configured as alarms will power up in an output state. When an alarm is activated, the associated DIO channel is driven to the output state defined by the alarm configuration.</p>
+
+<p>The alarms function both in data logging mode and while attached to the USB port on a computer. The alarm configurations are stored in non-volatile memory on the device and are loaded on power up.</p>
+
+<h5>Pacing temperature readings</h5>
+<p>The internal update rate for temperature measurement is a fixed value for these devices. If the UL reads the device faster than the internal update rate, temperature readings &quot;repeat.&quot; For example, if using <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a  href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a> in a loop to measure a rapidly changing temperature, readings do not change for several iterations of the loop, then &quot;jump&quot; when the update occurs internally.</p>
+
+<h5>Using single sensors with cbTInScan()</h5>
+<p>When using single sensors for RTD or thermistor sensors, ignore the data for channels that do not have sensors attached. It is best to use <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a  href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>/<a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a> for these configurations, since you can select the channels to read. If you use <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a>/<a  href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a>/<a href="../../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a>, however, data for all channels over the entire range of channels are returned. Since some channels are not populated in this configuration, you should filter out the data for channels without sensors.</p>
+
+<h5><a name="noscale">NOSCALE</a></h5>
+<p>Specify the NOSCALE option to retrieve raw data in volts or resistance from the device. When NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</p>
+
+<h5>Saving configuration settings</h5>
+<p>InstaCal allows you to save device configuration settings to a file, or to load a configuration from a previously saved file.</p>
+
+<ul>	
+	<li>Each USB-5203 channel can be configured to measure temperature data collected by one of five categories of temperature sensors: thermistors, thermocouples (one of eight types), RTDs, semiconductors, and <em>Disabled</em>.</li>	
+	<li>Each USB-5201 channel can be configured to measure temperature data collected by one of eight thermocouple types.</li>
+</ul>
+
+<h5>Recommended warm-up time</h5>
+<p>Allow the device to warm-up for 30 minutes before taking measurements. This warm-up time minimizes thermal drift and achieves the specified rated accuracy of measurements.</p>
+
+<p>For RTD and thermistor measurements, this warm-up time is also required to stabilize the internal current reference.</p>
+
+<h5>Calibration</h5>
+<p>Any time you change the sensor category for the USB-5203, calibration is automatically performed by InstaCal. If the device is not warmed up when this occurs, calibrate the device again after the specified warm-up time.</p>
+
+<h5>Error temperature values</h5>
+<ul>	
+	<li><em>-9999</em> is returned when a value is out of range or an open connection is detected.</li>	
+	<li><em>-9000</em> is returned when the device is not ready. This usually occurs right after the device is powered up and calibration factors are being loaded.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDaqInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDaqInScan()</h1>
+
+<p>Scans analog, digital, counter, and temperature input channels synchronously, and stores the samples in an array. This function only works with boards that support synchronous input.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDaqInScan(int BoardNum, short ChanArray[], short ChanTypeArray[], short GainArray[], int ChanCount, long* Rate, long *PretrigCount, long *TotalCount, int MemHandle, int Options);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDaqInScan(ByVal BoardNum&amp;, ChanArray%, ChanTypeArray%, GainArray%, ByVal ChanCount&amp;, CBRate&amp;, PretrigCount&amp;, CBCount&amp;, ByVal MemHandle&amp;, ByVal Options&amp;) As Long</p>
+
+<!--  Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must support synchronous input.</p>
+
+<p class="indent1"><em>ChanArray</em></p>
+<p class="indent2">Array containing channel values. Valid channel values are analog input channels, digital ports, counter input channels, and temperature input channels of the device.</p>
+
+<p class="indent1"><em>ChanTypeArray</em></p>
+<p class="indent2">Array containing channel types. Each element of this array defines the type of the corresponding element in the ChanArray. Set to one of the constants in the &quot;<a href="#ChanTypeArray">ChanTypeArray argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>GainArray</em></p>
+<p class="indent2">Array containing A/D range codes. If the corresponding element in the ChanArray is not an analog input channel, the range code for this channel is ignored.</p>
+
+<p class="indent1"><em>ChanCount</em></p>
+<p class="indent2">Number of elements in each of the three arrays - ChanArray, ChanTypeArray, and GainArray.</p>
+
+<p class="indent1"><em>Rate</em></p>
+<p class="indent2">The sample rate at which samples are acquired, in samples per second per channel.</p>
+<p class="indent2">Rate also returns the value of the actual rate set, which may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>PretrigCount</em></p>
+<p class="indent2">Sets the number of pre-trigger samples to collect. Specifies the number of samples to collect before the trigger occurs. This function won't run in pre-trigger mode if PreTrigCount is set to zero. PreTrigCount is ignored if the EXTTRIGGER option is not specified.</p>
+<p class="indent2">PreTrigCount also returns the value of the actual pre-trigger count set, which may be different from the requested pre-trigger count, because pre-trigger count must be a multiple of ChanCount.</p>
+<p class="indent2">PreTrigCount must be evenly divisible by the number of channels being scanned (ChanCount). If it is not, this function adjusts the number (up) to the next valid value, and returns that value to the PreTrigCount argument.</p>
+
+<p class="indent1"><em>TotalCount</em></p>
+<p class="indent2">Total number of samples to collect. Specifies the total number of samples to collect and store in the buffer. TotalCount must be greater than PreTrigCount.</p>
+<p class="indent2">TotalCount also returns the value of the actual total count set, which may be different from the requested total count because total count must be a multiple of ChanCount.</p>
+<p class="indent2">TotalCount must be evenly divisible by the number of channels being scanned (ChanCount). If it is not, this function adjusts the number (down) to the next valid value, and returns that value to the TotalCount argument.</p>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated. For 16-bit data, create the buffer with <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a>. For data that is &gt;16-bit and &#8804;32-bit, use <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a>. For data that is &gt;32-bit and &#8804;64-bit, use <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a>. When using scaled data, use  <a href="../Windows_Memory_Management_Functions/cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>.</p>
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. This field may contain any combination of non-contradictory choices in the &quot;<a href="#Options">Options argument values</a>&quot; section below.</p>
+
+<!-- Returns =====================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>Rate &ndash; Actual sampling rate used.</li>	
+	<li>PreTrigCount &ndash; Actual pre-trigger count used.</li>	
+	<li>TotalCount &ndash; Actual total count used.</li>	
+	<li>MemHandle &ndash; Collected data returned via the Windows buffer.</li>
+</ul>
+
+<!-- ChanTypeArray argument values ================================-->
+<h3><a name="ChanTypeArray"></a>ChanTypeArray argument values</h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="18%">ANALOG</td><td>Analog input channel.</td></tr>
+<tr><td width="18%">ANALOG_SE</td><td>Analog input channel, single-ended mode.</td></tr>
+<tr><td width="18%">ANALOG_DIFF</td><td>Analog input channel, differential mode.</td></tr>
+
+<tr><td width="18%">DIGITAL</td><td>Digital port; not programmable.</td></tr>
+<tr><td>DIGITAL8</td><td>8-bit digital input port.</td></tr>
+<tr><td>DIGITAL16</td><td>16-bit digital input port. (FIRSTPORTA only)</td></tr>
+<tr><td>PADZERO</td><td>Placeholder channel; fills the corresponding data elements with zero.</td></tr>
+
+<tr><td>CJC</td><td>CJC channel.</td></tr>
+
+<tr><td width="18%">CTR</td><td>Counter channel.</td></tr>
+<tr><td>CTR16</td><td>16-bit counter.</td></tr>
+<tr><td>CTR32LOW</td><td>Lower 16-bits of a 32-bit counter.</td></tr>
+<tr><td>CTR32HIGH</td><td>Upper 16-bits of a 32-bit counter.</td></tr>
+
+<tr><td>CTRBANK0</td><td>Bank 0 of a counter.</td></tr>
+<tr><td>CTRBANK1</td><td>Bank 1 of a counter.</td></tr>
+<tr><td>CTRBANK2</td><td>Bank 2 of a counter.</td></tr>
+<tr><td>CTRBANK3</td><td>Bank 3 of a counter.</td></tr>
+
+<tr><td>SETPOINTSTATUS</td><td>The setpoint status register. This is a bit field indicating the state of each of the setpoints. A &quot;1&quot; indicates that the setpoint criteria has been met.</td></tr>
+<tr><td>TC</td><td>Thermocouple channel. <br><br>The <a href="../Miscellaneous_Functions/cbGetTCValues.htm">cbGetTCValues()</a> function can be used to convert raw thermocouple data to data on a temperature scale (CELSIUS, FAHRENHEIT, or KELVIN). <strong>Note</strong>: If at least one TC channel is listed in the channel array, and averaging is enabled for that channel, the averaging will be applied to all of the channels listed in the channel array.</td></tr>
+</table>
+
+<!--------------------------------------  ChanTypeArray flag values ------------------------------------>
+<h3><a name="ChanTypeArray_Flag"></a>ChanTypeArray flag values</h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="18%">SETPOINT_ENABLE</td><td>Enables a setpoint. When this option is specified, it must be OR'ed with the ChanTypeArray argument values. <br><br>You set the setpoint criteria with the <a 
+ href="cbDaqSetSetpoints.htm">cbDaqSetSetpoints()</a> function. The number of channels set with the SETPOINT_ENABLE flag must match the number of setpoints set by the cbDaqSetSetpoints() function's SetpointCount argument.</td></tr>
+</table>
+
+
+<p class="indent2"></p>
+
+<!--  Options argument values ==========================================================-->
+<h3><a name="Options"></a>Options argument values</h3>
+
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="18%">BACKGROUND</td><td>When the BACKGROUND option is used, control returns immediately to the next line in your program, and the data collection into the buffer continues in the background. If the BACKGROUND option is not used, the cbDaqInScan() function does not return control to your program until all of the requested data has been collected and returned to the buffer. <br><br>Use <a href="../Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> with DAQIFUNCTION to check on the status of the background operation. Use <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with DAQIFUNCTION to terminate the background process before it has completed. Execute cbStopBackground() after normal termination of all background functions, in order to clear variables and flags.</td></tr>
+
+<tr><td>BLOCKIO</td><td>A/D transfers are handled in blocks (by REP-INSW for example). <strong>BLOCKIO is not recommended for slow acquisition rates.</strong> If the rate of acquisition is very slow (for example less than 200 Hz) BLOCKIO is probably not the best choice for transfer mode. The reason for this is that status for the operation is not available until one packet of data has been collected (typically 512 samples). The implication is that if acquiring 100 samples at 100 Hz using BLOCKIO, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is by 
+ using cbStopBackground() with DAQIFUNCTION. Normally this option should be used in combination with BACKGROUND so that your program will regain control.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>Conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal. When this option is used, the Rate argument is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>Sampling will not begin until the trigger condition is met (refer to the <a href="cbDaqSetTrigger.htm">cbDaqSetTrigger()</a> function).</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>Rate</em> argument above).</td></tr>
+
+<tr><td>NOCALIBRATEDATA</td><td>Turns off real-time software calibration for boards which are software calibrated, by applying calibration factors to the data on a sample by sample basis as it is acquired. Turning off software calibration saves CPU time during a high speed acquisition run, which may be required if your processor is less than a 150 MHz Pentium and you require an acquisition speed faster than 200 kHz. These numbers may not apply to your system. Only trial will tell for sure. DO NOT use this option if you do not have to. If this option is used, the data must be calibrated after the acquisition run with <a href="../Analog_IO_Functions/cbACalibrateData.htm">cbACalibrateData()</a>.</td></tr>
+
+<tr><td>NOCLEAR</td><td>Disables the clearing of counters when the scan starts.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event (described below). The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until cbStopBackground() is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count. Use the <a href="../Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> ConfigItem option BIADTRIGCOUNT to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the cbAInScan() Count argument, the trigger count will be set to the value of the Count argument.
+<br><br>Specify the CONTINUOUS option with the trigger count set to zero to fill the buffer with Count samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td><a name="scaledata">SCALEDATA</a></td><td>Converts raw scan data &mdash; to voltage, temperature, and so on, depending upon the selected channel sensor category &mdash; during the analog input scan, and puts the scaled data directly into the user buffer. The user buffer should have been allocated with <a href="../Windows_Memory_Management_Functions/cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>.
+<br>
+Results using SCALEDATA may be slightly different from results using <a href="../../Function_Reference/Miscellaneous_Functions/cbToEngUnits.htm">cbToEngUnits()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use cbToEngUnits().</td></tr>
+
+<tr><td>SINGLEIO</td><td>A/D transfers to memory are initiated by an interrupt. One interrupt per conversion. Rates attainable using SINGLEIO are PC-dependent and generally less than 10 kHz.</td></tr>
+
+</table>
+
+</body>
+</html>

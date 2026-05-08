@@ -1,0 +1,103 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbCFreqIn()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h2>cbCFreqIn() function</h2>
+
+<p>Measures the frequency of a signal. This function is only used with 9513 counters. This function uses internal counters #4 and #5.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbCFreqIn(int BoardNum, int SigSource, int GateInterval, 
+ unsigned short *Count, long *Freq)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbCFreqIn(ByVal BoardNum&amp;, ByVal SigSource&amp;, 
+ ByVal GateInterval&amp;, Count%, Freq&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have a 9513 counter.</p>
+
+<p class="indent1"><em>SigSource</em></p>
+<p class="indent2">Specifies the source of the signal from which the frequency is calculated.</p>
+<p class="indent2">The signal to be measured is routed internally from the source specified by SigSource to the clock input of counter 5. On boards with more than one 9513 chip, there is more than one counter 5. Which counter 5 is used is also determined by SigSource. Set it to one of the constants in the &quot;<a href="#SigSource">SigSource argument values</a>&quot; section below.</p>
+
+<p class="indent2">The value of SigSource determines which chip will be used. CTRINPUT6 through CTRINPUT10, FREQ6 through FREQ10 and GATE6 through GATE9 indicate chip two will be used. The signal to be measured must be present at the chip two input specified by SigSource. Also, the gating connection from counter 4 output to counter 5 gate must be made between counters 4 and 5 OF THIS CHIP (see below).</p>
+
+<p class="indent2">Refer to board-specific information in the <em>UL  Users Guide</em> to determine valid values for your board.</p>
+
+<p class="indent1"><em>GateInterval</em></p>
+<p class="indent2">Gating interval in milliseconds (must be &gt; 0). Specifies the time (in milliseconds) that the counter will be counting. The optimum GateInterval depends on the frequency of the measured signal. The counter can count up to 65,535.</p>
+
+<p class="indent2">If the gating interval is too low, then the count will be too low and the resolution of the frequency measurement will be poor. For example, if the count changes from 1 to 2 the measured frequency doubles.</p>
+
+<p class="indent2">If the gating interval is too long the counter will overflow and a <a href="../../Misc/Error_Codes.htm#FREQOVERRUN">FREQOVERRUN</a> error will occur.</p>
+
+<p class="indent2">The cbCFreqIn function does not return until the GateInterval has expired. There is no background option. Under Windows, this means that window activity will stop for the duration of the call. Adjust the GateInterval so this does not pose a problem to your user interface.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">The raw count is returned here.</p>
+
+<p class="indent1"><em>Freq</em></p>
+<p class="indent2"><span>The measured frequency in&nbsp;Hz is returned here.</span></p>
+
+<!-- Returns ========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>Count - Count that the frequency calculation is based on is returned here</li>	
+	<li>Freq - Measured frequency in&nbsp;Hz is returned here</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- SigSource argument values =====================================-->
+<h3><a name="SigSource">SigSource argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="sigSource argument values">
+<tr><td width="25%" rowspan="3">One 9513 chip<br>(Chip 1 used):</td><td>CTRINPUT1 through CTRINPUT5</td></tr>
+<tr><td>GATE1 through GATE4</td></tr>
+<tr><td>FREQ1 through FREQ5</td></tr>
+<tr><td rowspan="3">Two 9513 chips<br>(Chip 1 or Chip 2 used):</td><td>CTRINPUT1 through CTRINPUT10</td></tr>
+<tr><td>GATE 1 through GATE 9 (excluding gate 5)</td></tr>
+<tr><td>FREQ1 through FREQ10</td></tr>
+<tr><td rowspan="3">Four 9513 chips<br>(Chips 1- 4 may be used):</td><td>CTRINPUT1 through CTRINPUT20</td></tr>
+<tr><td>GATE1 through GATE19 (excluding gates 5, 10, and 15)</td></tr>
+<tr><td>FREQ1 through FREQ20</td></tr>
+</table>
+
+<!-- Notes ========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This function requires an electrical connection between counter 4 output and counter 5 gate. This connection must be made between counters 4 and 5 <em>on the chip determined</em> by SigSource.</li>
+	
+	<li><a href="cbC9513Init.htm">cbC9513Init()</a> must be called for each ChipNum that will be used by this function. The values of FOutDivider, FOutSource, Compare1, Compare2, and TimeOfDay are irrelevant to this function and may be any value shown in the <a href="cbC9513Init.htm">cbC9513Init()</a> function description.</li>
+	
+	<li>If you select an external clock source for the counters, the GateInterval, Count, and Freq settings are only valid if the external source is 1&nbsp;MHz. Otherwise, you need to scale the values according to the frequency of the external clock source. </li>
+	<li class="none">For example, for an external clock source of 2&nbsp;MHz, increase your GateInterval setting by a factor of 2, and also double the Count and Freq values returned when analyzing your results.</li>
+</ul>
+
+</body>
+</html>

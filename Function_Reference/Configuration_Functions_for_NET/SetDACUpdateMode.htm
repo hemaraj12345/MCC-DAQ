@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>BoardConfig.SetDACUpdateMode()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>BoardConfig.SetDACUpdateMode() </h1>
+
+<p>Sets the update mode for a digital-to-analog converter (DAC).</p>
+
+<p>Member of the <a href="../../CLASSES/cBoardConfig_Class.htm">cBoardConfig</a> class. Accessible from the <a href="BoardConfig_property.htm">MccBoard.BoardConfig</a> property.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function SetDACUpdateMode(ByVal devNum as Integer, ByVal configVal As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo SetDACUpdateMode(int devNum, int configVal)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>devNum</em></p>
+<p class="indent2">Number of the channel whose update mode you want set.</p>
+
+<p class="indent1"><em>configVal</em></p>
+<p class="indent2">When set to 0, the DAC update mode is <em>immediate</em>. Values written with <a href="../Analog_IO_Functions_for_NET/AOut.htm">AOut()</a> or <a href="../Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a> are automatically output by the DAC channels.</p>
+
+<p class="indent2">When set to 1, the DAC update mode is <em>on command</em>. Values written with AOut() or AOutScan() are not output by the DAC channel(s) until a <a href="DACUpdate.htm">DACUpdate()</a> method call is made.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+</body>
+</html>

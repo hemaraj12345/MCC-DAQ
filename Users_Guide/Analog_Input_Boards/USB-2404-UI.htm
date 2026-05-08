@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-2404-UI</title>
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>USB-2404-UI</h1>
+
+<p>The USB-2404-UI supports the following features:</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog input</h2>
+<p><strong>Functions</strong></p>
+<p class="Indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn32.htm">cbAIn32()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbVIn32.htm">cbVIn32()</a>
+</p>
+ 
+<p class="Indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn32.htm">AIn32()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a>,
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/VIn32.htm">VIn32()</a> 
+</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/AI-python/a_in.htm">a_in()</a>, <a href="../../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a>, 
+<a href="../../Function_Reference/AI-python/a_load_queue.htm">a_load_queue()</a>, 
+<a href="../../Function_Reference/AI-python/v_in_32.htm">v_in_32()</a>
+</p>
+ 
+<p><strong>Options</strong></p>
+<p class="Indent1">BACKGROUND, CONTINUOUS, BLOCKIO, HIGHRESRATE, SCALEDATA</p>
+ 
+<p><strong>HighChan</strong></p>
+<p class="Indent1">0 to 3</p>
+ 
+<p><strong>Count</strong></p>
+<p class="Indent1">When using input scanning, Count must be an integer multiple of the number of channels in the scan.</p>
+
+<p><strong>Rate</strong></p>
+<p class="Indent1">No channels configured in TC mode:</p>
+<ul class="sub">
+ 	<li>High speed mode: 100 Hz</li>
+	<li>Best 60 Hz rejection: 9.09 Hz</li>
+	<li>Best 50 Hz rejection: 7.69 Hz</li>
+	<li>High resolution: 2 Hz</li>
+</ul>
+ 
+<p class="Indent1">One or more channels configured in TC mode:</p>
+<ul class="sub">
+ 	<li>High speed mode: 50 Hz</li>
+	<li>Best 60 Hz rejection: 8.33 Hz</li>
+	<li>Best 50 Hz rejection: 7.14 Hz</li>
+	<li>High resolution: 1.96 Hz</li>
+</ul>
+  
+<p><strong>Range</strong></p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:0.6em">
+<tr><td colspan="2"><strong>Voltage mode:</strong></td></tr>
+<tr><td>BIP60VOLTS (&plusmn;60 volts)</td></tr>
+<tr><td>BIP15VOLTS (&plusmn;15 volts)</td></tr>
+<tr><td>BIP4VOLTS (&plusmn;4 volts)</td></tr>
+<tr><td>BIP1VOLTS (&plusmn;1 volts)</td></tr>
+<tr><td>BIPPT125VOLTS (&plusmn;0.125 volts)</td></tr>
+</table>
+</div>
+
+<p class="Indent1">The Range argument is ignored when channels are configured for other input modes.</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+<p><strong>Functions</strong></p>
+
+<p class="Indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="Indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/enable_event.htm">enable_event()</a>, <a href="../../Function_Reference/Misc-python/disable_event.htm">disable_event()</a></p>
+
+<p><strong>Event types</strong></p>
+<p class="Indent1">UL, Python for Windows: ON_DATA_AVAILABLE, ON_END_OF_INPUT_SCAN, ON_SCAN_ERROR</p>
+<p class="Indent1">UL for .NET: OnDataAvailable, OnEndOfInputScan, OnScanError</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbTEDSRead.htm">cbTEDSRead()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/TEDSRead.htm">TEDSRead()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/teds_read.htm">teds_read()</a></p>
+
+<p class="indent1">Reads data from a TEDS sensor into an array.</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<p><strong>ADC timing mode</strong></p>
+<p class="indent1"><em>ADC Timing Mode</em> drop-down combo box.</p>
+
+<p><strong>Temperature units</strong></p>
+<p class="indent1"><em>Temperature units</em> drop-down combo box.</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>ADC timing mode</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIADTIMINGMODE</p>
+	<p class="indent2">ConfigVal = 1 (High speed), 8 (60 Hz rejection), 9 (50 Hz rejection), 15 (high resolution)</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetAdTimingMode.htm">GetAdTimingMode()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetAdTimingMode.htm">SetAdTimingMode()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = ADTIMINGMODE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.AdTimingMode.htm">AdTimingMode</a> enum</p>
+
+<p><strong>Temperature units</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BITEMPSCALE</p>
+	<p class="indent2">ConfigVal = CELSIUS, FAHRENHEIT, KELVIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetTempScale.htm">GetTempScale()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTempScale.htm">SetTempScale()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = TEMPSCALE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TempScale.htm">TempScale</a> enum</p>
+
+<p><strong>Channel type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIADCHANTYPE</p>
+	<p class="indent2">ConfigVal = AI_CHAN_TYPE_VOLTAGE, AI_CHAN_TYPE_CURRENT,	AI_CHAN_TYPE_RESISTANCE_10K4W, AI_CHAN_TYPE_RESISTANCE_1K4W, AI_CHAN_TYPE_RESISTANCE_10K2W, 	AI_CHAN_TYPE_RESISTANCE_1K2W, AI_CHAN_TYPE_TC, AI_CHAN_TYPE_RTD_1000OHM_4W, AI_CHAN_TYPE_RTD_100OHM_4W, AI_CHAN_TYPE_RTD_1000OHM_3W, AI_CHAN_TYPE_RTD_100OHM_3W, AI_CHAN_TYPE_QUART_BRIDGE_350OHM, AI_CHAN_TYPE_QUART_BRIDGE_120OHM, AI_CHAN_TYPE_HALF_BRIDGE, AI_CHAN_TYPE_FULL_BRIDGE_62PT5mVV, AI_CHAN_TYPE_FULL_BRIDGE_7PT8mVV</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetAIChanType.htm">GetAIChanType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetAIChanType.htm">SetAIChanType()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = ADCHANTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.AiChanType.htm">AiChanType</a> enum</p>
+
+<p><strong>RTD type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BICHANRTDTYPE</p>
+	<p class="indent2">ConfigVal = RTD_PT_3750, RTD_PT_3850, RTD_PT_3851, RTD_PT_3911, RTD_PT_3916, RTD_PT_3920, RTD_PT_3928, Custom</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetChanRtdType.htm">GetChanRtdType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetChanRtdType.htm">SetChanRtdType()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CHANTCTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.PlatinumRTDType.htm">PlatinumRTDType</a></p>
+	
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BICHANTCTYPE</p>
+	<p class="indent2">ConfigVal = TC_TYPE_J, TC_TYPE_K, TC_TYPE_R, TC_TYPE_S, TC_TYPE_B, TC_TYPE_E, TC_TYPE_T, TC_TYPE_N</p>	
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetChanTcType.htm">GetChanTcType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetChanTcType.htm">SetChanTcType()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CHANTCTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TcType.htm">TcType</a> enum</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+<h5>VIn32()</h5>
+<p>Only use cbVIn32()/VIn32()/v_in_32() when the channel type is set to Voltage. Using this method with other channel types will return a BADADCHAN error.</p>
+
+<h5>HIGHRESRATE</h5>
+<p>Specify this scan option with cbAInScan()/AInScan to acquire data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;.</p>
+
+<h5>Retrieving data from the Windows buffer</h5>
+<p>Since these are high resolution devices, use cbWinBufAlloc32()/WinBufAlloc32Ex()/win_buf_alloc_32() to specify the buffer size when scanning data. To retrieve data from the buffer, call cbWinBufToArray32()/WinBufToArray32()win_buf_to_array_32().</p>
+
+</body>
+</html>

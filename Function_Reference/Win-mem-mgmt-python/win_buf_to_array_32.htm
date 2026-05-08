@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>win_buf_to_array_32()</title>
+
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>win_buf_to_array_32()</h1>
+<p>Copies 32-bit data from a Windows memory buffer into an array.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">win_buf_to_array_32(memhandle, data_array, first_point, count)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">The memory handle that was returned by <a href="win_buf_alloc_32.htm">win_buf_alloc_32()</a> when the buffer was allocated. The buffer should contain the data that you want to copy.</p>
+
+<p class="indent1"><em>data_array (POINTER(c_ulong))</em></p>
+<p class="indent2">The C array that the data is copied to.</p>
+
+<p class="indent1"><em>first_point (int)</em></p>
+<p class="indent2">Index of the first point in the memory buffer that data is copied from</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">The number of data points to copy.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>
+	<li>This function copies data from a Windows global memory buffer to an array. This would typically be used to retrieve data from the buffer after executing an input scan function.</li>
+	
+	<li>Using the first_point and count parameter it is possible to copy only a portion of the buffer to the array. This can be useful if you want foreground code to manipulate previously collected data while a BACKGROUND scan continues to collect new data.</li>
+
+	<li>Although this function is available to Python programs, it is not necessary, since it is possible to manipulate the memory buffer directly by casting the memhandle returned from win_buf_alloc_32() to the appropriate type. This method avoids having to copy the data from the memory buffer to an array.</li>
+
+	<li class="none">Refer to the following example:</li>
+</ul>
+
+<div style="margin-left:3em">
+
+<p class="indent1">From pyul import ul<br>count = 1000</p>
+
+<p class="code1"><em># Allocate the buffer and cast it to an unsigned short</em><br>
+memhandle = ul.win_buf_alloc_32(count)<br>
+data_array = ctypes.cast(memhandle, ctypes.POINTER(ctypes.c_ulong))</p><br>
+
+<p class="code1"><em># Run the input scan</em><br>
+ul.a_in_scan(0, 0, 0, count, 100, ULRange.BIP5VOLTS, memhandle, 0)</p><br>
+
+<p class="code1"><em># Print the results</em><br>
+for i in range(0, count):</p>
+<p class="code2">print(&quot;Data[&quot; + str(i) + &quot;] = &quot; + str(data_array[i]) + &quot;\n&quot;)</p><br>
+
+<p class="code1"><em># Free the buffer and set the data_array to None</em><br>
+ul.win_buf_free(memhandle)<br>
+data_array = None</p>
+</div>
+
+</body>
+</html>

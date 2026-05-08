@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Device Discovery with Python</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Device Discovery with Python</h1>
+
+<!-- Functions ============================================================================-->
+<h4>Detecting and creating devices</h4>
+<p>The API provides functions for detecting and creating USB, Bluetooth, and/or Ethernet devices within the Universal Library without running InstaCal.</p>
+
+<ul>	
+		<li><a href="get_daq_device_inventory.htm">get_daq_device_inventory()</a> &ndash; Detects USB, Bluetooth and/or Ethernet DAQ devices, and returns <a href="daq_device_descriptor_type.htm">device descriptors</a> of the detected devices.</li>
+
+	<li><a href="get_net_device_descriptor.htm">get_net_device_descriptor()</a> &ndash; Returns the <a href="daq_device_descriptor_type.htm">DAQ device descriptor</a> of the Ethernet device at the specified IP address or host name.</li>
+	
+	<li><a href="create_daq_device.htm">create_daq_device()</a> &ndash; Creates a device object within the Universal Library for the DAQ device specified by the descriptor, and assigns the specified board number to the DAQ device.</li>
+	
+	<li><a href="get_board_number.htm">get_board_number()</a> &ndash; Returns the board number of the specified DAQ device.</li>	
+
+	<li><a href="ignore_instacal.htm">ignore_instacal()</a> &ndash; Prevents the Universal Library from automatically adding a DAQ device has been stored in the cb.cfg file by InstaCal. This function must be the first Universal Library function invoked in the application.</li>
+
+	<li><a href="release_daq_device.htm">release_daq_device()</a> &ndash; Removes the specified DAQ device from the Universal Library, and releases all resources associated with that device.</li>
+</ul>
+
+<!-- Configuration functions ========================================================-->	
+<h4>Retrieving and setting device configuration options</h4>
+<p>The UL API provides functions for retrieving and setting board-level configuration options. If the default configuration is not adequate for your application, and you aren't using InstaCal for board configuration, then you'll need to use these features to change the configuration.</p>
+
+<p>Call <a href="../Config-python/get_config.htm">get_config()</a>/<a href="../Config-python/get_config_string.htm">get_config_string()</a> to retrieve configuration options. Call <a href="../Config-python/set_config.htm">set_config()</a>/<a href="../Config-python/set_config_string.htm">set_config_string()</a> to set configuration options.</p>
+
+
+<!-- Example programs ======================================================-->
+<h4><a name="detectexamples">Example programs</a></h4>
+<p>The following example programs demonstrate how to detect USB, Bluetooth or Ethernet devices:</p>
+<ul>
+	<li>DaqDevDiscovery01 &ndash; discovers DAQ devices, and assigns board numbers to the detected devices.</li>
+	<li>DaqDevDiscovery02 &ndash; discovers network DAQ devices, and assigns board numbers to the detected devices. This example allows specification of parameters to allow detection on a different subnet than the host.</li>
+</ul>
+<p>Universal Library example programs are installed by default when you install the UL software.</p>
+
+</body>
+</html>

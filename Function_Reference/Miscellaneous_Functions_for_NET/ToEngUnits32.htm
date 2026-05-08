@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>ToEngUnits32()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>ToEngUnits32()</h1>
+<p>Converts an integer count value to an equivalent double precision voltage (or current) value. This method is typically used to obtain a voltage value from data received from an A/D with methods such as <a href="../Analog_IO_Functions_for_NET/AIn32.htm">AIn32()</a>.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbToEngUnits32()">ToEngUnits32</a>(ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal dataVal As Integer, ByRef engUnits As Double) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function ToEngUnits32(ByVal range As MccDaq.Range, ByVal dataVal As UInteger, ByRef engUnits As Double) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">Public MccDaq.ErrorInfo ToEngUnits32(MccDaq.Range range, uint dataVal, out double engUnits)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo ToEngUnits32(MccDaq.Range range, int dataVal, out double engUnits)</p>
+
+<!-- Parameters ======================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">Voltage (or current) range to use for the conversion to engineering units. When using this method to obtain engineering units from a value received from an A/D board, keep in mind that some A/D boards have programmable voltage ranges, and others set the voltage range via switches on the board. In either case, the desired range must be passed to this method. Refer to board-specific information for valid range settings.</p>
+
+<p class="indent1"><em>dataVal</em></p>
+<p class="indent2">An integer count value (typically, one returned from an A/D board) to convert to engineering units.</p>
+
+<p class="indent1"><em>engUnits</em></p>
+<p class="indent2">The double precision voltage (or current) value that is equivalent to <em>dataVal</em> is returned to this variable. The value will be within the range specified by the <em>range</em> parameter using the resolution of the A/D on the board.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>engUnits &ndash; the engineering units value equivalent to dataVal is returned to this variable.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This method is typically used to obtain a voltage (or current) value from data received from an A/D with methods such as <a href="../Analog_IO_Functions_for_NET/AIn32.htm">AIn32()</a>.</li>
+	<li>This method should be used for devices with a resolution of 20-bits or more.</li>
+		<li class="none">The default resolution of this method is 32-bits, so if the device has neither analog input nor analog output, the result will be a 32-bit conversion.</li>
+	<li class="none">If the device has both analog input and analog output, the resolution and transfer function of the D/A converter on the device is used.</li>
+</ul>
+
+</body>
+</html>

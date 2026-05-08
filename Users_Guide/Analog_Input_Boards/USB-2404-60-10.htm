@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-2404-60 and USB-2404-10</title>
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body>
+<h1>USB-2404-60 and USB-2404-10</h1>
+
+<p>The USB-2404-60 and USB-2404-10 support the following features:</p>
+ 
+<!-- Analog input ==========================================================-->
+<h2>Analog input</h2>
+<p><strong>Functions</strong></p>
+<p class="Indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn32.htm">cbAIn32()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVIn32.htm">cbVIn32()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()*</a></p>
+ 
+<p class="Indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn32.htm">AIn32()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VIn32.htm">VIn32()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()*</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/AI-python/a_in.htm">a_in()</a>, <a href="../../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a>, <a href="../../Function_Reference/AI-python/a_load_queue.htm">a_load_queue()*</a>, <a href="../../Function_Reference/AI-python/a_trig.htm">a_trig()</a></p>
+ 
+ <p>*The gain-queue can contain up to four elements of unique channel values. The gain elements are ignored.</p>
+
+ <p><strong>Options</strong></p>
+ <p class="Indent1">BACKGROUND, CONTINUOUS, BLOCKIO, NOCALIBRATEDATA, SCALEDATA</p>
+ 
+ <p><strong>HighChan</strong></p>
+ <p class="Indent1">0 to 3</p>
+ 
+ <p><strong>Count</strong></p>
+ <p class="Indent1">When using input scanning, the Count must be an integer multiple of the number of channels in the scan.</p>
+
+ <p><strong>Rate</strong></p>
+ <p class="Indent1">From 1.612 kS/s up to 50 kS/s per channel</p>
+ 
+ <p><strong>Range</strong></p>
+ <p class="Indent1">USB-2404-60: Ignored - not programmable; fixed at BIP60VOLTS (&plusmn;60 volts)</p>
+ <p class="Indent1">USB-2404-10: Ignored - not programmable; fixed at BIP10VOLTS (&plusmn;10 volts)</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+<p><strong>Functions</strong></p>
+
+<p class="Indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="Indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/enable_event.htm">enable_event()</a>, <a href="../../Function_Reference/Misc-python/disable_event.htm">disable_event()</a></p>
+
+<p><strong>Event types</strong></p>
+<p class="Indent1">UL, Python for Windows: ON_DATA_AVAILABLE, ON_END_OF_INPUT_SCAN, ON_SCAN_ERROR</p>
+<p class="Indent1">UL for .NET: OnDataAvailable, OnEndOfInputScan, OnScanError</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+<h5>Scan rate</h5>
+<p>When scanning at low rates, make sure you account for the granularity of the rate at low speeds by checking the returned rate value.</p>
+<p>If you enter a scan rate between 1 kS/s and &lt;1.612 kS/s, the rate is converted to 1.612 kS/s.</p>
+
+<h5>Retrieving data from the Windows buffer</h5>
+<p>Since these are high resolution devices, use cbWinBufAlloc32()/WinBufAlloc32Ex()/win_buf_alloc_32() to specify the buffer size when scanning data. To retrieve data from the buffer, call cbWinBufToArray32()/WinBufToArray32()win_buf_to_array_32().</p>
+
+</body>
+</html>

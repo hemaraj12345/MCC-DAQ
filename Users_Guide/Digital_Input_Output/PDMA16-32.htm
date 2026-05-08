@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CIO-PDMA16, CIO-PDMA32</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CIO-PDMA16, CIO-PDMA32</h1>
+
+<p>The CIO-PDMA16, CIO-PDMA32 support the following UL and UL for .NET features.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOutScan.htm">cbDOutScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan(),</a> <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DOut()</a>, 
+ <!--kadov_tag{{<spaces>}}-->&nbsp;<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT, FIRSTPORTA, FIRSTPORTB</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 7 using AUXPORT (only <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>/<a  href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a> are supported)</p>
+<p class="indent1">0 to 255 using FIRSTPORTA and FIRSTPORTB</p>
+<p class="indent1">0 to 65,535 using WORDXFER FIRSTPORTA</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 2 using AUXPORT (only <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>/<a 
+ href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a> are supported)</p>
+<p class="indent1">0 to 15 using FIRSTPORTA</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">CIO-PDMA16: 125 kWords</p>
+<p class="indent1">CIO-PDMA32: 750 kWords</p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, WORDXFER</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Digital I/O pacing</h5>
+<p>Hardware pacing, external or internal clock supported.</p>
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>scaled_win_array_to_buf()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>scaled_win_array_to_buf()</h1>
+<p>Copies double precision values from an array into a Windows memory buffer.</p>
+
+<p>The buffer is used by devices that support output scanning of scaled data, for example devices that call <a href="../AI-python/a_out_scan.htm">a_out_scan()</a> using the SCALEDATA option. Create the buffer with <a href="scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>. Refer to hardware-specific information to determine if the device supports scaled data.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">scaled_win_array_to_buf(data_array, memhandle, first_point, count)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>data_array (POINTER(c_double))</em></p>
+<p class="indent2">The C array containing the data to be copied.</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a> when the buffer was allocated. The data will be copied into this buffer.</p>
+
+<p class="indent1"><em>first_point (int)</em></p>
+<p class="indent2">Index of the first point in the memory buffer where the data will be copied.</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">Number of data points to copy</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>
+<li>This function is used in conjunction with the SCALEDATA scan option and <a href="scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>win_array_to_buf()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>win_array_to_buf()</h1>
+<p>Copies data from an array into a Windows memory buffer.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">win_array_to_buf(data_array, memhandle, first_point, count)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>data_array (POINTER(c_ushort)) </em></p>
+<p class="indent2">The C array containing the data to be copied</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="win_buf_alloc.htm">win_buf_alloc()</a> when the buffer was allocated. The data will be copied into this buffer.</p>
+
+<p class="indent1"><em>first_point (int)</em></p>
+<p class="indent2">Index of the first point in the memory buffer where data will be copied to.</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">Number of data points to copy.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This function copies data from an array to a Windows global memory buffer. This would typically be used to initialize the buffer with data before doing an output scan. Using the first_point and count parameters it is possible to fill a portion of the buffer. This can be useful if you want to send new data to the buffer after a BACKGROUND + CONTINUOUS output scan has been started &ndash; for example, during circular buffering.</li>
+	<li class="none">Although this function is available to Python, it is not necessary, since it is possible to manipulate the memory buffer directly by casting the memhandle returned from <a href="win_buf_alloc.htm">win_buf_alloc()</a> to the appropriate type. This method avoids having to copy the data from an array to a memory buffer.</li>
+	<li class="none">Refer to the following example:</li>
+</ul>
+
+<div style="margin-left:3em">
+
+<p class="indent1">From pyul import ul<br>count = 1000</p>
+
+<p class="code1"><em># Allocate the buffer and cast it to an unsigned short</em><br>
+memhandle = ul.win_buf_alloc(count)<br>
+data_array = ctypes.cast(memhandle, ctypes.POINTER(ctypes.c_ushort))</p><br>
+
+<p class="code1"><em># Calculate and store the waveform</em><br>
+for i in range(0, count):</p>
+<p class="code2">data_array[i] = 2047 * (1.0 + math.sin(6.2832 * i / count))</p><br>
+
+<p class="code1"> <em># Output the waveform</em><br>
+ul.a_out_scan(0, 0, 0, count, 100, ULRange.BIP5VOLTS, memhandle, 0)
+<br><br>
+
+<em># Free the buffer and set the data_array to None</em><br>
+ul.win_buf_free(memhandle)<br>
+data_array = None</p>
+</div>
+
+</body>
+</html>

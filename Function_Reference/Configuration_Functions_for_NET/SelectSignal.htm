@@ -1,0 +1,187 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>SelectSignal()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+
+</head>
+
+<!--(Body)=========================================================-->
+<body>
+
+<h1>SelectSignal() method</h1>
+<p>Configures timing and control signals to use specific Auxiliary or DAQ Sync connections as a source or destination.</p>
+
+<p>This method is intended for advanced users. Except for the SyncClk input, you can easily configure all the timing and control signals using InstaCal.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<p><strong>Note</strong>: SelectSignal() is not supported by all board types. Refer to the board-specific information contained in the <em>Universal Library User's Guide</em> for details.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbSelectSignal()">SelectSignal</a>(ByVal direction As <a href="javascript:void(0)" onclick="signaldirectionPopup()">MccDaq.SignalDirection</a>, ByVal signalType As <a href="javascript:void(0)" onclick="signaltypePopup()">MccDaq.SignalType</a>, ByVal connectionPin As <a href="javascript:void(0)" onclick="connectionpinPopup()">MccDaq.ConnectionPin</a>, ByVal polarity As <a href="javascript:void(0)" onclick="signalpolarityPopup()">MccDaq.SignalPolarity</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> SelectSignal(<a href="javascript:void(0)" onclick="signaldirectionPopup()">MccDaq.SignalDirection</a> direction, <a href="javascript:void(0)" onclick="signaltypePopup()">MccDaq.SignalType</a> signal, <a href="javascript:void(0)" onclick="connectionpinPopup()">MccDaq.ConnectionPin</a> connectionPin,<a href="javascript:void(0)" onclick="signalpolarityPopup()">MccDaq.SignalPolarity</a> polarity)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>direction</em></p>
+<p class="indent2">Direction of the specified signal type to be assigned a connector pin. For most signal types, this should be either SignalIn or SignalOut.</p>
+
+<p class="indent2">For the SyncClk, AdcTbSrc and DacTbSrc signals, the external source can also be disabled by specifying Disabled(=0), such that it is neither input nor output.</p>
+
+<p class="indent2">Set it in conjunction with the signalType, connectionPin, and polarity parameters. Refer to the &quot;<a href="#direction">direction, 
+ connectionPin, and polarity parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>signalType</em></p>
+<p class="indent2">Signal type to be associated with a connector pin. Set it to one of the constants in the &quot;<a href="#signalType">signalType parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>connectionPin</em></p>
+<p class="indent2">Designates the connector pin to associate the signal type and direction. Since individual pin selection is not allowed for the DAQ-Sync connectors, all DAQ-Sync pin connections are referred to as <a href="#ds_connector">DsConnector</a>. The MccDaq.ConnectionPin.AuxIn and MccDaq.ConnectionPin.AuxOut settings match their corresponding hardware pin names.</p>
+
+<p class="indent1"><em>polarity</em></p>
+<p class="indent2">AdcTbSrc and DacTbSrc input signals (direction = MccDaq.SignalDirection.SignalIn)  can be set for either rising edge (MccDaq.SignalPolarity.PositiveEdge) or falling edge (MccDaq.SignalPolarity.NegativeEdge) signals. The AuxOut connections can be set to MccDaq.SignalPolarity.Inverted or MccDaq.SignalPolarity.NonInverted from their internal polarity.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!--  signalType parameter values =================================-->
+<h3><a name="signalType">signalType parameter values</a></h3>
+
+<p>All of the signalType settings are MccDaq.SignalType enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the SignalType enumeration (variable = MccDaq.SignalType.AdcConvert, variable = MccDaq.SignalType.AdcGate, etc.).</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="80%" align="center" summary="signalType parameter values">
+<tr><td width="20%"><strong>Signal</strong></td><td><strong>Connection</strong></td></tr>
+
+<tr><td>AdcConvert</td><td>A/D conversion pulse or clock.</td></tr>
+<tr><td>AdcGate</td><td>External gate for A/D conversions.</td></tr>
+<tr><td>AdcScanClk</td><td>A/D channel scan signal.</td></tr>
+<tr><td>AdcScanStop</td><td>A/D scan completion signal.</td></tr>
+<tr><td>ADC_SSH</td><td>A/D simultaneous sample and hold signal.</td></tr>
+<tr><td>AdcStartScan</td><td>Start of A/D channel-scan sequence signal.</td></tr>
+<tr><td>AdcStartTrig</td><td>A/D scan start trigger.</td></tr>
+<tr><td>AdcStopTrig</td><td>A/D stop- or pre- trigger.</td></tr>
+<tr><td>AdcTbSrc</td><td>A/D pacer timebase source.</td></tr>
+<tr><td>Ctr1Clk</td><td>CTR1 clock source.</td></tr>
+<tr><td>Ctr2Clk</td><td>CTR2 clock source.</td></tr>
+<tr><td>DacStartTrig</td><td>D/A start trigger.</td></tr>
+<tr><td>DacTbSrc</td><td>D/A pacer timebase source.</td></tr>
+<tr><td>DacUpdate</td><td>D/A update signal.</td></tr>
+<tr><td>DGnd</td><td>Digital ground.</td></tr>
+<tr><td>SyncClk</td><td>STC timebase signal.</td></tr>
+</table>
+
+<!-- direction, connectionPin, and polarity parameter values ===========-->
+<h3><a name="direction">direction, connectionPin, and polarity parameter values</a></h3>
+<ul>	
+	<li>All of the direction settings are <a href="javascript:void(0)" onclick="signaldirectionPopup()">MccDaq.SignalDirection</a> enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the SignalDirection enumeration (variable = MccDaq.SignalDirection.SignalIn, variable = MccDaq. SignalDirection.SignalOut, etc.).</li>
+	
+	<li>All of the connectionPin settings are <a href="javascript:void(0)" onclick="connectionpinPopup()">MccDaq.ConnectionPin</a> enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ConnectionPin enumeration (variable = MccDaq.ConnectionPin.AuxIn0, variable = MccDaq.ConnectionPin.DsConnector, etc.).</li>
+	
+	<li>All of the polarity settings are <a href="javascript:void(0)" onclick="signalpolarityPopup()">MccDaq.SignalPolarity</a> enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the SignalPolarity enumeration (variable = MccDaq.SignalPolarity.PositiveEdge, variable = MccDaq.ConnectionPin.Negative, etc.).</li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="80%" align="center" summary="SignalIn connectionPin and polarity settings">
+<tr><td colspan="3" align="center"><strong>Valid input settings (direction = MccDaq.SignalDirection.SignalIn)</strong></td></tr>
+<tr><td width="20%"><strong>signalType</strong></td><td width="30%"><strong>connectionPin</strong></td><td><strong>polarity</strong></td></tr>
+<tr><td>AdcConvert</td><td>AuxIn0..AuxIn5<br>DsConnector</td><td>PositiveEdge or NegativeEdge</td></tr>
+<tr><td>AdcGate</td><td>AuxIn0..AuxIn5</td><td rowspan="3">See <a href="SetTrigger.htm">SetTrigger()</a>.</td></tr>
+
+<tr><td>AdcStartTrig</td><td>AuxIn0..AuxIn5<br>DsConnector</td></tr>
+<tr><td>AdcStopTrig</td><td>AuxIn0..AuxIn5<br>DsConnector</td></tr>
+<tr><td>AdcTbSrc</td><td>AuxIn0..AuxIn5</td><td>PositiveEdge or NegativeEdge</td></tr>
+<tr><td>DacStartTrig</td><td>AuxIn0..AuxIn5<br>DsConnector</td><td>Not assigned here.</td></tr>
+<tr><td>DscTbSrc</td><td>AuxIn0..AuxIn5</td><td>PositiveEdge or NegativeEdge</td></tr>
+<tr><td>DacUpdate</td><td>AuxIn0..AuxIn5<br>DsConnector</td><td>PositiveEdge or NegativeEdge</td></tr>
+<tr><td>SyncClk</td><td>DsConnector</td><td>Not assigned here.</td></tr>
+</table>
+
+<p>&nbsp;</p>
+
+<p class="page-break-before"></p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="80%" align="center" summary="SignalOut connectionPin and polarity settings">
+<tr><td colspan="3" align="center"><strong>Valid output settings (direction = MccDaq.SignalDirection.SignalOut)</strong></td></tr>
+<tr><td width="20%"><strong>signalType</strong></td><td width="30%"><strong>connectionPin</strong></td><td><strong>polarity</strong></td></tr>
+<tr><td>AdcConvert</td><td>AuxOut0..AuxOut2<br>DsConnector</td><td rowspan="11">Inverted* or NonInverted</td></tr>
+<tr><td>AdcScanClk</td><td>AuxOut0..AuxOut2</td></tr>
+<tr><td>AdcScanStop</td><td>AuxOut0..AuxOut2</td></tr>
+<tr><td>AdcSsh</td><td>AuxOut0..AuxOut2</td></tr>
+<tr><td>AdcStartScan</td><td>AuxOut0..AuxOut2</td></tr>
+<tr><td>AdcStartTrig</td><td>AuxOut0..AuxOut2<br>DsConnector</td></tr>
+<tr><td>AdcStopTrig</td>
+<td>AuxOut0..AuxOut2<br>DsConnector</td></tr>
+<tr><td>Ctr1Clk</td><td>AuxOut0..AuxOut2</td></tr>
+<tr><td>Ctr2Clk</td><td>AuxOut0..AuxOut2</td></tr>
+<tr><td>DacStartTrig</td><td>AuxOut0..AuxOut2<br>DsConnector</td></tr>
+<tr><td>DacUpdate</td><td>AuxOut0..AuxOut2<br>DsConnector</td></tr>
+<tr><td>DGND</td><td>AuxOut0..AuxOut2</td><td>Not assigned here.</td></tr>
+<tr><td>SyncClk</td><td>DsConnector</td><td>Not assigned here.</td></tr>
+</table>
+<p class="indent3">* Inverted is only valid for Auxiliary Output (AuxOut) connections.</p><br><br>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="80%" align="center" summary="Disabled connectionPin and polarity settings">
+<tr><td colspan="3" align="center"><strong>Valid disabled settings (direction = MccDaq.SignalDirection.Disabled)</strong></td></tr>
+
+<tr><td width="20%"><strong>signalType</strong></td><td width="30%"><strong>connectionPin</strong></td><td><strong>polarity</strong></td></tr>
+
+<tr><td><a title="See note below" href="#ADC_DAC">AdcTbSrc</a></td><td rowspan="3">Not assigned here.</td><td rowspan="3">Not assigned here.</td></tr>
+
+<tr><td><a title="See note below" href="#ADC_DAC">DacTbSrc</a></td></tr>
+
+<tr><td>SyncClk</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li>You can view and edit the above timing and control configuration information from InstaCal. Open InstaCal, click on the board, and press the <strong>Configure&hellip;</strong> button or menu item. If the board supports DAQ Sync and Auxiliary Input/Output signal connections, a <strong>Advanced Timing &amp; Control Configuration</strong> button appears. Press that button to open a display for viewing and modifying the above timing and control signals.</li>
+	
+	<li>Except for the AdcTbSrc, DacTbsSrc and SyncClk signals, selecting an input signal  connection does not necessarily activate it. Alternately, assigning an output signal to a connection does activate the signal upon performing the respective operation. For instance, when running an ExtClock AInScan(), AdcConvert SignalIn selects the connection to use as an external clock to pace the A/D conversions; if AInScan() is run without setting the <strong>ExtClock</strong> option, however, the selected connection is not activated and the signal at that connection is ignored. In both cases, the AdcConvert signal is output the connection(s) selected for the AdcConvert SignalOut. Since there are no scan options for enabling the Timebase Source and the SyncClk, selecting an input for the A/D or D/A Timebase Source, or SyncClk does activate the input source for the next respective operations.</li>
+	
+	<li>Multiple input signals can be mapped to the same AuxIn connection by successive calls to SelectSignal(); however, only one connection can be mapped to each input signal. If another connection had already been assigned to an input signal, the former selection is de-assigned and the new connection is assigned.</li>
+	
+	<li>Only one output signal can be mapped to the same AuxOut<em>n</em> connection; however, multiple connections can be mapped to the same output signal by successive calls to SelectSignal(). If an output signal had already been assigned to a connection, then the former output signal is de-assigned and the new output signal is assigned to the connection.</li>
+	
+	<li><a name="ds_connector"></a>When selecting <strong>DsConnector</strong> for a signal, only one direction per signal type can be defined at a given time. <em>Attempting to assign both directions of a signal to the DSConnector results in only the latest selection being applied</em>.</li>
+	<li class="none">If the signal type had formerly been assigned an input direction from the DSConnector, assigning the output direction for that signal type results in the input signal being reassigned to its default connection.</li>
+</ul>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="80%" align="center" summary="Default input signal connections">
+<tr><td rowspan="7" width="20%"><strong>Default input signal connections</strong></td><td><strong>Input signal</strong></td><td><strong>Default connection</strong></td></tr>
+<tr><td>AdcConvert</td><td>AuxIn0</td></tr>
+<tr><td>AdcGate</td><td>AuxIn5</td></tr>
+<tr><td>AdcStartTrig</td><td>AuxIn1</td></tr>
+<tr><td>AdcStopTrig</td><td>AuxIn2</td></tr>
+<tr><td>DacUpdate</td><td>AuxIn3</td></tr>
+<tr><td>DacStartTrig</td><td>AuxIn3</td></tr>
+</table>
+
+<ul>	
+	<li><a name="ADC_DAC">AdcTbSrc and DacTbSrc</a> are intended to synchronize the timebase of the analog input and output pacers across two or more boards. Internal calculations of sampling and update rates assume that the external timebase has the same frequency as its internal clock. Adjust sample rates to compensate for differences in clock frequencies.</li>
+	<li class="none">For instance, if the external timebase has a frequency of 10 MHz on a board that has a internal clock frequency of 40 MHz, the scan function samples or updates at a rate of about 1/4 the rate entered. However, while compensating for differences in external timebase and internal clock frequency, if the rate entered results in an invalid pacer count, the method returns a BADRATE error.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-2416 Series</title>
+
+<!--(Meta) insert after title =====================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>USB-2416 Series</h1>
+
+<p>The USB-2416 Series includes the following devices:</p>
+<ul>
+<li>USB-2416</li>
+<li>USB-2416-4AO</li>
+</ul>
+
+<p>The USB-2416 Series support the following features.</p>
+
+<!-- Analog input ==================================================-->
+<h2>Analog voltage input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Analog_IO_Functions/cbAIn32.htm">cbAIn32()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbVIn.htm">cbVIn()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbVIn32.htm">cbVIn32()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn32.htm">AIn32()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a>, 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/VIn.htm">VIn()</a>,
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/VIn32.htm">VIn32()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/AI-python/a_in_32.htm">a_in_32()</a>, <a href="../../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a>, <a href="../../Function_Reference/AI-python/a_load_queue.htm">a_load_queue()</a>, <a href="../../Function_Reference/AI-python/v_in.htm">v_in()</a>, <a href="../../Function_Reference/AI-python/v_in_32.htm">v_in_32()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, BLOCKIO, CONTINUOUS, HIGHRESRATE, NOCALIBRATEDATA, SCALEDATA, SINGLEIO</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 31*</p>
+<p class="indent1">0 to 63* when the AI-EXP32 expansion board is installed.</p>
+<p class="indent1">* While the entire range of channels listed above is always available, one channel is effectively lost for each channel configured for differential mode. Refer to <a href="#AImode">Analog input mode</a> in the <em>Hardware Considerations</em> section below for more information.</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">0 to 1,102.9411 S/s with the data rate set at maximum (3,750 Hz).</p>
+<p class="indent1">The maximum scan rate depends upon the data rate set for the channel(s) in the scan. Refer to <a href="#maxscanrate">Maximum scan rate</a> in the <em>Hardware considerations</em> section below for more information.<br><br>When the Rate argument is set to 0, the scan will run at the maximum permissible rate according to the data rate set for each channel. </p>
+
+<p><strong>Range</strong></p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:0.6em">
+<tr><td colspan="2"><strong>Voltage mode</strong></td></tr>
+<tr><td style="width:20em">BIP20VOLTS (&plusmn;20 volts)</td><td>BIPPT625VOLTS (&plusmn;0.625 volts)</td></tr>
+<tr><td>BIP10VOLTS (&plusmn;10 volts)</td><td>BIPPT312VOLTS (&plusmn;0.3125 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>BIPPT156VOLTS (&plusmn;0.15625 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>BIPPT078VOLTS (&plusmn;0.078125 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volts)</td><td>&nbsp;</td></tr>
+<tr><td colspan="2"><strong>Thermocouple mode</strong></td></tr>
+<tr><td>BIPPT078VOLTS (&plusmn;0.078125 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">Analog voltage input functions used on any analog input channel configured for thermocouple inputs will either return a voltage using the BIPPT078VOLTS (&plusmn;0.078125 volts) scale or, in the case of cbAIn32()/AIn32(), will return an error. cbALoadQueue()/ALoadQueue() will also return an error if a range other than BIPPT078VOLTS is applied to a thermocouple channel.</p>
+
+<!-- Temp input ==========================================================-->
+<h2>Temperature input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a>*</p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a>*</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a>, <a href="../../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a>*</p>
+
+<p class="indent1">* Only channels that are configured as thermocouples will be converted to temperature. Other channels will be converted to voltage using the BIPPT078VOLTS (&plusmn;0.078125 volts) range.</p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN, NOSCALE*</p>
+<p class="indent1">* Refer to <a href="#noscale">NOSCALE</a> in the <em>Hardware considerations</em> section below for more information on this option. This parameter has no effect on channels configured for voltage input.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 15</p>
+<p class="indent1">0 to 31 when the AI-EXP32 expansion board is installed.</p>
+
+<!-- Analog voltage output ==========================================================-->
+<h2>Analog voltage output (USB-2416-4AO only)</h2>
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/AI-python/a_out.htm">a_out()</a>, <a href="../../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a>, <a href="../../Function_Reference/AI-python/v_out.htm">v_out()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 3</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">1 kHz, aggregate</p>
+	
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored; fixed at BIP10VOLTS (&plusmn;10 volts)</p>
+
+<p><strong>Packet size</strong></p>
+<p class="indent1">32 samples</p>
+
+<p><strong>Data value</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Hardware pacing, internal clock supported.</p>
+ 
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Port I/O</strong></p>
+<p>Functions</p>
+
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+<a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">FIRSTPORTA</p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB and FIRSTPORTC when the AI-EXP32 expansion board is installed.</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255</p>
+
+<p><strong>Bit I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">FIRSTPORTA</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 7</p>
+<p class="indent1">0-23 when the AI-EXP32 expansion board is installed.</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>*, <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>**, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a>**</p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>*, <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>**, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a>**</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/c_clear.htm">c_clear()</a>, <a href="../../Function_Reference/Ctr-python/c_in.htm">c_in()</a>*, <a href="../../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a>, <a href="../../Function_Reference/Ctr-python/c_load.htm">c_load()</a>**, <a href="../../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()**</a></p>
+
+<p class="indent2">*Although cbCIn()/CIn()/c_in() are valid for use with this counter, cbCIn32()/CIn32()/c_in_32() may be more appropriate, since the values returned may be greater than the data types used by cbCIn(), CIn(), and c_in() can handle.</p>
+
+<p class="indent2">**cbCLoad()/cbCLoad32(), CLoad()/CLoad32(), and c_load()/c_load32() only accept Count=0. These functions are used to reset the counter.</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">0 to 1</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2<sup>32</sup>-1 when reading the counter.</p>
+<p class="indent1">0 when loading the counter.</p>
+<p class="indent1">cbCLoad() and cbCLoad32() / CLoad() and CLoad32() are only used to reset the counter for this board to 0. No other values are valid.</p>
+<p class="indent1">The <a href="../Digital_Input_Output/DIO-hardware.htm#BasicSignedIntegers">Basic signed integers</a> guidelines apply when using cbCIn() or CIn() for values greater than 32,767 and when using cbCIn32() or CIn32() for values greater than 2,147,483,647.</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event notification</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/enable_event.htm">enable_event()</a>, <a href="../../Function_Reference/Misc-python/disable_event.htm">disable_event()</a></p>
+
+<p><strong>Event Types</strong></p>
+<p class="indent1">UL: ON_DATA_AVAILABLE, ON_END_OF_INPUT_SCAN, ON_SCAN_ERROR</p>
+<p class="indent1">UL for .NET: OnDataAvailable, OnEndOfInputScan, OnScanError</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+
+<p class="indent1">Causes the LED on a USB device to blink. When you have several USB devices connected, use this function to identify a particular device.</p> 
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only).</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><em>Identifier</em> text box.</p>
+
+<p><strong>Temperature units</strong></p>
+<p class="indent1"><em>Temperature units</em> drop-down combo box.</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <em>Main Firmware</em> (read only).</p>
+<p class="indent1">Listed as <em>Measurement Firmware</em> (read only).</p>
+
+<p><strong>Channel type</strong></p>
+<p class="indent1"><em>Channel Type</em> drop-down combo box.</p>
+
+<p><strong>Input mode</strong></p>
+<p class="indent1"><em>Input Mode</em> drop-down combo box.</p>
+
+<p><strong>Data rate</strong></p>
+<p class="indent1"><em>Data Rate</em> drop-down combo box.</p>
+
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1"><em>Thermocouple</em> drop-down combo box.</p>
+
+<p><strong>Detect open TC</strong></p>
+<p class="indent1"><em>Detect Open Connections</em> checkbox.</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIUSERDEVID</p>
+	<p class="indent2">maxConfigLen = up to 64 characters</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceId.htm">GetUserDeviceId()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetUserDeviceId.htm">SetUserDeviceId()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a>, <a href="../../Function_Reference/Config-python/set_config_string.htm">set_config_string()</a></p>
+	<p class="indent2">config_item = USERDEVID</p>
+	<p class="indent2">max_config_len = up to 64 characters</p>
+	
+<p><strong>Temperature units</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BITEMPSCALE</p>
+	<p class="indent2">ConfigVal = CELSIUS, FAHRENHEIT, KELVIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetTempScale.htm">GetTempScale()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTempScale.htm">SetTempScale()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = TEMPSCALE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TempScale.htm">TempScale</a> enum</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN, VER_FW_MEASUREMENT</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN, VersionType.FW_MEASUREMENT</p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVVERSION</p>
+	<p class="indent2">dev_num = MAIN</p>
+	<p class="indent2">dev_num = MEASUREMENT</p>	
+
+<p><strong>Channel type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIADCHANTYPE</p>
+	<p class="indent2">ConfigVal = AI_CHAN_TYPE_VOLTAGE, AI_CHAN_TYPE_TC</p>
+	<p class="indent2">DevNum = the channel number</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetAIChanType.htm">GetAIChanType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetAIChanType.htm">SetAIChanType()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = ADCHANTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.AiChanType.htm">AiChanType</a> enum</p>
+
+<p><strong>Input mode</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbAChanInputMode.htm">cbAChanInputMode()</a>, <a href="../../Function_Reference/Configuration_Functions/cbAInputMode.htm">cbAInputMode()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/AChanInputMode.htm">AChanInputMode()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/AInputMode.htm">AInputMode()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/a_chan_input_mode.htm">a_chan_input_mode()</a>, <a href="../../Function_Reference/Config-python/a_input_mode.htm">a_input_mode</a></p>
+
+<p><strong>Data rate</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIADDATARATE</p>
+	<p class="indent2">ConfigVal = 2 (2.5), 5, 10, 25, 50, 60, 100, 500, 1000, 2000, 3750. The data rate is specified as S/s.</p>
+	<p class="indent2">DevNum = the channel number</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetAdDataRate.htm">GetAdDataRate()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetAdDataRate.htm">SetAdDataRate()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = ADDATARATE</p>	
+    <p class="indent2">config_val = 2 (2.5), 5, 10, 25, 50, 60, 100, 500, 1000, 2000, 3750. The data rate is specified as S/s.</p>
+	<p class="indent2">dev_num = the channel number.</p>
+
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BICHANTCTYPE</p>
+	<p class="indent2">ConfigVal = TC_TYPE_J, TC_TYPE_K, TC_TYPE_R, TC_TYPE_S, TC_TYPE_B, TC_TYPE_E, TC_TYPE_T, TC_TYPE_N</p>
+	<p class="indent2">DevNum = the channel number</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetChanTcType.htm">GetChanTcType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetChanTcType.htm">SetChanTcType()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CHANTCTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TcType.htm">TcType</a> enum</p>
+
+<p><strong>Detect open TC</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIDETECTOPENTC</p>
+	<p class="indent2">ConfigVal = 0 (disable), 1 (enable)</p>
+	<p class="indent2">DevNum = the channel number</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDetectOpenTC.htm">GetDetectOpenTc()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetDetectOpenTC.htm">SetDetectOpenTc()</a> </p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = DETECTOPENTC</p>
+    <p class="indent2">config_val = 0 (disable), 1 (enable); set with the <a href="../../Enumerations/py.State.htm">State</a> enum</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2><a name="HardwareConsiderations">Hardware considerations</a></h2>
+
+<h5><a name="AImode">Analog input mode</a></h5>
+<p>The USB-2416 Series has 32 analog inputs that are individually software configurable as single-ended or differential. Although all 32 channels are always available to the Universal Library, for each channel configured as differential you essentially lose one single-ended channel. Reading channels 16 through 31 will return a single-ended result for those channels, but if the associated channel is configured as differential, doing so would not be practical in most applications. For example, if channel 0 is configured as differential, reading channel 16 is valid, but of limited practical usefulness, since the connection would be one-half of a differential signal. Additional channels can be added through connection to the AI-EXP32 expansion board.<br><br>TC inputs are supported by differential configuration only.</p>
+
+<h5>Scanning both voltage and thermocouple inputs</h5>
+<p>Voltage and TC inputs can be mixed in the scan operation. Voltage inputs can be either single-ended or differential; TC inputs must be differential. The AInScan() operation creates an array of raw data in 24-bit counts. When scanning both voltage and TC inputs, allocate the buffer with <a href="../../Function_Reference/Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a>, and allocate the array as type Double. Call the AInScan() ScaleData option to convert the raw scan data to either voltage or temperature. Call <a href="../../Function_Reference/Windows_Memory_Management_Functions_for_NET/ScaledWinBufToArray.htm">ScaledWinBufToArray()</a> to copy the double-precision values from the buffer to the array.<br><br><br>To return raw data, don't use the AInScan() ScaleData option, and allocate the buffer with <a href="../../Function_Reference/Windows_Memory_Management_Functions_for_NET/WinBufAlloc32EX.htm">WinBufAlloc32Ex()</a>.</p>
+
+<h5><a name="noscale">NOSCALE</a></h5>
+<p>Specify the NOSCALE option to retrieve raw data from the device. When NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</p>
+
+<h5><a name="maxscanrate">Maximum scan rate</a></h5>
+<p>The actual maximum scan rate depends upon the data rate set for the channel(s) in the scan. Refer to the <em>Specifications</em> chapter in the hardware User's Guide for the maximum scan rate calculated for each selectable A/D data rate per number of input channels. For <em>n</em> channels whose data rates are f<sub>1</sub>, f<sub>2</sub> ... f<sub>n</sub>, the maximum scan rate f<sub>max</sub> can be calculated from the following equation:</p>
+
+<p style="margin-left:2em">1/f<sub>max</sub> = (640 &mu;sec + 1/f<sub>1</sub>) + (640 &mu;sec + 1/f<sub>2</sub>) + (640 &mu;sec + 1/f<sub>n</sub>)</p>
+
+<p>Refer to the <em>Specifications</em> chapter in the hardware User's Guide for the maximum scan rate calculated for each selectable A/D data rate per number of input channels.</p>
+
+<h5>Scanning multiple channels at low data rates</h5>
+<p>When scanning multiple channels at low data rates, a BADRATE error may be returned if the Rate parameter is set too high for the number of channels in the scan. For example, when scanning multiple channels with the data rate set to 2.5 Hz, the maximum number of input channels using an integer scan rate is two, since the Universal Library doesn't accept non-integer rates.
+<br><br>
+To resolve this limitation, set the Rate parameter to 0. The Library will calculate the fastest allowable rate using the maximum scan rate equation, and run the scan at the calculated rate. The value returned to the Rate parameter will be the calculated value rounded to the nearest integer. Note that the Rate parameter may return 0, even though the fastest allowable rate was used for the conversion.</p>
+
+<p>Refer to the <em>Specifications</em> chapter in the hardware User's Guide for the maximum scan rate calculated for each selectable A/D data rate per number of input channels.</p>
+
+<h5>HIGHRESRATE</h5>
+<p>Specify the HIGHRESRATE scan option with cbAInScan()/AInScan to acquire data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;.</p>
+
+<h5>Channel gain queue</h5>
+<p>The channel-gain queue is limited to 64 elements.</p>
+
+<h5>Channel count</h5>
+<p>For output scans, the count must be set to an integer multiple of the number of channels or a <a href="../../Misc/Error_Codes.htm#BADCOUNT">BADCOUNT</a> error is returned.</p> 
+
+<h5>Digital I/O channels</h5>
+<p>The state of each digital line can be read whether it is being used for output or for input. Each digital channel is an open-drain, and can either be driven low or allowed to float. If the digital line is intended to be used as an input, make sure that line is not driven low. A digital line is driven low by writing a logical &quot;1&quot; to the bit associated with the line. Implied in this is that the output function &quot;inverts&quot;, so if all lines are driven low by writing a value of 255 to the port, the value read back will be 0.</p>
+
+<h5>Device identifier</h5>
+<p>You can enter up to 64 characters for the value of the device text identifier using the ConfigItem option BIUSERDEVID with cbSetConfigString().</p>
+
+</body>
+</html>

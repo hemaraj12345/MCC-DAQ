@@ -1,0 +1,94 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbWinBufToArray()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbWinBufToArray()</h1>
+<p>Copies data from a Windows memory buffer into an array.</p>
+
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbWinBufToArray(int MemHandle, unsigned short* DataArray, long FirstPoint, long Count)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbWinBufToArray(ByVal MemHandle&amp;, DataArray%, ByVal FirstPoint&amp;, ByVal Count&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="cbWinBufAlloc.htm">cbWinBufAlloc()</a> when the buffer was allocated. The buffer should contain the data that you want to copy.</p>
+
+<p class="indent1"><em>DataArray</em></p>
+<p class="indent2">The array that the data is copied to.</p>
+
+<p class="indent1"><em>FirstPoint</em></p>
+<p class="indent2">Index of the first point in the memory buffer that data is copied from.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Number of data points to copy.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or zero if no errors.</li>
+</ul>
+
+<!-- Notes -->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This function copies data from a Windows global memory buffer to an array. This would 
+ typically be used to retrieve data from the buffer after executing an input scan function.</li>
+</ul>
+
+<p class="nobul">Using the FirstPoint and Count argument it is possible to copy only a portion of the buffer to the array. This can be useful if you want foreground code to manipulate previously collected data while a BACKGROUND scan continues to collect new data.</p>
+
+<p class="nobul">Although this function is available to Windows C programs, it is not necessary, since it is possible to manipulate the memory buffer directly by casting the MemHandle returned from <a href="cbWinBufAlloc.htm">cbWinBufAlloc()</a> to the appropriate type. This method avoids having to copy the data from the memory buffer to an array.</p>
+
+<p class="nobul">Refer to the following example:</p>
+
+<div style="margin-left:3em">
+<p class="code1">/*declare and initialize the variables*/<br>
+long Count=1000;<br>
+unsigned short *DataArray=NULL;<br>
+int MemHandle=0;</p>
+
+<br><br><br>
+
+<p class="code1">/*allocate the buffer and cast it to a pointer to an unsigned short*/<br>
+MemHandle = cbWinBufAlloc(Count);<br>
+DataArray = (unsigned short*)MemHandle;</p>
+
+<br><br><br>
+
+<p class="code1">/*Scan the waveform data*/<br>
+cbAInScan(......,MemHandle,...);</p>
+
+<br><br><br>
+
+<p class="code1">/*print the results*/<br>
+for(int i=0; i&lt;Count; ++i)</p>
+
+<p class="code3">printf(&quot;Data[%d]=%d\n&quot;, i, DataArray[i])</p>
+
+<br><br><br>
+
+<p class="code1">/*free the buffer and NULL the pointer*/<br>
+cbWinBufFree(MemHandle);<br>
+DataArray = NULL;</p>
+</div>
+</body>
+</html>

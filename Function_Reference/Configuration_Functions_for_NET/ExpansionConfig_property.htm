@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>ExpansionConfig property</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>ExpansionConfig property</h1>
+
+<p>Represents an instance of the <a href="../../CLASSES/cExpansionConfig_Class.htm">cExpansionConfig</a> class. Use this property to call various expansion board configuration methods.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Property prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public ReadOnly Property ExpansionConfig As MccDaq.cExpansionConfig</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.cExpansionConfig ExpansionConfig [get]</p>
+
+<!-- new section ==========================================================-->
+<h2>Methods</h2>
+
+<p>Over a dozen configuration methods are accessible only from the ExpansionConfig property. Before you call any of 
+ these methods, you need to create an instance of an MccBoard object.</p>
+
+<p class="code">Dim MyBoard As MccDaq.MccBoard </p>
+
+<p class="code">MyBoard = New MccDaq.MccBoard(MyBoardNum)</p>
+
+<p>To call these methods from the ExpansionConfig property, use the notation shown in the example below.</p>
+
+<p class="code">MyErrorInfo = MyBoard.ExpansionConfig.GetBoardType(MyExpNum, MyExpType)</p>
+
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbTimerOutStop()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbTimerOutStop()</h1>
+
+<p>Stops a timer square wave output. Use <a href="cbTimerOutStart.htm">cbTimerOutStart()</a> to start the output.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbTimerOutStop(int BoardNum, int TimerNum)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbTimerOutStop(ByVal BoardNum&amp;, ByVal TimerNum&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have a timer-type counter.</p>
+
+<p class="indent1"><em>TimerNum</em></p>
+<p class="indent2">The timer to stop. Valid values are zero up to the number of timers on the board &ndash; 1.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+</body>
+</html>

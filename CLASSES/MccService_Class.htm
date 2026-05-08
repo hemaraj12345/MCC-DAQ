@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>MccService class</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>MccService class</h1>
+<p>Contains all of the members for calling utility UL functions.</p>
+<p>The MccService class is a member of the MccDaq namespace. Refer to the <a href="../Users_Guide/Overview/UL_Interface.htm#MccDaqNamespace">Universal Library Language Interface</a> for an explanation of the MccDaq namespace.</p>
+
+<h2>Methods</h2>
+<p>The MccService class contains the following static methods. You do not need to create an instance of the MccService class to call these methods.</p>
+
+<ul>	
+	<li><a href="../Function_Reference/Revision_Control_Functions_for_NET/DeclareRevision.htm">DeclareRevision()</a> &ndash; Declares the revision number of the Universal Library for .NET with which the program was written.</li>
+	
+	<li><a href="../Function_Reference/Error_Handling_Functions_for_NET/ErrHandling.htm">ErrHandling()</a> 
+ &ndash; Sets the method of reporting and handling errors for all function calls.</li>
+	
+	<li><a href="../Function_Reference/Streamer_Functions_for_NET/FileGetInfo.htm">FileGetInfo()</a> 
+ &ndash; Reads streamer file information on how much data is in the file, and the conditions under which it was collected (sampling rate, channels, etc.).</li>
+	
+	<li><a href="../Function_Reference/Streamer_Functions_for_NET/FileRead.htm">FileRead()</a> 
+ &ndash; Reads a selected number of data points from a streamer file into an array.</li>
+	
+	<li><a HREF="../Function_Reference/Miscellaneous_Functions_for_NET/GetBoardName.htm">GetBoardName()</a> 
+&ndash; Returns the board name of a specified board.</li>
+	
+	<li><a href="../Function_Reference/Revision_Control_Functions_for_NET/GetRevision.htm">GetRevision()</a> &ndash; Returns the revision number of the Universal Library DLL and SSVXD.</li>
+	
+	<li>All Windows Memory Management methods; refer to the topics in the UL for .NET &quot;Windows Memory Management methods&quot; section.</li>	 
+	
+</ul>
+
+<p>The following code demonstrates how to call a Windows memory management method from within a UL for .NET program:</p>
+
+<p class="code2">WindowHandle=MccService.WinBuffAlloc32(1000)</p>
+<p class="code2">MccService.WinBuffFree(WindowHandle)</p>
+
+
+</body>
+</html>

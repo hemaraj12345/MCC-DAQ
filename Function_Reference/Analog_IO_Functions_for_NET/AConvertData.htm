@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>AConvertData()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>AConvertData()</h1>
+<p>Converts the raw data collected by <a href="AInScan.htm">AInScan()</a> into 12-bit A/D values. The AInScan() method can return either raw A/D data or converted data, depending on whether or not the ConvertData option is used. For many 12-bit A/D boards, the raw data is a 16-bit value that contains a 12-bit A/D value and a 4-bit channel tag (refer to board-specific information in the Universal Library User's Guide). The data returned to adData consists of just the 12-bit A/D value. The data returned to chanTags consists of just the channel numbers.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbAConvertData()">AConvertData</a>(ByVal numPoints As Integer, ByVal adData As Short(), ByVal chanTags As Short()) As <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+
+<br><br>
+<p class="code">Public Function AConvertData(ByVal numPoints As Integer, ByVal adData As System.UInt16(), ByVal chanTags As System.UInt16()) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo AConvertData(int numPoints, short[] adData, short[] chanTags)</p>
+
+<br><br>
+<p class="code">public MccDaq.ErrorInfo AConvertData(int numPoints, ushort[] adData, ushort[] chanTags)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function AConvertData(ByVal numPoints As Integer, ByRef adData As Short, ByRef chanTags As Short) As MccDaq.ErrorInfo</p>
+
+<br><br>
+<p class="code">Public Function AConvertData(ByVal numPoints As Integer, ByRef adData As System.UInt16, ByRef chanTags As System.UInt16) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo AConvertData(int numPoints, ref ushort adData, out ushort chanTags)</p>
+
+<br><br>
+<p class="code">public MccDaq.ErrorInfo AConvertData(int numPoints, ref short adData, out short chanTags)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of samples to convert</p>
+
+<p class="indent1"><em>adData</em></p>
+<p class="indent2">Reference to start of data array</p>
+
+<p class="indent1"><em>chanTags</em></p>
+<p class="indent2">Reference to start of channel tag array</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>adData - converted data</li>	
+	<li>chanTags - channel tags, if available</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li>When collecting data using <a href="AInScan.htm">AInScan()</a> without the ConvertData option, use this method to convert the data after it has been collected. There are cases where the ConvertData option is not allowed. For example - if you are using both the DmaIo and Background option with AInScan() on some devices, the ConvertData option is not allowed. In those cases, this method should be used to convert the data after the data collection is complete.</li>
+	
+	<li>For some boards, each raw data point consists of a 12-bit A/D value with a 4-bit channel number. This method pulls each data point apart and puts the A/D value into the adData array and the channel number into the chanTags array.</li>
+	
+	<li>12-bit A/D boards: The name of the array must match that used in AInScan(). Upon returning from AConvertData(), the adData array contains only 12-bit A/D data.</li>
+</ul>
+
+</body>
+
+</html>

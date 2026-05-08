@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbSetConfigString()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbSetConfigString()</h1>
+<p>Sets the configuration or device information as a null-terminated string.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++:</p>
+<p class="code">int cbSetConfigString(int InfoType, int BoardNum, int DevNum, int ConfigItem, char *ConfigVal, int* maxConfigLen)</p>
+
+
+<p class="indent1">Visual Basic:</p>
+<p class="code">Function cbSetConfigString(ByVal InfoType, ByVal BoardNum&amp;, ByVal DevNum&amp;, ByVal ConfigItem&amp;, ByVal ConfigVal$, ByRef maxConfigLen&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>InfoType</em></p>
+<p class="indent2">The configuration information for each board is grouped into different categories. This argument specifies which category you want. Always set this argument to BOARDINFO.</p>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>DevNum</em></p>
+<p class="indent2">The location in the device memory (specified by ConfigItem) at which to start writing.</p>
+
+<p class="indent1"><em>ConfigItem</em></p>
+<p class="indent2">The type of information (or memory area) to write to the device. Set it to one of the constants listed in the &quot;<a href="#ConfigItem">ConfigItem argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>ConfigVal</em></p>
+<p class="indent2">Pointer to the user-allocated buffer containing the string to copy to the device's memory.</p>
+
+<p class="indent1"><em>maxConfigLen</em></p>
+<p class="indent2">Pointer to the value specifying the number of bytes to be written to the device from ConfigVal.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>maxConfigLen &ndash; The number of bytes written to the device.</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="ConfigItem">ConfigItem argument values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td><strong>ConfigItem</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>BIUSERDEVID</td><td>Writes a user-configured string of up to maxConfigLen character/bytes to an Ethernet, Bluetooth, or USB device.<br><br>DevNum is ignored.</td></tr>
+</table>
+
+</body>
+</html>

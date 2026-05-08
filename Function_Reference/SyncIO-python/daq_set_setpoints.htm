@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>daq_set_setpoints()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body>
+
+<h1>daq_set_setpoints()</h1>
+
+<p>Outputs values synchronously to analog output channels and digital output ports. This function only works with boards that support synchronous output.</p>
+
+<h2>Prototype</h2>
+
+<p class="indent1 code1">daq_set_setpoints(board_num, limit_a_list, limit_b_list, setpoint_flags_list, setpoint_output_list, output_1_list, output_2_list, output_mask_1_list, output_mask_2_list, setpoint_count)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>limit_a_list (list of int)</em></p>
+<p class="indent2">List containing the limit A values for the input channels used for the setpoint. Limit A specifies a value used to determine if the setpoint criteria are met.</p>
+
+<p class="indent1"><em>limit_b_list (list of int)</em></p>
+<p class="indent2">List containing the limit B values for the input channels used for the setpoint. Limit B specifies a value used to determine if the setpoint criteria are met.</p>
+
+<p class="indent1"><em>setpoint_flags_list (list of <a href="../../Enumerations/py.SetpointFlag.htm">SetpointFlag</a>)</em></p>
+<p class="indent2">List containing the setpoint flags. Set to one of the constants in the <a href="#setpoint_flags">setpoint_flags_list parameter values</a> section below.</p>
+
+<p class="indent1"><em>setpoint_output_list (list of <a href="../../Enumerations/py.SetpointOutput.htm">SetpointOutput</a>)</em></p>
+<p class="indent2">List containing output sources. Set to one of the constants in the <a href="#setpoint_output">setpoint_output_list parameter values</a> section below.</p>
+
+<p class="indent1"><em>output_1_list (list of int)</em></p>
+<p class="indent2">List containing the values for the output channels used for the setpoint.</p>
+
+<p class="indent1"><em>output_2_list (list of int)</em></p>
+<p class="indent2">List containing the values for the output channels used for the setpoint.</p>
+
+<p class="indent1"><em>output_mask_1_list (list of int)</em></p>
+<p class="indent2">List containing the output masks for output value 1 (for FIRSTPORTC only).</p>
+
+<p class="indent1"><em>output_mask_2_list (list of int)</em></p>
+<p class="indent2">List containing the output masks for output value 2 (for FIRSTPORTC only).</p>
+
+<p class="indent1"><em>setpoint_count (int)</em></p>
+<p class="indent2">Number of setpoints to configure (0 to 16). Set to 0 to disable the setpoints.</p>
+
+<!-- setpoint_flags_list parameter parameter values ================================-->
+<h3><a name="setpoint_flags">setpoint_flags_list parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="30%"><strong>Flag</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>EQUAL_LIMITA</td><td>Setpoint criteria: The input channel = limit A.</td></tr>
+<tr><td>LESSTHAN_LIMITA</td><td>Setpoint criteria: The input channel &lt; limit A.</td></tr>
+<tr><td>GREATERTHAN_LIMITB</td><td>Setpoint criteria: The input channel &gt;limit B.</td></tr>
+<tr><td>INSIDE_LIMITS</td><td>Setpoint criteria: The input channel &gt; limit A and &lt; limit B.</td></tr>
+<tr><td>OUTSIDE_LIMITS</td><td>Setpoint criteria: The input channel &lt; limit A and &gt; limit B.</td></tr>
+<tr><td>HYSTERESIS</td><td>Setpoint criteria: If the input channel &gt; limit A then output value 1.<br>
+If the input channel &lt; limit B then output value 2.</td></tr>
+<tr><td>UPDATEON_TRUEONLY</td><td>If the criteria is met then output value 1.</td></tr>
+<tr><td>UPDATEON_TRUEANDFALSE</td><td>If the criteria is met then output value 1, else output value 2.</td></tr>
+</table>
+
+<!-- SetpointOutputArray parameter values ================================-->
+<h3><a name="setpoint_output">setpoint_output_list parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="30%"><strong>Output source</strong></td><td><strong>Description</strong></td></tr>
+<tr><td>NONE</td><td>Perform no outputs.</td></tr>
+<tr><td>FIRSTPORTC</td><td>Output to FIRSTPORTC when the criteria is met.</td></tr>
+<tr><td>DIGITALPORT</td><td>Output to digital port when the criteria is met.</td></tr>
+<tr><td>DAC0</td><td>Output to DAC0 when the criteria is met. You must have a device with DAC0.</td></tr>
+<tr><td>DAC1</td><td>Output to DAC1 when the criteria is met. You must have a device with DAC1.</td></tr>
+<tr><td>DAC2</td><td>Output to DAC2 when the criteria is met. You must have a device with DAC2.</td></tr>
+<tr><td>DAC3</td><td>Output to DAC3 when the criteria is met. You must have a device with DAC3.</td></tr>
+<tr><td>TMR0</td><td>Output to timer 0 when the criteria is met.</td></tr>
+<tr><td>TMR1</td><td>Output to timer 1 when the criteria is met.</td></tr>
+</table>
+
+</body>
+
+</html>

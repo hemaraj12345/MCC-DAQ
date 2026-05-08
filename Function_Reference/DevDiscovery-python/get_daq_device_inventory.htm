@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>get_daq_device_inventory()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>get_daq_device_inventory()</h1>
+<p>Detects USB, Bluetooth and/or Ethernet DAQ devices, and returns device descriptors of the detected devices.</p>
+<p>This function detects Ethernet DAQ devices on the same subnet as the host PC. To detect Ethernet DAQ devices on a different subnet than the host PC, use <a href="get_net_device_descriptor.htm">get_net_device_descriptor()</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">get_daq_device_inventory(interface_type, number_of_devices=100)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="Indent1"><em>interface_type</em> (<a href="../../Enumerations/py.InterfaceType.htm">InterfaceType</a>)</p>
+<p class="indent2">Bit field that specifies the interface type of the DAQ device(s) to be detected. 
+This field may contain any combination of the values listed in the <a href="#interface_type">interface_type parameter values</a> section below.</p>
+
+<p class="Indent1"><em>number_of_devices (int, optional)</em></p>
+<p class="indent2">Maximum number of elements that the result can hold. This value defaults to 100.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>A list of DaqDeviceDescriptor objects that describe the detected DAQ devices (<a href="daq_device_descriptor_type.htm">DaqDeviceDescriptor</a>)</li>	
+</ul>
+
+<!-- interface_type parameter values ======================================-->
+<h3><a name="interface_type">interface_type parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="InterfaceType parameter values">
+<tr><td width="20%">ANY</td><td>Any supported interface type.</td></tr>
+<tr><td>BLUETOOTH</td><td>Bluetooth device.</td></tr>
+<tr><td>ETHERNET</td><td>Ethernet device.</td></tr>
+<tr><td>USB</td><td>USB device.</td></tr>
+</table>
+
+</body>
+</html>

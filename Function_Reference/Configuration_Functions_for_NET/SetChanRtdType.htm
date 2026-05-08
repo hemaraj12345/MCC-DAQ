@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>BoardConfig.SetChanRtdType()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+<!--(Generated Script Links)========================================-->
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+<!--(===========================================================)-->
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+
+<h1>BoardConfig.SetChanRtdType()</h1>
+<p>Sets the RTD sensor type for a specified channel.</p>
+
+<p>Member of the <a href="../../CLASSES/cBoardConfig_Class.htm">cBoardConfig</a> class. Accessible from the <a href="BoardConfig_property.htm">MccBoard.BoardConfig</a> property.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function SetChanRtdType(ByRef chan As Integer, ByRef RtdType As  <a href="javascript:void(0)" onclick="rtdtypePopup()">MccDaq.RtdType</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> SetChanRtdType(<a href="javascript:void(0)" onclick="rtdtypePopup()">RtdType</a> RtdType, int chan)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>chan</em></p>
+<p class="indent2">The channel number.</p>
+
+<p class="indent1"><em>RtdType</em></p>
+<p class="indent2">Specifies the RTD sensor type. Set it to one of the constants listed in the <a href="#rtdType">RtdType parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- RTD parameter values =========================================-->
+<h3><a name="rtdType">RtdType parameter values</a></h3>
+
+<p>All of the RtdType settings are MccDaq.RtdType enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the RtdType enumeration (variable = MccDaq.RtdType.RTD_PT_3750, variable = MccDaq.RtdType.RTD_PT_3920, and so on.)</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="rtdType parameter values">
+<tr>
+<td width="10%"><strong>RTD Type</strong></td><td><strong>RTD Description</strong></td></tr>
+<tr><td>RTD_PT_3750</td><td>Pt 3750</td></tr>
+<tr><td>RTD_PT_3850</td><td>Pt 3850</td></tr>
+<tr><td>RTD_PT_3851</td><td>Pt 3851</td></tr>
+<tr><td>RTD_PT_3911</td><td>Pt 3911</td></tr>
+<tr><td>RTD_PT_3916</td><td>Pt 3916</td></tr>
+<tr><td>RTD_PT_3920</td><td>Pt 3920</td></tr>
+<tr><td>RTD_PT_3928</td><td>Pt 3928</td></tr>
+<tr><td>Custom</td><td>Custom RTD type</td></tr>
+</table>
+
+</body>
+</html>

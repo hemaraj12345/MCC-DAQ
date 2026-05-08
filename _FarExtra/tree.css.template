@@ -1,0 +1,118 @@
+; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+; This file used as CSS file for JS Toc (FAR uncompressed help)
+; 7-Aug-2009 - RWC: Original version - FAR 5.0
+; #background-color#     - Main background color. eg. '#f1f1f1'
+; #node-rollover-color#  - Node background color for rollover. eg. '#cccccc'
+; #node-select-color#    - Selected node background color. eg. '#ffffff'
+; #node-border-color#    - Selected node background color. eg. '#999999' 
+; #node-text-color#      - Text color. eg. '#000000' Black
+; #node-roltext-color#   - Rollover text color. eg. '#000000' Black
+; #node-seltext-color#   - Selected node Text color. eg. '#000000' Black
+; #icon-width#           - Icon width in pixels ('9', '15', '16' typical)
+; #icon-height#          - Icon width in pixels ('9', '15', '16' typical)
+; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+;
+
+.treeDiv
+{
+   font-family: myriad pro,verdana,arial,sans-serif;
+   font-size: 12px;
+   font-weight: normal;
+   background-color: #background-color#;   /* main background color */
+   color: #node-text-color#;               /* text color */ 
+   overflow: auto;
+   margin: 0px 0px 0px 0px;
+   padding: 0px 0px 0px 2px;  // 8px is better left padding but obscures the scroll bar in Chrome */
+}
+.treeNode
+{
+   white-space: nowrap;
+   text-indent: -14px;
+   margin: 5px 2px 5px 14px;
+}
+
+A.treeUnselected:hover, A.treeSelected:hover
+
+{
+   border-top: 1px solid #node-border-color#;
+   border-right: 1px solid #node-border-color#;
+   border-left: 1px solid #node-border-color#;
+   border-bottom: 1px solid #node-border-color#;
+   background-color: #node-rollover-color#;	     /* Rollover color */
+   color: #node-roltext-color#;                      /* Rollover text color */
+   text-decoration: none;
+
+}
+
+A.treeUnselected, A.treeSelected
+
+{
+   
+   color: Black;
+
+   padding: 1px 3px 1px 3px;
+
+   text-decoration: none;
+
+}
+
+A.treeSelected
+
+{
+
+   background-color: #node-select-color#;	   /* Node selection color */
+   border-top: 1px solid #node-border-color#;
+
+   border-right: 1px solid #node-border-color#;
+   border-left: 1px solid #node-border-color#;
+   border-bottom: 1px solid #node-border-color#;
+   color: #node-seltext-color#;               /* selected text color */ 
+}
+A.treeUnselected
+
+{
+   
+   border-top: solid 1px transparent;	    /* Non Select color - Should match background color */
+   border-right: solid 1px transparent;
+
+   border-left: solid 1px transparent;
+   border-bottom: solid 1px transparent;
+   background-color: transparent;
+   color: #node-text-color#;               /* text color */ 
+}
+
+.treeSubnodes
+
+{
+
+   display: block;
+
+}
+
+.treeSubnodesHidden
+
+{
+  
+   display: none;
+}
+
+.treeNode IMG.treeNoLinkImage, .treeNode IMG.treeLinkImage
+
+{
+   
+   width: #icon-width#px;		   /* Icon size in pixels*/
+   height: #icon-height#px;
+   
+   margin-left: 5px;
+   
+   margin-right: 0px;
+
+}
+
+.treeNode IMG.treeLinkImage
+
+{
+   
+   cursor: pointer;
+
+}

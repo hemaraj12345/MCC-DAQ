@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>d_config_bit()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>d_config_bit()</h1>
+
+<p>Configures a specific digital bit for input or output. This function treats all DIO ports on a board as a single port (DigitalPortType.AUXPORT); it is not supported by 8255 type DIO ports.</p>
+
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">d_config_bit(board_num, port_type, bit_num, direction)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>port_type (<a href="../../Enumerations/py.DigitalPortType.htm">DigitalPortType</a>)</em></p>
+<p class="indent2">The port (DigitalPortType.AUXPORT) whose bits are to be configured. The port specified must be bitwise configurable.</p>
+
+<p class="indent1"><em>bit_num (int)</em></p>
+<p class="indent2">Specifies the bit number within the single large port.</p>
+
+<p class="indent1"><em>direction (<a href="../../Enumerations/py.DigitalIODirection.htm">DigitalIODirection</a>) </em></p>
+<p class="indent2">DigitalIODirection.OUT or DigitalIODirection.IN configures the specified bit for output or input, respectively.</p>
+
+</body>
+</html>

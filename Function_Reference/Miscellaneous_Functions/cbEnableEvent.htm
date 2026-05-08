@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbEnableEvent()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbEnableEvent()</h1>
+
+<p>Binds one or more event conditions to a user-defined callback function. Upon detection of an event condition, the user-defined function is invoked with board- and event-specific data. Detection of event conditions occurs in response to interrupts. Typically, this function is used in conjunction with interrupt driven processes such as <a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, or <a  href="../Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>.</p>
+
+ <!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbEnableEvent(int BoardNum, unsigned EventType, unsigned EventParam,&nbsp; void* CallbackFunc, void* UserData)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbEnableEvent(ByVal BoardNum&amp;, ByVal EventType&amp;, ByVal EventParam&amp;, ByVal CallbackFunc&amp;, ByRef UserData as Any) as Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The board number used to indicate which device will generate the event conditions. BoardNum may be 0 to 99. Refers to the number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>..</p>
+
+<p class="indent1"><em>EventType</em></p>
+<p class="indent2">Specifies one or more event conditions that will be bound to the user-defined callback function. More than one event type can be specified by bitwise OR'ing the event types. Refer to the constants in the <a href="#EventType">EventType argument values</a> below.</p>
+
+<p class="indent1"><em>EventParam</em></p>
+<p class="indent2">Additional data required to specify some event conditions, such as an ON_DATA_AVAILABLE event or ON_EXTERNAL_INTERRUPT event. </p>
+
+<p class="indent2">For ON_DATA_AVAILABLE events, EventParam is used to determine the minimum number of samples to acquire during an analog input scan before generating the event. For ON_EXTERNAL_INTERRUPT events, EventParam is used to latch digital bits on supported hardware by setting it to one of the constants in the <a href="#EventParam">EventParam argument values</a> section below.<br><br>Most event conditions ignore this value.</p>
+
+<p class="indent1"><em>CallbackFunc</em></p>
+<p class="indent2">The address of or pointer to the user-defined callback function to handle the above event type(s). This function must be defined using the standard call (__stdcall) calling convention. Consequently, Visual Basic programs must define their callback functions in standard modules (.bas) and cannot be object methods. C++ programs can define this callback function as either a global function or as a static member function of a class (note that static members do NOT have access to instance specific data).</p>
+
+<p class="indent2">Refer to the &quot;<a href="User_Callback_function.htm">User Callback function</a>&quot; for proper function syntax.</p>
+
+<p class="indent1"><em>UserData</em></p>
+<p class="indent2">The address of or pointer to user-defined data that will be passed to the user-defined callback function. This parameter is NOT dereferenced by the library or its drivers; as a consequence, a NULL pointer can be supplied.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- EventType argument values ========================================-->
+<h3><a name="EventType">EventType argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="EventType argument values">
+
+<tr><td width="25%">ON_DATA_AVAILABLE</td><td>Generates an event whenever the number of samples acquired during an analog input scan increases by EventParam samples or more. Note that for BLOCKIO scans, events will be generated on packet transfers; for example, even if EventParam is set to 1, events will only be generated every packet-size worth of data (256 samples for the PCI-DAS1602) for aggregate rates greater than 1&nbsp;kHz for the default cbAInScan() mode.<br><br>For <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, the first event is not generated until a minimum of EventParam samples after the pretrigger.</td></tr>
+
+<tr><td>ON_END_OF_INPUT_SCAN</td><td>Generates an event upon completion or fatal error of <a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> or <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>.<br><br>Some devices, such as the USB-1208FS and USB-1408FS, will generate an end of scan event after <a href="cbStopBackground.htm">cbStopBackground</a> is called, but most devices do not. Handle post-scan tasks directly after calling cbStopBackground.</td></tr>
+
+<tr><td>ON_END_OF_OUTPUT_SCAN</td><td>Generates an event upon completion or fatal error of <a href="../Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>.<br><br>Some devices, such as the USB-1208FS and USB-1408FS, will generate an end of scan event after <a href="cbStopBackground.htm">cbStopBackground</a> is called, but most devices do not. Handle post-scan tasks directly after calling cbStopBackground.</td></tr>
+
+<tr><td>ON_EXTERNAL_INTERRUPT</td><td>For some digital and counter boards, generates an event  upon detection of a pulse at the External Interrupt pin.</td></tr>
+
+<tr><td>ON_PRETRIGGER</td><td>For <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>,  generates an event upon detection of the first trigger.</td></tr>
+
+<tr><td>ON_SCAN_ERROR</td><td>Generates an event upon detection of a driver error during 
+ BACKGROUND input and output scans. This includes OVERRUN, UNDERRUN, and TOOFEW errors.</td></tr>
+
+
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="EventParam">EventParam argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="EventParam argument values">
+<tr><td width="25%">LATCH_DI</td><td>Returns the data that was latched in at the most recent interrupt edge.</td></tr>
+<tr><td>LATCH_DO</td><td>Latches out the data most recently written to the hardware.</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This function cannot be called while any background operations (<a  href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, or <a href="../Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>) are active. If a background operation is in progress when cbEnableEvent() is called, the function returns an <a href="../../Misc/Error_Codes.htm#ALREADYACTIVE">ALREADYACTIVE</a> error. Perform a <a href="cbStopBackground.htm">cbStopBackground()</a> call before calling cbEnableEvent().</li>
+	
+	<li>Events will not be generated faster than the user callback function can handle them. If an event type becomes multi-signaled before the event handler returns, events are merged. The event handler is called once per event type, and is supplied with the event data corresponding to the latest event. When more than one event type is generated, the event handler for each event type is called in the same order in which they are enabled.</li>
+	
+	<li>Events are generated while handling board-generated interrupts. Therefore, using cbStopBackground() to abort background operations <em>does not</em> generate ON_END_OF_INPUT_SCAN or ON_END_OF_OUTPUT_SCAN events. However, the event handlers can be called immediately after calling cbStopBackground().</li>
+	
+	<li>cbEnableEvent() is intended for use with Windows applications. Use with console applications can produce unpredictable results.</li>
+</ul>
+
+</body>
+</html>

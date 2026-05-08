@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DConfigBit()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DConfigBit()</h1>
+<p>Configures a specific digital bit for input or output. This method treats all DIO ports of the AuxPort type on a board as a single port; it is <em>not</em> supported by 8255 type DIO ports.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDConfigBit()">DConfigBit</a>(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal bitNum As Integer, ByVal direction As <a href="javascript:void(0)" onclick="digitalportdirectionPopup()">MccDaq.DigitalPortDirection</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DConfigBit(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, int bitNum, <a href="javascript:void(0)" onclick="digitalportdirectionPopup()">MccDaq.DigitalPortDirection</a> direction)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalporttypePopup()"><em>portType</em></a></p>
+<p class="indent2">The port (AuxPort) whose bits are to be configured. The port specified must be bitwise configurable.</p>
+
+<p class="indent1"><em>bitNum</em></p>
+<p class="indent2">The bit number to configure as input or output.</p>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalportdirectionPopup()"><em>direction</em></a></p>
+<p class="indent2">MccDaq.DigitalPortDirection.DigitalOut or MccDaq.DigitalPortDirection.DigitalIn configures the specified bit for output or input, respectively.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+</body>
+</html>

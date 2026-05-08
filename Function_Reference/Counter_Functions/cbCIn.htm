@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbCIn()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbCIn()</h1>
+
+<p>Reads the current count from a counter channel.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbCIn(int BoardNum, int CounterNum, unsigned short *Count)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbCIn(ByVal BoardNum&amp;, ByVal CounterNum&amp;, CBCount&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have a counter.</p>
+
+<p class="indent1"><em>CounterNum</em></p>
+<p class="indent2">The counter to read the current count from. Valid values are in the range of 0 to 20, depending on the device and the number of counters available on the device. See product-specific information in the <em>Universal Library User's Guide</em>.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Counter value is returned here. Refer to the <a href="#Notes">Notes</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2><a name="Notes">Notes</a></h2>
+
+<ul>	
+	<li>Count: The range of counter values returned are: 0 to 65,535 for C or PASCAL languages.</li>
+	<li class="none">Refer to your BASIC manual for information on BASIC integer data types. -32,768 to 32,767 for BASIC languages. BASIC reads counters as:</li>
+</ul>
+
+<ul class="sub">
+		<li>65,535 reads as &ndash;1</li>
+		<li>32,768 reads as &ndash;32,768</li>
+		<li>32,767 reads as 32,767</li>
+		<li>2 reads as 2</li>
+		<li>0 reads as 0</li>
+</ul>
+
+<ul>	
+	<li>cbCIn() vs <a href="cbCIn32.htm">cbCIn32()</a> vs <a href="cbCIn64.htm">cbCIn64()</a></li>
+		<li class="none">Although the cbCIn(), cbCIn32(), and cbCIn64() functions perform the same operation, cbCIn32() is the preferred method to use in most situations.</li>
+	<li class="none">The only difference between the three is that cbCIn() returns a 16-bit count value, cbCIn32() returns a 32-bit value, and cbCIn64() returns a 64-bit value. Both cbCIn() and cbCIn32() can be used, but cbCIn64() is required whenever you need to read count values greater than 32-bits (counts &gt;4,294,967,295) or the upper (more significant) bits will be truncated.</li>
+</ul>
+
+</body>
+</html>

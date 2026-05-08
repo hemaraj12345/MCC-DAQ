@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbGetStatus()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbGetStatus()</h1>
+<p>Returns the status about the background operation currently running.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbGetStatus(int BoardNum, int *Status, long *CurCount, long *CurIndex, int FunctionType)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbGetStatus(ByVal BoardNum&amp;, Status%, CurCount&amp;, CurIndex&amp;, FunctionType&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>Status</em></p>
+<p class="indent2">Status indicates whether or not a background process is currently executing.</p>
+
+<p class="indent1"><em>CurCount</em></p>
+<p class="indent2">The CurCount argument specifies how many points have been input or output since the Background process started. Use it to gauge how far along the operation is towards completion. Generally, CurCount returns the total number of samples transferred between the DAQ board and the Windows data buffer at the time cbGetStatus() was called. </p>
+
+<p class="indent2">When you set both the CONTINUOUS and BACKGROUND options, CurCount's behavior depends on the board model. Refer to the board-specific information in the <em>Universal Library User's Guide</em> for the behavior of your board. </p>
+
+<p class="indent2">With recent MCC DAQ designs, the CurCount argument continually increases in increments of the packet size as Windows' circular data buffer recycles, until it reaches 231. Since the Count argument is a signed integer, at 2,147,483,647 + 1, the Count rolls back to a negative number (-2,147,483,647). The Count argument resumes incrementing, eventually reaching 0 and increasing back up to 2,147,483,647.</p>
+
+<p class="indent2">The CurIndex argument is usually more useful than the CurCount argument in managing data collected when you set both the CONTINUOUS and BACKGROUND options.</p>
+
+<p class="indent1"><em>CurIndex</em></p>
+<p class="indent2">The CurIndex argument is an index into the Windows data buffer. This index points to the start of the last completed channel scan that was transferred between the DAQ board and the Windows data buffer. If no points in the buffer have been transferred, CurIndex equals &ndash;1 in most cases. </p>
+
+<p class="indent2">For CONTINUOUS operations, CurIndex rolls over when the Windows data buffer is full. This rollover indicates that &quot;new&quot; data is now overwriting &quot;old&quot; data. Your goal is to process the old data before it gets overwritten. You can keep ahead of the data flow by copying the old data out of the buffer before new data overwrites it. </p>
+
+<p class="indent2">The CurIndex argument can help you access the most recently transferred data. Your application does not have to process the data exactly when it becomes available in the buffer &ndash; in fact, you should avoid doing so unless absolutely necessary. The CurIndex argument generally increments by the packet size, but in some cases the CurIndex increment can vary within the same scan. One instance of a variable increment is when the packet size is not evenly divisible by the number of channels.</p>
+
+<p class="indent2">You should determine the best size of the &quot;chunks&quot; of data that your application can most efficiently process, and then periodically check on the CurIndex argument value to determine when that amount of additional data has been transferred. </p>
+
+<p class="indent2">Refer to the <em>Universal Library User's Guide</em> for information on your board, particularly when using Pre-Trigger.</p>
+
+<p class="indent1"><em>FunctionType</em></p>
+<p class="indent2">Specifies which scan to retrieve status information about. Refer to the <a href="#FunctionType">FunctionType argument values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>Status &ndash; Returns the status of the operation: </li>
+		<li class="none">0 &ndash; a background process is not currently executing.</li>
+		<li class="none">1 &ndash; a background process is currently executing.</li>
+	<li>CurCount &ndash; Returns the current number of samples collected.</li>	
+	<li>CurIndex &ndash; Returns the Current sample index.</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="FunctionType">FunctionType argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="FunctionType argument values">
+<tr><td width="20%">AIFUNCTION</td><td>Specifies analog input scans started with <a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> or <a href="../Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>.</td></tr>
+<tr><td>AOFUNCTION</td><td>Specifies analog output scans started with <a href="../Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>.</td></tr>
+<tr><td>DIFUNCTION</td><td>Specifies digital input scans started with <a href="../Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a>.</td></tr>
+<tr><td>DOFUNCTION</td><td>Specifies digital output scans started with <a href="../Digital_IO_Functions/cbDOutScan.htm">cbDOutScan()</a>.</td></tr>
+<tr><td>CTRFUNCTION</td><td>Specifies counter background operations started with <a 
+ href="../Counter_Functions/cbCStoreOnInt.htm">cbCStoreOnInt()</a> or <a href="../Counter_Functions/cbCInScan.htm">cbCInScan()</a>.</td></tr>
+<tr><td>DAQIFUNCTION</td><td>Specifies a synchronous input scan started with <a href="../Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a>.</td></tr>
+<tr><td>DAQOFUNCTION</td><td>Specifies a synchronous output scan started with <a href="../Synchronous_IO_Functions/cbDaqOutScan.htm">cbDaqOutScan()</a>.</td></tr>
+</table>
+
+</body>
+</html>

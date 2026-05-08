@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>WinBufToEngArray()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>WinBufToEngArray()</h1>
+<p>Transfers integer values from a Windows buffer to a 2D array as engineering unit values.</p>
+<p>The conversion from integer values to engineering unit values uses the A/D resolution of the board associated with the MccBoard object.</p>
+<p>This method is usually used to obtain values compatible with those required by Measurement Studio waveform display controls from a Windows buffer containing data from a method such as <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> or <a href="../Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>. The converted values are transferred to the 2D array based on the gain, firstPoint, count, and numChannels parameters.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function WinBufToEngArray(ByVal gain As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal memHandle As IntPtr, ByVal engUnits As Double(,), ByVal firstPoint As Integer, ByVal count As Integer, ByVal numChannels As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function WinBufToEngArray(ByVal gainArray As MccDaq.Range(), ByVal gainCount As Integer, ByVal memHandle As IntPtr, ByVal engUnits As Double(,), ByVal firstPoint As Integer, ByVal count As Integer, ByVal numChannels As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo WinBufToEngArray(ccDaq.Range Gain, IntPtr MemHandle, double[,] EngUnits, int FirstPoint, int Count, int NumChannels)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo WinBufToEngArray(MccDaq.Range[] GainArray, int GainCount, IntPtr MemHandle, double[,] EngUnits, int FirstPoint, int Count, int NumChannels)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET </p>
+
+<p class="code">Public Function WinBufToEngArray(ByVal gain As MccDaq.Range, ByVal memHandle As Integer, ByVal engUnits As Double(,), ByVal firstPoint As Integer, ByVal count As Integer, ByVal numChannels As Integer) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="code">Public Function WinBufToEngArray(ByVal gainArray As MccDaq.Range(), ByVal gainCount As Integer, ByVal memHandle As Integer, ByVal engUnits As Double(,), ByVal firstPoint As Integer, ByVal count As Integer, ByVal numChannels As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo WinBufToEngArray(MccDaq.Range gain, int memHandle, double[,] engUnits, int firstPoint, int count, int numChannels)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo WinBufToEngArray(MccDaq.Range gainArray, int gainCount, int memHandle, double[,] engUnits, int firstPoint,  int count, int numChannels)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>gain</em></p>
+<p class="indent2">The <a href="javascript:void(0)" onclick="rangePopup()">range</a> to use for converting scan data. This value should be the same as the range specified for <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> or <a href="../Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>.</p>
+
+<p class="indent1"><em>gainArray</em></p>
+<p class="indent2">The array containing the A/D range values used during the analog input scan.</p>
+<p class="indent2">If a gain queue was not used for the scan, this array should only contain 1 element whose value matches the gain used during the scan. If a gain queue was used during the scan, this array should match the gainArray value used in <a href="../Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a> or <a href="../Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>.</p>
+
+<p class="indent2">If the corresponding range in the gainArray is set to <em>NotUsed</em>  (MccDaq.Range.NotUsed), raw data is returned in engineering unit values.</p>
+
+<p class="indent1"><em>gainCount</em></p>
+<p class="indent2">The number of array elements in gainArray. Set gainCount to 1 when no gain queue was used for the scan. If a gain queue was used for the scan, this number should match the number of gain queue pairs defined in <a href="../Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a> or <a href="../Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">The handle to the memory buffer holding the raw data to be converted to engineering units. This value should be large enough to hold (count x numChannels) samples.</p>
+
+<p class="indent1"><em>engUnits</em></p>
+<p class="indent2">The array to hold the converted data. This array must be allocated by the user, and must be large enough to hold count samples. The first dimension should be the number of channels. The second dimension should equal the number of points/channel.</p>
+
+<p class="indent1"><em>firstPoint</em></p>
+<p class="indent2">The index into the raw data memory buffer that holds the first sample of the first channel to be converted. The index into the raw memory is (firstPoint &times; numChannels) so that converted data always starts with the first channel specified in the scan. For example, if firstPoint is 14 and the number of channels is 8, the index of the first converted sample is 112.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">The number of samples per channel to convert to engineering units. count should not exceed Windows buffer size / (numChannels &ndash; firstPoint).</p>
+
+<p class="indent1"><em>numChannels</em></p>
+<p class="indent2">The number of channels of data stored in the existing array to be transferred.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>If gainCount is greater than one, the conversions cycle through the array until count samples have been converted. When only one gain is specified, that gain is applied to all conversions. Data is returned in engineering unit values as a two-dimensional array.</li>
+	
+	<li>If the corresponding range in the gainArray is set to <em>NotUsed</em>, raw data is returned in engineering unit values.</li>
+</ul>
+
+</body>
+</html>

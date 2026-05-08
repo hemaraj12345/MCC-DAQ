@@ -1,0 +1,120 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CIO-DAS08/JR Series</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CIO-DAS08/JR Series</h1>
+
+<p>The CIO-DAS08/JR Series includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DAS08/JR</li>	
+	<li>CIO-DAS08/JR-AO</li>	
+	<li>CIO-DAS08JR/16</li>	
+	<li>CIO-DAS08/JR/16-AO</li>
+</ul>
+
+<p>The CIO-DAS08/JR Series support the following UL and UL for .NET features.</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">CONVERTDATA</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">These boards do not have programmable gain, so the Range arguments for analog input functions are ignored.</p>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog Output</h2>
+
+<p>Valid if the optional D/A converters are installed on the board.</p>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>,  <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>,  <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">SIMULTANEOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 max</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2 max</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored - not programmable; fixed at BIP5VOLTS (&plusmn;5 volts)</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+<p class="indent1">For the <strong>CIO-DAS08/JR/16-AO</strong>, the following argument values are also valid:</p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT*</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 255</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 7</p>
+
+<p>*AUXPORT is not configurable for these boards.</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">These boards do not have any counters and do not support any of the counter I/O functions.</p>
+ 
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware Considerations</h2>
+
+<h5><strong>Pacing analog input</strong></h5>
+<p>Software pacing only</p>
+
+</body>
+
+</html>

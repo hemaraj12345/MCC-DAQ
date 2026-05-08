@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CIn64()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CIn64()</h1>
+
+<p>Reads the current count from a counter, and returns it as a 64-bit double word. This function is not supported in Visual Basic, since no appropriate data type is available to accept the Count argument in those languages.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCIn64()">CIn64</a>(ByVal counterNum As Integer, ByRef count As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function CIn64(ByVal counterNum As Integer, ByRef count As System.UInt32) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo CIn64(int counterNum, out uint count)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo CIn64(int  counterNum, out int count)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>counterNum</em></p>
+<p class="indent2">The counter to read current count from. Valid values are 1 to <em>n</em>, where <em>n</em> is the number of counters on the board.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">Current count value from the selected counter.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li><a href="CIn.htm">CIn()</a> vs <a href="Cin32.htm">CIn32()</a> vs CIn64()</li>
+		<li class="none">Although the CIn(), CIn32(), and CIn64() methods perform the same operation, CIn32() is the preferred method to use.</li>
+	<li class="none">The only difference between the three is that CIn() returns a 16-bit count value, CIn32() returns a 32-bit value, and CIn64() returns a 64-bit value. Both CIn() and CIn32() can be used, but CIn64() is required whenever you need to read count values greater than 32-bits (counts &gt;4,294,967,295) or the upper (more significant) bits will be truncated.</li>
+</ul>
+
+</body>
+
+</html>

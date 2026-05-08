@@ -1,0 +1,106 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>a_out_scan()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>a_out_scan</h1>
+
+<p>Outputs values to a range of D/A channels. This function can be used for paced analog output on hardware that supports paced output. It can also be used to update all analog outputs at the same time when the SIMULTANEOUS option is used.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">a_out_scan(board_num, low_chan, high_chan, num_points, rate, ul_range, memhandle, options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>low_chan (int)</em></p>
+<p class="indent2">First D/A channel of scan.</p>
+
+<p class="indent1"><em>high_chan (int)</em></p>
+<p class="indent2">Last D/A channel of scan.</p>
+
+<p class="indent1"><em>num_points (int)</em></p>
+<p class="indent2">Number of D/A values to output. Specifies the total number of D/A values that will be output. Most D/A boards do not support timed outputs. For these boards, set the count to the number of channels in the scan.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Sample rate in scans per second. For many D/A boards, the rate is ignored and can be set to NOTUSED. For D/A boards with trigger and transfer methods which allow fast output rates, rate should be set to the D/A output rate (in scans/sec).</p>
+
+<p class="indent2">The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent2">If supported, this is the rate at which scans are triggered. If you are updating 4 channels, 0-3, then specifying a rate of 10,000 scans per second (10 kHz) will result in the D/A converter rates of 10  kHz (one D/A per channel). The data transfer rate is 40,000 words per second; 4 channels * 10,000 updates per scan.</p>
+
+<p class="indent2">The maximum update rate depends on the D/A board that is being used. It is also dependent on the sampling mode options.</p>
+
+<p class="indent1"><em>ul_range (<a href="../../Enumerations/py.ULRange.htm">ULRange</a>)</em></p>
+<p class="indent2">The D/A range. The output range of the D/A channel can be set to any range supported by the board. If the D/A board does not have a programmable gain, this parameter is ignored.</p>
+
+<p class="indent1"><em>mem_handle (int)</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated.</p>
+
+<p class="indent2">For 16-bit data, create the buffer with <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a>. For data that is &gt; 16-bit and &#8804; 32-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a>. For data that is &gt; 32-bit and &#8804; 64-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a>. When using scaled data, use <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>. Load the data values with <a href="../Win-mem-mgmt-python/win_array_to_buf.htm">win_array_to_buf()</a>, or <a href="../Win-mem-mgmt-python/scaled_win_array_to_buf.htm">scaled_win_array_to_buf()</a> for scaled data.</p>
+<p class="indent2">When the device supports output scanning of scaled data, such as a_out_scan() using the SCALEDATA option, create the buffer with <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>. See hardware-specific information to determine if the device supports scaled data.</p>
+
+<p class="indent2">Note: when scanning to multiple channels, the data must be interleaved into a 1-D array.</p>
+
+<p class="indent1"><em>options (<a href="../../Enumerations/py.ScanOptions.htm">ScanOptions</a>)</em></p>
+<p class="indent2">Flags that control various options. May contain any combination of non-contradictory choices in the <a href="#optionsParamValues">options parameter values</a> table below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+	<li>The actual rate set, which may be different from the requested rate because of pacer limitations. (int)</li>
+</ul>
+
+<!--- Options parameter values ==========================================-->
+<h3><a name="optionsParamValues">Options parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options parameter values">
+
+<tr><td width="20%">ADCCLOCK</td><td>Paces the data output operation using the ADC clock.</td></tr>
+<tr><td>ADCCLOCKTRIG</td><td>Triggers a data output operation when the ADC clock starts.</td></tr>
+
+<tr><td>BACKGROUND</td><td>This option may only be used with boards which support interrupt, DMA or REP-INSW transfer methods. When this option is used the D/A operations will begin running in the background and control will immediately return to the next line of your program. Use <a href="../Misc-python/get_status.htm">get_status()</a> with AOFUNCTION to check the status of background operation. Alternatively, some boards support <a href="../Misc-python/enable_event.htm">enable_event()</a> for event notification of changes in status of BACKGROUND scans. Use <a href="../Misc-python/stop_background.htm">stop_background()</a> with AOFUNCTION to terminate background operations before they are completed. stop_background() should be executed after normal termination of all background functions in order to clear variables and flags.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option may only be used with boards which support interrupt, DMA or REP INSW transfer methods. This option puts the method in an endless loop. <br><br>Once it outputs the specified number (NumPoints) of D/A values, it resets to the start of the buffer and begins again. The only way to stop this operation is by calling <a href="../Misc-python/stop_background.htm">stop_background()</a> with AOFUNCTION. This option should only be used in combination with BACKGROUND so that your program can regain control.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is specified, conversions will be paced by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal; refer to board-specific information.<br><br>When this option is used the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board default to transfer types that allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>If this option is specified the sampling will not begin until the trigger condition is met. On many boards, this trigger condition is programmable; refer to <a href="../Config-python/set_trigger.htm">set_trigger()</a> and board-specific information for details.</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>NONSTREAMEDIO</td><td>When this option is used, you can output non-streamed data to a specific DAC output channel. The aggregate size of the data output buffer must be less than or equal to the size of the internal data  output FIFO in the device. This allows the data output buffer to be loaded into the device's internal output FIFO. Once the sample updates are transferred or downloaded to the device, the device is responsible for outputting the data. You can't make any changes to the output buffer once the output begins.<br><br>With NONSTREAMEDIO mode, you do not have to periodically feed output data through the program to the device for the data output to continue. However, the size of the buffer is limited.<br><br>NONSTREAMEDIO can only be used with the number of samples (count) set equal to the size of the FIFO or less.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to generate the next the batch of data. You can specify the number of samples to generate for each trigger event (described below). The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until stop_background() is called.
+<br><br>You can specify the number of samples to generate with each trigger event. This is the trigger count. Use the <a href="../Config-python/set_config.htm">set_config()</a> ConfigItem option BIDACTRIGCOUNT to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the num_points parameter, the trigger count will be set to the value of num_points.</td></tr>
+
+<tr><td><a name="scaledata">SCALEDATA</a></td><td>Gets scaled data, such as voltage, temperature, and so on, from the user buffer, and converts it to raw data. The user buffer should have been allocated with <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>.<br>
+Results using SCALEDATA may be slightly different from results using <a href="../Misc-python/from_eng_units.htm">from_eng_units()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use from_eng_units().</td></tr>
+
+<tr><td>SIMULTANEOUS</td><td>When this option is used &ndash; if the board supports it and the appropriate switches are set on the board &ndash; all of the D/A voltages will be updated simultaneously when the last D/A in the scan is updated. This generally means that all the D/A values will be written to the board, then a read of a D/A address causes all D/As to be updated with new values simultaneously.</td></tr>
+
+</table>
+
+<!-- Caution ==========================================================-->
+<h3>Caution!</h3>
+<p>You will generate an error if you specify a total D/A rate beyond the capability of the board. The maximum update rate depends on the D/A board and sampling mode options.</p>
+
+</body>
+</html>

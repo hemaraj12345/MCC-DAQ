@@ -1,0 +1,130 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>a_in_scan()</title>
+
+<!--(Meta) insert after title =====================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>a_in_scan()</h1>
+
+<p>Scans a range of A/D channels and stores the samples in an array. a_in_scan() reads the specified number of A/D samples at the specified sampling rate from the specified range of A/D channels from the specified board. If the A/D board has programmable gain, then it sets the gain to the specified range. The collected data is returned to the data array.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">a_in_scan(board_num, low_chan, high_chan, num_points, rate, ul_range, memhandle, options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>low_chan (int)</em></p>
+<p class="indent2">The first A/D channel in the scan. When <a href="a_load_queue.htm">a_load_queue()</a> is used, the channel count is determined by the total number of entries in the channel gain queue, and low_chan is ignored.</p>
+
+<p class="indent1"><em>high_chan (int)</em></p>
+<p class="indent2">The last A/D channel in the scan. When <a href="a_load_queue.htm">a_load_queue()</a> is used, the channel count is determined by the total number of entries in the channel gain queue, and high_chan is ignored.</p>
+
+<p class="indent1"><em>num_points (int)</em></p>
+<p class="indent2">The total number of A/D samples to collect. If more than one channel is being sampled, the number of samples collected per channel is equal to count / (high_chan &ndash; low_chan + 1).</p>
+
+<p class="indent1"><em>rate (int)</em></p>
+<p class="indent2">The rate at which samples are acquired, in samples per second per channel.</p>
+
+<p class="indent2">For example, sampling four channels, 0 to 3, at a rate of 10,000 scans per second (10 kHz) results in an A/D converter rate of 40 kHz: four channels at 10,000 samples per channel per second. With other software, you specify the total A/D chip rate. In those systems, the per channel rate is equal to the A/D rate divided by the number of channels in a scan.</p>
+
+<p class="indent2">The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent2">The channel count is determined by the low_chan and high_chan parameters. Channel Count=(high_chan - low_chan + 1).</p>
+
+<p class="indent2">When <a href="a_load_queue.htm">a_load_queue()</a> is used, the channel count is determined by the total number of entries in the channel gain queue. low_chan and high_chan are ignored.</p>
+
+<p class="indent1"><em>ul_range (<a href="../../Enumerations/py.ULRange.htm">ULRange</a>)</em></p>
+<p class="indent2">A/D Range code. If the selected A/D board does not have a programmable gain feature, this parameter is ignored. Otherwise, set to any range that is supported by the selected A/D board.</p>
+
+<p class="indent1"><em>mem_handle (int)</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated. For 16-bit data, create the buffer with <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a>. For data that is &gt; 16-bit and &#8804; 32-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a> . For data that is &gt; 32-bit and &#8804; 64-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a>. When using scaled data, use <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>.</p>
+
+<p class="indent1"><em>options (<a href="../../Enumerations/py.ScanOptions.htm">ScanOptions</a>)</em></p>
+<p class="indent2">Flags that control various options. May contain any combination of non-contradictory choices in the <a href="#optionsParamValues">options parameter values</a> table below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+	<li>The actual rate set, which may be different from the requested rate because of pacer limitations. (int)</li>
+</ul>
+
+<!--- options parameter values ==========================================-->
+<h3><a name="optionsParamValues"></a>options parameter values</h3>
+
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+<tr><td width="20%">Transfer method options</td><td>The following four options determine how data is transferred from the board to PC memory. If none of these options are specified (recommended), the optimum sampling mode is automatically chosen based on board type and sampling speed. Use the default method unless you have a reason to select a specific transfer method.<br>
+
+<ul class="table"><li>SINGLEIO</li>	<li class="none">A/D data is transferred to memory one sample at a time. Rates attainable using SINGLEIO are PC-dependent and generally less than 4 kHz.</li></ul>
+
+<ul class="table"><li>DMAIO</li><li class="none">A/D transfers are initiated by a DMA request.</li></ul>
+
+<ul class="table"><li>BLOCKIO</li><li class="none">A/D transfers are handled in blocks (by REP-INSW for example).</li>	<li class="none"><strong>BLOCKIO is not recommended for slow acquisition rates.</strong> If the rate of acquisition is very slow (for example less than 200 Hz) BLOCKIO is probably not the best choice for transfer mode. The reason for this is that status for the operation is not available until one packet of data has been collected (typically 512 samples). The implication is that if acquiring 100 samples at 100 Hz using BLOCKIO, the operation will not complete until 5.12 seconds has elapsed.</li></ul>
+
+<ul class="table"><li>BURSTIO</li><li class="none">Allows higher sampling rates for sample counts up to full FIFO. Data is collected into the local FIFO. Data transfers to the PC are held off until after the scan is complete. For BACKGROUND scans, the count and index returned by <a href="../Misc-python/get_status.htm">get_status()</a> remain 0 and the status equals RUNNING until the scan finishes. When the scan is complete and the data is retrieved, the count and index are updated and the status equals IDLE.</li>
+	<li class="none">BURSTIO is the default mode for non-Continuous fast scans (aggregate sample rates above 1000 Hz) with sample counts up to full FIFO. To avoid the BURSTIO default, specify BLOCKIO.</li>
+
+	<li class="none">BURSTIO is not a valid option for most boards. It is used mainly for USB products.</li></ul></td></tr>
+
+<tr><td>BACKGROUND</td><td>If the BACKGROUND option is not used then a_in_scan() will not return to your program until all of the requested data has been collected and returned to the buffer. When the BACKGROUND option is used, control will return immediately to the next line in your program and the data collection from the A/D into the buffer will continue in the background. Use <a href="../Misc-python/get_status.htm">get_status()</a> with AIFUNCTION to check on the status of the background operation. Alternatively, some boards support <a href="../Misc-python/enable_event.htm">enable_event()</a> for event notification of changes in status of BACKGROUND scans. Use <a href="../Misc-python/stop_background.htm">stop_background()</a> with AIFUNCTION to terminate the background process before it has completed. <a href="../Misc-python/stop_background.htm">stop_background()</a> should be executed after normal termination of all background functions in order to clear variables and flags.</p>
+
+<tr><td>BURSTMODE</td><td>Enables burst mode sampling. Scans from LowChan to HighChan are clocked at the maximum A/D rate in order to minimize channel to channel skew. Scans are initiated at the rate specified by the <em>rate</em> parameter.<br><br>BURSTMODE is not recommended for use with the SINGLEIO option. If this combination is used, the Count value should be set as low as possible, preferably to the number of channels in the scan. Otherwise, overruns may occur.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is with <a href="../Misc-python/stop_background.htm">stop_background()</a>. Normally this option should be used in combination with BACKGROUND so that your program will regain control.<br><br><strong>count parameter settings in CONTINUOUS mode</strong>: For some DAQ hardware, Count must be an integer multiple of the packet size. Packet size is the amount of data that a DAQ device  transmits back to the PC's memory buffer during each data transfer. Packet size can differ among DAQ hardware, and can even differ on the same DAQ product depending on the transfer method.
+
+<br><br>In some cases, the minimum value for the count parameter may change when the CONTINUOUS option is used. This can occur for several reasons; the most common is that in order to trigger an interrupt on boards with FIFOs, the circular buffer must occupy at least half the FIFO. Typical half-FIFO sizes are 256, 512 and 1,024.
+<br><br>Another reason for a minimum Count value is that the buffer in memory must be periodically transferred to the user buffer. If the buffer is too small, data will be overwritten during the transfer resulting in garbled data.
+<br><br>Refer to board-specific information for packet size information for your particular DAQ hardware.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is used, conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal (refer to the board-specific information. In most cases, when this option is used the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.
+<br><br>In some cases, an approximation of the rate is used to determine the size of the packets to transfer from the board. Set the rate parameter to an approximate maximum value.
+<br><br><strong>SINGLEIO is recommended for slow external clock rates</strong>: If the rate of the external clock is very slow, for example less than 200 Hz, and the board you are using supports BLOCKIO, you may want to include the SINGLEIO option, since the operation status is not available until one packet of data is collected &ndash;typically 512 samples). The implication is that when acquiring 100 samples at 100 Hz using BLOCKIO (the default for boards supporting EXTCLOCK), the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>If this option is specified, the sampling will not begin until the trigger condition is met. On many boards, this trigger condition is programmable and can be programmed for rising or falling edge or an analog level; refer to <a href="../Config-python/set_trigger.htm">set_trigger()</a> and board-specific information for details. 
+
+<br><br>On other boards, only 'polled gate' triggering is supported. In this case, assuming active high operation, data acquisition will commence immediately if the trigger input is high. If the trigger input is low, acquisition will be held off unit it goes high. Acquisition will then continue until NumPoints&amp; samples have been taken regardless of the state of the trigger input. For &quot;polled gate&quot; triggering, this option is most useful if the signal is a pulse with a very low duty cycle  (trigger signal in TTL low state most of the time) so that triggering will be held off until the occurrence of the pulse.</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer above to <em>rate</em>).</td></tr>
+
+<tr><td>NOCALIBRATEDATA</td><td>Turns off real-time software calibration for boards which are software calibrated by applying calibration factors to the data on a sample by sample basis as it is acquired. Turning off software calibration saves CPU time during a high-speed acquisition run. This may be required if your processor is less than a 150 MHz Pentium and you desire an acquisition speed more than 200 kHz; the speed of your system may vary. DO NOT use this option if you do not have to.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event (described below). The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until stop_background() is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count. Use the <a href="../Config-python/set_config.htm">set_config()</a> config_item option BIADTRIGCOUNT to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the <a href="a_in_scan.htm">a_in_scan()</a> count parameter, the trigger count is set to the value of the count parameter.
+<br><br>Specify the CONTINUOUS option with the trigger count set to zero to fill the buffer with num_points samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td><a name="scaledata">SCALEDATA</a></td><td>Converts raw scan data  &mdash; to voltage, temperature, and so on, depending upon the selected channel sensor category &mdash; during the analog input scan, and puts the scaled data directly into the user buffer. The user buffer should have been allocated with <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>.
+<br>
+Results using SCALEDATA may be slightly different from results using <a href="../Misc-python/to_eng_units.htm">to_eng_units()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use to_eng_units().</td></tr>
+
+</table>
+
+<!-- Caution ==========================================================-->
+<h3>Caution!</h3>
+
+<p>You will generate an error if you specify a total A/D rate beyond the capability of the board. The maximum sampling rate depends on the A/D board that is being used and on the sampling mode options.</p>
+
+<!-- Important ==========================================================-->
+<h3>Important</h3>
+
+<p>In order to understand the functions, you must read the board-specific information. The example programs should be examined and run prior to attempting any programming of your own. Following this advice will save you hours of frustration, and possibly time wasted holding for technical support.</p>
+
+<p>This note, which appears elsewhere, is especially applicable to this function. Now is the time to review board-specific information. We suggest that you copy board-specific information to reference as you read this manual and examine the example programs.</p>
+
+</body>
+</html>

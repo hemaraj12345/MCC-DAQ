@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbACalibrateData()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbACalibrateData()</h1>
+
+<p><strong>New R3.3</strong></p>
+
+<p>Calibrates the raw data collected by <a href="cbAInScan.htm">cbAInScan()</a> from boards with real time software calibration when the real time calibration has been turned off. The cbAInScan() function can return either raw A/D data or calibrated data, depending on whether or not the NOCALIBRATEDATA option was used.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbACalibrateData(int BoardNum, long NumPoints, int Range, unsigned ADData[ ])</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbACalibrateData(ByVal BoardNum&amp;, ByVal NumPoints&amp;, ByVal Range&amp;, ADData%) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="Indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>NumPoints</em></p>
+<p class="indent2">Number of samples to convert</p>
+
+<p class="Indent1"><em>Range</em></p>
+<p class="indent2">The programmable gain/range used when the data was collected. Refer to board specific information for a list of the <a href="../../Misc/Supported_A_D_Ranges.htm">supported A/D ranges</a> of each board.</p>
+<p class="indent1"><em>ADData</em></p>
+<p class="indent2">Pointer to data array.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>ADData - converted data.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>
+	<li>When collecting data using <a href="cbAInScan.htm">cbAInScan()</a> with the NOCALIBRATEDATA option, use this function to calibrate the data once collected.</li>	
+	<li>The name of the array must match that used in <a href="cbAInScan.htm">cbAInScan()</a> 
+ or <a href="../Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a>.</li>
+	
+	<li>Applying software calibration factors in real time on a per sample basis eats up machine cycles. If your CPU is slow, or if processing time is at a premium, do not calibrate until the acquisition run finishes. Turn off real time software calibration to save CPU time during high speed acquisitions by using the NOCALIBRATEDATA option to a turn off real-time software calibration. After the acquisition is run, calibrate the data with cbACalibrateData().</li>
+</ul>
+
+</body>
+</html>
+

@@ -1,0 +1,104 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbC7266Config()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbC7266Config()</h1>
+
+<p>Configures 7266 counter for desired operation. This function can only be used with boards that contain a 7266 counter chip (Quadrature Encoder boards).</p>
+
+<p>For more information, refer to the LS7266R1 data sheet (ls7266r1.pdf) in the <em>Documents</em> subdirectory where the UL is installed (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbC7266Config(int BoardNum, int CounterNum, int Quadrature, int CountingMode, int DataEncoding, int IndexMode, int InvertIndex, int FlagPins, int Gating)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbC7266Config(ByVal BoardNum&amp;, ByVal CounterNum&amp;, ByVal Quadrature&amp;, ByVal CountingMode&amp;, ByVal DataEncoding&amp;, ByVal IndexMode&amp;, ByVal InvertIndex&amp;, ByVal FlagPins&amp;, ByVal Gating&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have a LS7266 counter.</p>
+
+<p class="indent1"><em>CounterNum</em></p>
+<p class="indent2">Counter Number (1 - n), where n is the number of counters on the board.</p>
+
+<p class="indent1"><em>Quadrature</em></p>
+<p class="indent2">Selects the resolution multiplier for quadrature input, or disables quadrature input (NO_QUAD) so that the counters can be used as standard TTL counters. NO_QUAD, X1_QUAD, X2_QUAD, or X4_QUAD.</p>
+
+<p class="indent1"><em>CountingMode</em></p>
+<p class="indent2">Selects operating mode for the counter. NORMAL_MODE, RANGE_LIMIT, NO_RECYCLE, MODULO_N. Set it to one of the constants in the <a href="#CountingMode">CountingMode argument values</a> section below.</p>
+
+<p class="indent1"><em>DataEncoding</em></p>
+<p class="indent2">Selects the format of the data that is returned by the counter - either Binary or BCD format. BCD_ENCODING, BINARY_ENCODING.</p>
+
+<p class="indent1"><em>IndexMode</em></p>
+<p class="indent2">Selects which action will be taken when the Index signal is received. The IndexMode must be set to INDEX_DISABLED whenever a Quadrature is set to NON_QUAD or when Gate is set to ENABLED. Set it to one of the constants in the <a href="#IndexMode">IndexMode argument values</a> section below.</p>
+
+<p class="indent1"><em>InvertIndex</em></p>
+<p class="indent2">Selects the polarity of the Index signal. If set to DISABLED, the Index signal is assumed to be positive 
+ polarity. If set to ENABLED, the Index signal is assumed to be negative polarity.</p>
+
+<p class="indent1"><em>FlagPins</em></p>
+<p class="indent2">Selects which signals will be routed to the FLG1 and FLG2 pins. Set it to one of the constants in the <a href="#FlagPins">FlagPins argument values</a> section below.</p>
+
+<p class="indent1"><em>Gating</em></p>
+<p class="indent2">If gating is set to ENABLED, then the channel INDEX input is routed to the RCNTR pin of the LS7266 chip, and is used as a gating signal for the counter. Whenever Gating = ENABLED the IndexMode must be set to INDEX_DISABLED.</p>
+
+<!-- Returns ========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no error occurs</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- CountingMode argument values ===================================-->
+<h3><a name="CountingMode">CountingMode argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="CountingMode argument values">
+<tr><td width="20%">NORMAL_MODE</td><td>Each counter operates as a 24 bit counter that rolls over to 0 when the maximum count is reached.</td></tr>
+<tr><td>RANGE_LIMIT</td><td>In range limit count mode, an upper an lower limit is set, mimicking limit switches in the mechanical counterpart. The upper limit is set by loading the PRESET register with the <a href="cbCLoad.htm">cbCLoad()</a> function after the counter has been configured. The lower limit is always 0. When counting up, the counter freezes whenever the count reaches the value that was loaded into the PRESET register. When counting down, the counter freezes at 0. In either case the counting is resumed only when the count direction is reversed.</td></tr>
+<tr><td>NO_RECYCLE</td><td>In non-recycle mode the counter is disabled whenever a count overflow or underflow takes place. The counter is re-enabled when a reset or load operation is performed on the counter.</td></tr>
+<tr><td>MODULO_N</td><td>In modulo-n mode, an upper limit is set by loading the PRESET register with a maximum count. Whenever counting up, when the maximum count is reached, the counter will roll-over to 0 and continue counting up. Likewise when counting down, whenever the count reaches 0, it will roll over to the maximum count (in the PRESET register) and continue counting down.</td></tr>
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="IndexMode">IndexMode argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="IndexMode argument values">
+<tr><td width="20%">INDEX_DISABLED</td><td>The Index signal is ignored.</td></tr>
+<tr><td>LOAD_CTR</td><td>The channel INDEX input is routed to the LCNTR pin of the LS7266 counter chip. The counter is loaded whenever the signal occurs.</td></tr>
+<tr><td>LOAD_OUT_LATCH</td><td>The channel INDEX input is routed to the LCNTR pin of the LS7266 counter chip. The current count is latched whenever the signal occurs. When this mode is selected, the <a href="cbCIn.htm">cbCIn()</a> function will return the same count value each time it is called until the Index signal occurs.</td></tr>
+<tr><td>RESET_CTR</td><td>The channel INDEX input is routed to the RCNTR pin of the LS7266 counter chip. The counter is reset whenever the signal occurs.</td></tr>
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="FlagPins">FlagPins argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="FlagPins argument values">
+<tr><td width="20%">CARRY_BORROW</td><td>FLG1 pin is CARRY output, FLG2 is BORROW output.</td></tr>
+<tr><td>COMPARE_BORROW</td><td>FLG1 pin is COMPARE output, FLG2 is BORROW output.</td></tr>
+<tr><td>CARRYBORROW_UPDOWN</td><td>FLG1 pin is CARRY/BORROW output, FLG2 is UP/DOWN signal.</td></tr>
+<tr><td>INDEX_ERROR</td><td>FLG1 pin is INDEX output, FLG2 is error output.</td></tr>
+</table>
+
+</body>
+</html>

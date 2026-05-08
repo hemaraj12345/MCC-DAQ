@@ -1,0 +1,239 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>DIO Series (Excluding USB)</title>
+
+<!--(Meta) insert after title =====================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+<link href="../../expandable_section.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="../../expandable_section.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body onload="InitExpandableObjects();">
+
+<h1>DIO Series (Excluding USB)</h1>
+
+<p>The DIO Series (Excluding USB) includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DIO24, CIO-DIO24H, CIO-DIO48, CIO-DIO48H, CIO-DIO96, CIO-DIO192</li>	
+	<li>PCI-DIO24, PCI-DIO24H, PCI-DIO48H, PCI-DIO96, PCI-DIO96H, PCI-DIO24/LP, PCI-DIO24/S</li>	
+	<li>CPCI-DIO24H, CPCI-DIO48H, CPCI-DIO96H</li>	
+	<li>PPIO-DIO24</li>	
+	<li>PC-CARD-DIO48</li>	
+	<li>PC104-DIO48</li>
+</ul>
+
+<p><strong>Notes</strong>: Additional topics are available that document DIO hardware not listed above. If your DIO hardware is not listed above, refer to the following list:</p>
+
+<ul>	
+	<li>USB-DIO24/37, USB-DIO24H/37, USB-1024LS, and USB-1024HLS: refer to the topic &quot;<a 
+ href="USB-1024-DIO24.htm">USB-1024 Series and USB-DIO24 Series</a>&quot;.</li>	
+	<li>USB-DIO96H and USB-DIO96H/50: refer to the topic &quot;<a href="USB-DIO96H.htm">USB-DIO96H (formerly USB-1096HFS)</a>&quot;.</li>	
+	<li>CIO-DIO24/CTR3, PCI-DIO24H/CTR3, PCM-D24/CTR3, and PC-CARD-D24/CTR3: refer to the topic 
+ &quot;<a href="DIO-CTR3.htm">DIO24/CTR3 Series and D24/CTR3 Series</a>&quot;.</li>	
+	<li>PCI-DIO48/CTR15: refer to the topic &quot;<a href="PCI-DIO48_CTR15.htm">PCI-DIO48/CTR15</a>&quot;.</li>
+	<li>PCIe-DIO24 and PCIe-DIO96H: refer to the topic &quot;<a href="PCIe-DIO24-96H.htm">PCIe-DIO24 and PCIe-DIO96H</a>&quot;.</li>
+</ul>
+
+<p>The DIO Series (Excluding USB) supports the following UL and UL for .NET features.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<div id="DIOTable">
+<p class="expandable-head-close">Hardware in this series either have an 82C55 chip or are based on 82C55, mode 0 emulation. Click here to display a table of the port numbers and corresponding bit numbers that are set by the digital I/O functions for hardware designed with the 82C55 chip or 82C55 emulation.</p>
+
+<!-- Start Expandable text =========================================-->
+<span class="expandable-section-close">
+<object name="DIOTable">
+<table class="bordered" align="center" style="width:95%">
+<tr>
+<td style="border-right:thick solid;"><strong>cbDConfigPort() port reference</strong></td>
+<td style=""><strong>cbDIn(), cbDOut() port reference</strong></td>
+<td style="border-right:thick solid;"><strong>Values</strong></td>
+<td style=""><strong>cbDBitIn(), cbDBitOut() port reference</strong></td>
+<td style=""><strong>Bit Number</strong></td>
+</tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTA</td><td>FIRSTPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>0 to 7</td></tr>
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTB</td><td>FIRSTPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>8 to 15</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTCL</td><td>FIRSTPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>16 to 19</td></tr>
+<tr><td style="border-right:thick solid;">FIRSTPORTCH</td><td>FIRSTPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>20 to 23</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">SECONDPORTA</td><td>SECONDPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>24 to 31</td></tr>
+<tr>
+<td style="border-right:thick solid;">SECONDPORTB</td><td>SECONDPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>32 to 39</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">SECONDPORTCL</td><td>SECONDPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>40 to 43</td></tr>
+
+<tr><td style="border-right:thick solid;">SECONDPORTCH</td><td>SECONDPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>44 to 47</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">THIRDPORTA</td><td>THIRDPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>48 to 55</td></tr>
+<tr>
+<td style="border-right:thick solid;">THIRDPORTB</td><td>THIRDPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>56 to 63</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">THIRDPORTCL</td><td>THIRDPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>64 to 67</td></tr>
+<tr><td style="border-right:thick solid;">THIRDPORTCH</td><td>THIRDPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>68 to 71</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FOURTHPORTA</td><td>FOURTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>72 to 79</td></tr>
+<tr>
+<td style="border-right:thick solid;">FOURTHPORTB</td><td>FOURTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>80 to 87</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">FOURTHPORTCL</td><td>FOURTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>88 to 91</td></tr>
+<tr><td style="border-right:thick solid;">FOURTHPORTCH</td><td>FOURTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>92 to 95</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FIFTHPORTA</td><td>FIFTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>96 to 103</td></tr>
+<tr>
+<td style="border-right:thick solid;">FIFTHPORTB</td><td>FIFTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>104 to 111</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">FIFTHPORTCL</td><td>FIFTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>112 to 115</td></tr>
+<tr><td style="border-right:thick solid;">FIFTHPORTCH</td><td>FIFTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>116 to 119</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">SIXTHPORTA</td><td>SIXTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>120 to 127</td></tr>
+<tr>
+<td style="border-right:thick solid;">SIXTHPORTB</td><td>SIXTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>135 to 135</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">SIXTHPORTCL</td><td>SIXTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>136 to 139</td></tr>
+<tr><td style="border-right:thick solid;">SIXTHPORTCH</td><td>SIXTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>140 to 143</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">SEVENTHPORTA</td><td>SEVENTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>144 to 151</td></tr>
+<tr>
+<td style="border-right:thick solid;">SEVENTHPORTB</td><td>SEVENTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>152 to 159</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">SEVENTHPORTCL</td><td>SEVENTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>160 to 163</td></tr>
+<tr><td style="border-right:thick solid;">SEVENTHPORTCH</td><td>SEVENTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>164 to 167</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">EIGHTHPORTA</td><td>EIGHTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>168 to 175</td></tr>
+<tr>
+<td style="border-right:thick solid;">EIGHTHPORTB</td><td>EIGHTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>176 to 183</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">EIGHTHPORTCL</td><td>EIGHTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>184 to 187</td></tr>
+<tr><td style="border-right:thick solid;">EIGHTHPORTCH</td><td>EIGHTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>188 to 191</td>
+</tr>
+</table>
+</object>
+</span>
+</div>
+<!-- End Expandable text ==========================================================-->
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+<p class="indent1">DIO48, DIO48H, DIO96, and DIO192 also support:</p>
+<ul>	
+	<li style="margin-left:35px">SECONDPORTA, SECONDPORTB, SECONDPORTCL, SECONDPORTCH</li>
+</ul>
+
+<p class="indent1">DIO96 and DIO192 also support:</p>
+<ul>	
+	<li style="margin-left:35px">THIRDPORTA, THIRDPORTB, THIRDPORTCL, THIRDPORTCH</li>	
+	<li style="margin-left:35px">FOURTHPORTA, FOURTHPORTB, FOURTHPORTCL, FOURTHPORTCH</li>
+</ul>
+
+<p class="indent1">DIO192 also supports:</p>
+<ul>
+	<li style="margin-left:35px">FIFTHPORTA through EIGHTHPORTCH</li>
+</ul>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 255 using PORTA or PORTB</p>
+<p class="indent1">0 to 15 using PORTCL or PORTCH</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 23 using FIRSTPORTA</p>
+<p class="indent1">For DIO48, DIO48H, DIO96, and DIO192, the following values are also valid:</p>
+
+<ul>	
+	<li style="margin-left:35px">24 to 47 using FIRSTPORTA</li>
+</ul>
+
+<p class="indent1">For DIO96, and DIO192, the following argument values are also valid:</p>
+
+<ul>	
+	<li style="margin-left:35px">48 to 95 using FIRSTPORTA</li>
+</ul>
+
+<p class="indent1">For DIO192, the following argument values are also valid:</p>
+
+<ul>	
+	<li style="margin-left:35px">96 to 191</li>
+</ul>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+
+<p>CIO- and PCI- DIO24 and DIO24H, PCI-DIO24/LP and PCI-DIO24/S only.</p>
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a> </p>
+
+<p><strong>Event Types</strong></p>
+<p class="indent1">ON_EXTERNAL_INTERRUPT/OnExternalInterrupt</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware Considerations</h2>
+
+<h5>Event notification</h5>
+<p>DIO Series boards that support event notification only support external rising edge interrupts.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<p>Refer to the &quot;<a href="DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional details on using digital I/O boards with the Universal Library's digital I/O functions and methods.</p>
+</body>
+
+</html>

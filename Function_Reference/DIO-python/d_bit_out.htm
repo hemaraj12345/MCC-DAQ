@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>d_bit_out()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>d_bit_out()</h1>
+
+<p>Sets the state of a single digital output bit.</p>
+<p>This function treats all of the DIO ports of a particular type on a board as a single large port. It lets you set the state of any individual bit within this large port.</p>
+
+<p>Most configurable ports require configuration before writing. Check board-specific information to determine if the port should be configured for your hardware. When configurable, use <a href="d_config_port.htm">d_config_port()</a> to configure a port for output, and <a href="d_config_bit.htm">d_config_bit()</a> to configure a bit for output.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">d_bit_out(board_num, port_type, bit_num, bit_value)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>port_type (<a href="../../Enumerations/py.DigitalPortType.htm">DigitalPortType</a>)</em></p>
+<p class="indent2">There are three general types of digital ports &ndash; ports that are programmable as input or output, ports that are fixed input or output, and ports for which each bit may be programmed as input or output. For the first of these types, set PortType to DigitalPortType.FIRSTPORTA. For the latter two types, set PortType to DigitalPortType.AUXPORT. For devices with both types of digital ports, set PortType to either DigitalPortType.FIRSTPORTA or DigitalPortType.AUXPORT, depending on which digital inputs you wish to read.</p>
+
+<p class="indent1"><em>bit_num (int)</em></p>
+<p class="indent2">Specifies the bit number within the single large port.</p>
+
+<p class="indent1"><em>bit_value (int)</em></p>
+<p class="indent2">The value to set the bit to. Value will be 0 (logic low) or 1 (logic high). Logic high does not necessarily mean 5 V &ndash; refer to the device hardware user guide for chip input specifications.</p>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>RS485()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>RS485()</h1>
+<p>Sets the direction of RS-485 communications port buffers.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbRS485()">RS485</a>(ByVal transmit As <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a>, ByVal receive As <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo RS485(MccDaq.OptionState transmit, MccDaq.OptionState receive)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>transmit</em></p>
+<p class="indent2">Set to Enabled or Disabled. The transmit RS-485 line driver is turned on. Data written to the RS-485 UART chip is transmitted to the cable connected to that port.</p>
+
+<p class="indent1"><em>receive</em></p>
+<p class="indent2">Set to Enabled or Disabled. The receive RS-485 buffer is turned on. Data present on the cable connected to the RS-485 port is received by the UART chip.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>You can simultaneously enable or disable the transmit and receive buffers. If both are enabled, data written to the port is also received by the port.</li>
+</ul>
+
+</body>
+</html>

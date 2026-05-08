@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>get_status()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>get_status()</h1>
+<p>Returns the status about the background operation currently running.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">get_status(board_num, function_type)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>function_type (<a href="../../Enumerations/py.FunctionType.htm">FunctionType</a>)</em></p>
+<p class="indent2">Specifies which scan to retrieve status information about. Refer to the <a href="#function_type">function_type parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>status (<a href="../../Enumerations/py.Status.htm">Status</a>) &ndash; Value indicating whether or not a background process is currently executing.</li>
+
+	<li>cur_count (int) &ndash; The number of points that have been input or output since the Background process started. Use it to gauge how far along the operation is towards completion. Generally, cur_count is the total number of samples transferred between the DAQ board and the Windows data buffer at the time get_status() was called.</li>
+	<li class="none">When you set both the CONTINUOUS and BACKGROUND options, the cur_count behavior depends on the board model. Refer to the board-specific information for the behavior of your board.</li>
+	<li class="none">With recent MCC DAQ designs, the cur_count parameter continually increases in increments of the packet size as Windows&146; circular data buffer recycles, until it reaches 2<sup>31</sup>. Since the count parameter is a signed integer, at 2,147,483,647 + 1, the count rolls back to a negative number (&ndash;2,147,483,647). The count parameter resumes incrementing, eventually reaching 0 and increasing back up to 2,147,483,647.</li>
+	<li class="none">The cur_index value is usually more useful than cur_count in managing data collected when you set both the CONTINUOUS and BACKGROUND options.</li>
+
+	<li>cur_index (int) &ndash; The cur_index value is an index into the Windows data buffer. This index points to the start of the last completed channel scan that was transferred between the DAQ board and the Windows data buffer. If no points in the buffer have been transferred, cur_index equals &ndash;1 in most cases.</li>
+	<li class="none">For CONTINUOUS operations, cur_index rolls over when the Windows data buffer is full. This rollover indicates that &quot;new&quot; data is now overwriting &quot;old&quot; data. Your goal is to process the old data before it gets overwritten. You can keep ahead of the data flow by copying the old data out of the buffer before new data overwrites it.</li>
+	<li class="none">The cur_index value can help you access the most recently transferred data. Your application does not have to process the data exactly when it becomes available in the buffer - in fact, you should avoid doing so unless absolutely necessary. The cur_index parameter generally increments by the packet size, but in some cases the cur_index increment can vary within the same scan. One instance of a variable increment is when the packet size is not evenly divisible by the number of channels.</li>
+	<li class="none">You should determine the best size of the &quot;chunks&quot; of data that your application can most efficiently process, and then periodically check on the cur_index parameter value to determine when that amount of additional data has been transferred.</li>
+	<li class="none">Refer to board-specific information for specific information about your board, particularly when using pre-trigger.</li>
+</ul>
+
+<!-- parameter values ==================================================-->
+<h3><a name="function_type">function_type parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="function_type parameter values">
+<tr><td width="20%">AIFUNCTION</td><td>Specifies analog input scans started with <a href="../AI-python/a_in_scan.htm">a_in_scan()</a> or <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>.</td></tr>
+<tr><td>AOFUNCTION</td><td>Specifies analog output scans started with <a href="../AI-python/a_out_scan.htm">a_out_scan()</a>.</td></tr>
+<tr><td>DIFUNCTION</td><td>Specifies digital input scans started with <a href="../DIO-python/d_in_scan.htm">d_in_scan()</a>.</td></tr>
+<tr><td>DOFUNCTION</td><td>Specifies digital output scans started with <a href="../DIO-python/d_out_scan.htm">d_out_scan()</a>.</td></tr>
+<tr><td>CTRFUNCTION</td><td>Specifies counter background operations started with <a href="../Ctr-python/c_in_scan.htm">c_in_scan</a>.</td></tr>
+<tr><td>DAQIFUNCTION</td><td>Specifies a synchronous input scan started with <a href="../SyncIO-python/daq_in_scan.htm">daq_in_scan()</a>.</td></tr>
+<tr><td>DAQOFUNCTION</td><td>Specifies a synchronous output scan started with <a href="../SyncIO-python/daq_out_scan.htm">daq_out_scan()</a>.</td></tr>
+</table>
+
+</body>
+</html>

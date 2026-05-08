@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>cSBX-DDA04</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cSBX-DDA04</h1>
+
+<p>The cSBX-DDA04 supports the following UL and UL for .NET features.</p>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog output</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, SIMULTANEOUS</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">300,000</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Hardware pacing, external or internal clock supported.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOutScan.htm">cbDOutScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut(),</a> <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT* </p>
+<p class="indent1">* AUXPORT is not configurable for this board.</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 255 using cbDIn() or cbDInScan()</p>
+<p class="indent1">0 to 16383</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 7 using cbDBitIn()</p>
+<p class="indent1">0 to 13 using cbDBitOut()</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">500&nbsp;kHz (refer to &quot;Hardware considerations&quot; below)</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Hardware pacing supported</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Interleaving analog and digital output data</h5>
+<p>The cSBX-DDA04 board allows interleaving of analog and digital output data. To support interleaving, a control bit indicates the data type. The control bit is the MSB of each 16-bit word of analog or digital data. The MSB = 0 for analog data and the MSB = 1 for digital data.</p>
+
+<p>The data is passed to the board and then directed to the correct output type by hardware on the board which detects and acts on the MSB control bit.</p>
+
+<ul>	
+	<li>To use this interleaving capability with the Universal Library, set HighChan and LowChan to NOTUSED, and indicate the data type and channel in the most significant four bits of the data values in the buffer.</li>
+	
+	<li>To use this interleaving capability with the Universal Library for .NET, set HighChan and LowChan to NotUsed, and indicate the data type and channel in the most significant four bits of the data values in the buffer.</li>
+</ul>
+
+</body>
+
+</html>

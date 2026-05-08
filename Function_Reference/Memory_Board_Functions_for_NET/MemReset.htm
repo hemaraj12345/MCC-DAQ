@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+
+<title>MemReset()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>MemReset()</h1>
+<p>Resets the memory board reference to the start of the data. The memory boards are sequential devices. They contain a counter which points to the 'current' word in memory. Every time a word is read or written this counter increments to the next word.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbMemReset()">MemReset</a>() As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo MemReset</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<p>This method is used to reset the counter back to the start of the memory. Between successive calls to <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, you should call this method so that the second AInScan() overwrites the data from the first call. Otherwise, the data from the first AInScan() will be followed by the data from the second AInScan() in the memory on the card.</p>
+
+<p>Likewise, anytime you call <a href="MemRead.htm">MemRead()</a> or <a href="MemWrite.htm">MemWrite()</a>, it will leave the counter pointing to the next memory location after the data that you read or wrote. Call <a href="MemReset.htm">MemReset()</a> to reset back to the start of the memory buffer before the next call to AInScan().</p>
+
+</body>
+</html>

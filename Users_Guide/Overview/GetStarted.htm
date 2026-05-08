@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Getting Started</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Getting Started</h1>
+
+<h2>Installation on Windows</h2>
+<p>Perform the following procedure to install the Universal Library and InstaCal:</p>
+<ol>
+	<li>Place the <em>Measurement Computing Data Acquisition Software</em> CD in your CD drive.</li>
+	<li class="none">The <strong>MCC DAQ</strong> dialog box opens.</li>
+</ol>
+
+<ol start="2">
+	<li>Select <strong>InstaCal &amp; Universal Library</strong> and click the <strong>Install</strong> button.</li>
+	<li>Follow the installation instructions as prompted.</li>
+</ol>
+
+<p>The MCC Universal Library Python API for Windows is not installed with Universal Library software &ndash; it is included in the mcculw package available for download on <a href="https://github.com/mccdaq/mcculw/" target="_blank">https://github.com/mccdaq/mcculw/</a> and <a href="https://pypi.python.org/pypi/mcculw/" target="_blank">https://pypi.python.org/pypi/mcculw/</a></p>
+
+<!-- installing the Python UL library 
+<h3>Installing the MCC UL Python API for Windows</h3>
+
+<ol>
+<li>Install Python version 2.7, 3.4, or later from <a href="https://www.python.org/">www.python.org</a>.</li>
+<li>Install the latest version of InstaCal from <a href="https://www.mccdaq.com/daq-software/instacal.aspx">www.mccdaq.com</a>.</li>
+
+<li>Install the MCC UL Python API for Windows and any dependencies using <span class="code">pip</span>:</li>
+	<ol style="list-style-type:lower-alpha;">	
+	<li>Open the Windows command prompt: press Win+R, type <span class="code">cmd.exe</span> and press Enter.</li>
+	<li>Upgrade pip to the latest version: type  <span class="code">pip install --upgrade pip</span> and press Enter.<br>If you get a message like &quot;pip is not recognized as an internal or external command...&quot;, or if you have multiple Python installations, enter the full path to the pip executable, such as <span class="code">C:\Python27\Scripts\pip install --upgrade pip</span>. The pip command is in the Scripts subdirectory of your Python install location. </li>
+	<li>Install the mcculw library: type the command <span class="code">pip install mcculw</span>.<br>If you get a message similar to &quot;pip is not recognized as an internal or external command...&quot;, or if you have multiple Python installations, enter the full path to the pip executable, such as <span class="code">C:\Python27\Scripts\pip install mcculw</span>. The pip command is in the Scripts subdirectory of your Python install location. pip only installs the library for a single Python version. If more than one Python version is installed, use the pip associated with that version.</li>
+	</ol>
+</ol>
+<p>For instructions on how to import the examples into a supported IDE such as Eclipse or Visual Studio, refer to the <a href="UL_Interface.htm#importtoIDE">Importing Python for Windows  example programs into an IDE</a> section of the Universal Library Language Interface topic.</p>
+==========================-->
+
+<!-- new section ========================================================================================-->
+<h2>Board Test and Configuration</h2>
+<p>InstaCal provides an easy way to verify your hardware and software installation and perform tests to check the functionality of installed MCC devices. Run InstaCal after software installation and after any new MCC hardware is added to your PC.</p>
+<p>InstaCal searches your PC for any auto-detectable MCC hardware and allows you to manually add other MCC devices or detect network devices.</p>
+<p>InstaCal creates a file (<strong>cb.cfg</strong>) that saves a list of installed MCC devices and saves any configuration changes you make to these devices using InstaCal. By default, Windows applications written using the Universal Library use this file to determine installed devices and their configuration.</p>
+
+<!-- new section -->
+<h2>Software Development</h2>
+<p>The Universal Library is compatible with most Windows application development software. Before starting your Windows application development, you should run InstaCal to set up and test your hardware.</p>
+<p>Additionally, Android applications can be developed on Windows platforms for deployment to Android platforms using development software such as Eclipse or Android Studio. For Android application development, refer to the help file located in the \DAQ\Android installation directory.</p>
+
+<h3>Selecting the Development Language</h3>
+<p>Choose the language with which you are most comfortable. Keep in mind that the .NET development languages require Microsoft .NET Framework 4.0 to be installed on the target system. The framework is not native to Windows platforms before Windows Vista, so you may need to consider distributing the framework if targeting those platforms.</p>
+
+<!-- Example programs ==========================================================-->
+<h2><a name="Example programs"></a>Example Programs</h2>
+
+<p>You can install example programs for supported languages when you install the Universal Library software. If selected, the example programs are installed into the following installation subdirectories:</p>
+
+<ul>	
+	<li>C</li>	
+	<li>C#</li>	
+	<li>CWIN</li>	
+	<li>VB.NET</li>	
+	<li>VBWIN</li>	
+</ul>
+<p>Example programs for the UL Python API are available for download with the mcculw package on <a href="https://github.com/mccdaq/mcculw/" target="_blank">https://github.com/mccdaq/mcculw/</a> and <a href="https://pypi.python.org/pypi/mcculw/" target="_blank">https://pypi.python.org/pypi/mcculw/</a></p>
+
+<p><strong>Notes:</strong> </p>
+<ul>
+	<li>Visual Studio 2019 or later is required to run the VB .NET and C# example programs.</li>
+	<li>On Windows 11/10, the example programs are installed by default to <strong>...\Users\Public\Documents\Measurement Computing\DAQ</strong>, and an <strong>Examples</strong> shortcut to this directory is added to the installation directory and Start menu.</li>
+</ul>
+
+<p></p>
+
+</body>
+</html>

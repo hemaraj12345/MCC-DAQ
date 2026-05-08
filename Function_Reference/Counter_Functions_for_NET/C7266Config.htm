@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>C7266Config()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>C7266Config()</h1>
+<p>Configures 7266 counter for desired operation. This function can only be used with boards that contain a 7266 counter chip (Quadrature Encoder boards).</p>
+
+<p>For more information, refer to the LS7266R1 data sheet (ls7266r1.pdf) in the <em>Documents</em> subdirectory where the UL is installed (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbC7266Config()">C7266Config</a>(ByVal counterNum As Integer, ByVal quadrature As <a href="javascript:void(0)" onclick="quadraturePopup()">MccDaq.Quadrature</a>, ByVal countingMode As <a href="javascript:void(0)" onclick="countingmodePopup()">MccDaq.CountingMode</a>, ByVal dataEncoding As <a href="javascript:void(0)" onclick="dataencodingPopup()">MccDaq.DataEncoding</a>, ByVal indexMode As <a href="javascript:void(0)" onclick="indexmodePopup()">MccDaq.IndexMode</a>,  ByVal invertIndex As <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a>, ByVal flagPins As <a href="javascript:void(0)" onclick="flagpinsPopup()">MccDaq.FlagPins</a>,  ByVal gateState As <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> C7266Config(int counterNum, <a href="javascript:void(0)" onclick="quadraturePopup()">MccDaq.Quadrature</a> quadrature, <a href="javascript:void(0)" onclick="countingmodePopup()">MccDaq.CountingMode</a> countingMode, <a href="javascript:void(0)" onclick="dataencodingPopup()">MccDaq.DataEncoding</a> dataEncoding, <a href="javascript:void(0)" onclick="indexmodePopup()">MccDaq.IndexMode</a> indexMode, <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a> invertIndex, <a href="javascript:void(0)" onclick="flagpinsPopup()">MccDaq.FlagPins</a> flagPins, <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a> gateState)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>counterNum</em></p>
+<p class="indent2">Number (1 to <em>n</em>) of the counter to configure, where <em>n</em> is the number of counters on the board.</p>
+
+<p class="indent1"><em>quadrature</em></p>
+<p class="indent2">Selects the resolution multiplier for quadrature input (X1Quad, X2Quad, or X4Quad), or disables quadrature input (NoQuad) so that the counters can be used as standard TTL counters.</p>
+
+<p class="indent1"><em>countingMode</em></p>
+<p class="indent2">Selects the operating mode for the counter. Refer to <a href="#CountingModes">CountingModes parameter values</a> below.</p>
+
+<p class="indent1"><em>dataEncoding</em></p>
+<p class="indent2">Selects the format of the data that is returned by the counter - either Binary or BCD format. Options are BinaryCount or BCDCount.</p>
+
+<p class="indent1"><em>indexMode</em></p>
+<p class="indent2">Selects which action is taken when the Index signal is received. The IndexMode must be set to <em>IndexDisabled</em> whenever a Quadrature is set to <em>NOQuad</em>, or when GateState is set to <em>Enabled</em>. Refer to <a href="#IndexModes">IndexModes parameter values</a> below.</p>
+
+<p class="indent1"><em>invertIndex</em></p>
+<p class="indent2">Selects the polarity of the Index signal. Options are Enabled or Disabled. If set to <em>Enabled</em>, the Index signal is assumed to be negative polarity. If set to <em>Disabled</em>, the Index signal is assumed to be positive polarity.</p>
+
+<p class="indent1"><em>flagPins</em></p>
+<p class="indent2">Selects which signals are routed to the FLG1 and FLG2 pins. Refer to the <a href="#FlagPins">FlagPins parameter values</a> below.</p>
+
+<p class="indent1"><em>gateState</em></p>
+<p class="indent2">When gateState is set to <em>ENABLED</em>, the channel INDEX input is routed to the RCNTR pin of the LS7266 chip, and is used as a gating signal for the counter. When set to <em>ENABLED</em>  indexMode must be set to <em>IndexDisabled</em>.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- CountingModes parameter values ==================================-->
+<h3><a name="CountingModes">CountingModes parameter values</a></h3>
+<table class="bordered" width="90%" align="center" summary="CountingModes parameter values">
+<tr><td width="20%">NormalMode</td><td>Each counter operates as a 24 bit counter that rolls over to 0 when the maximum count is reached.</td></tr>
+<tr><td>RangeLimit</td><td>In range limit count mode, an upper an lower limit is set, mimicking limit switches in the mechanical counterpart. The upper limit is set by loading the PRESET register with the <a href="CLoad.htm">CLoad</a> method after the counter has been configured. The lower limit is always  0. When counting up, the counter freezes whenever the count reaches the value that was loaded into the PRESET register. When counting down, the counter freezes at 0. In either case the counting is resumed only when the count direction is reversed.</td></tr>
+<tr><td>NoRecycle</td><td>In non-recycle mode the counter is disabled whenever a count overflow or underflow takes place. The counter is re-enabled when a reset or load operation is performed on the counter.</td></tr>
+<tr><td>ModuloN</td><td>In ModuloN mode, an upper limit is set by loading the PRESET register with a maximum count. Whenever counting up, when the maximum count is reached, the counter will roll-over to 0 and continue counting up. Likewise when counting down, whenever the count reaches 0, it will roll over to the maximum count (in the PRESET register) and continue counting down.</td></tr>
+</table>
+
+<!--  parameter values ==========================================================-->
+<h3><a name="IndexModes"></a>IndexModes parameter values</h3>
+<table class="bordered" width="90%" align="center" summary="IndexModes parameter values">
+<tr><td width="20%">IndexDisabled</td><td>The Index signal is ignored.</td></tr>
+<tr><td>LoadCtr</td><td>The channel INDEX input is routed to the LCNTR pin of the LS7266 counter chip. The counter is loaded whenever the signal occurs.</td></tr>
+<tr><td>LoadOutLatch</td><td>The channel INDEX input is routed to the LCNTR pin of the LS7266 counter chip. The current count is latched whenever the signal occurs. When this mode is selected, the <a href="CIn.htm">CIn()</a> method will return the same count value each time it is called until the Index signal occurs.</td></tr>
+<tr><td>ResetCtr</td><td>The channel INDEX input is routed to the RCNTR pin of the LS7266 counter chip. The counter is reset whenever the signal occurs.</td></tr>
+</table>
+
+<!--  parameter values ==========================================================-->
+<h3><a name="FlagPins">FlagPins parameter values</a></h3>
+<table class="bordered" width="90%" align="center" summary="FlagPins parameter values">
+<tr><td width="20%">CarryBorrow</td><td>FLG1 pin is Carry output, FLG2 is Borrow output.</td></tr>
+<tr><td>CompareBorrow</td><td>FLG1 pin is Compare output, FLG2 is Borrow output.</td></tr>
+<tr><td>CarryBorrowUpDown</td><td>FLG1 pin is Carry/Borrow output, FLG2 is Up/Down signal.</td></tr>
+<tr><td>IndexError</td><td>FLG1 pin is Index output, FLG2 is Error output.</td></tr>
+</table>
+
+</body>
+
+</html>

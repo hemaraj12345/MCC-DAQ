@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogReadCJCChannels()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogReadCJCChannels()</h1>
+
+<p>Reads CJC temperature data from a binary file, and stores the values in an array.</p>
+
+<!-- Prototype ======================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogReadCJCChannels(char* Filename, int StartSample, int Count, float* CJCChannels)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogReadCJCChannels(ByVal Filename$, ByVal StartSample&, ByVal SampleCount&, ByRef CJCChannelData!) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>Filename</em></p>
+<p class="indent2">The name of the file to retrieve the information from.</p>
+
+<p class="indent1"><em>StartSample</em></p>
+<p class="indent2">The first sample to read from the binary file.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">The number of samples to read from the binary file.</p>
+
+<p class="indent1"><em>CJCChannels</em></p>
+<p class="indent2">Receives the CJC temperature values.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>CJCChannels &ndash; Returns the CJC temperature values logged in the file.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>The temperature scale of the CJC data that is returned is set by the value of the Units preference. Refer to <a href="cbLogSetPreferences.htm">cbLogSetPreferences()</a>.</li>
+</ul>
+
+<!-- CJC array ==========================================================-->
+<h3>CJC array</h3>
+
+<p>The user is responsible for allocating the size of the CJC array, and ensuring that it is large enough to hold the data that will be returned. You can calculate the array allocation using the sampleCount value from <a href="cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a>, and the cjcCount value from <a 
+ href="cbLogGetCJCInfo.htm">cbLogGetCJCInfo()</a>:</p>
+
+<p class="code1">float* CJCChannels = new float[SampleCount * CJCCount];</p>
+
+<p>The figure below shows the layout of the CJC array, and how the elements should be indexed.</p>
+
+<!-- center an image ==========================================================-->
+<div align="center"><img src="Array_CJC.gif" alt="analog array" style="border:0" width="395" height="222"></div>
+
+<p>where <em>n</em> is (CJCCount - 1).</p>
+
+<p class="page-break-before"></p>
+
+<p>Use the following code fragment to access the elements of the CJC array.</p>
+
+<p class="Code1">for (i=0; i&lt;numberOfSamples; i++)</p>
+<p class="Code1">{</p>
+<p class="Code2">for (j=0; j&lt;numberOfCJCChannels; j++)</p>
+<p class="Code2">{</p>
+<p class="Code3">c = cjcArray[(i * numberOfCJCChannels) + j];</p>
+<p class="Code2">}</p>
+<p class="Code1">}</p>
+
+<p>where</p>
+
+<p class="indent1">the numberOfSamples is set by the sampleCount value from <a 
+ href="cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a>.</p>
+
+<p class="indent1">the numberOfCJCChannels is set by the cjcCount value from <a 
+ href="cbLogGetCJCInfo.htm">cbLogGetCJCInfo()</a>.</p>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbWinBufAlloc()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbWinBufAlloc()</h1>
+
+<p>Allocates a Windows global memory buffer which can be used with the scan functions, and returns a memory handle for it.</p>
+<p>Most devices return data in a 16-bit format. For these devices, create the buffer using cbWinBufAlloc(). Some devices return data in higher resolution formats, or the resolution of the data can vary depending on various options used to collect the data. In these cases, determine if the buffer needs to be created using <a href="cbWinBufAlloc32.htm">cbWinBufAlloc32()</a> or <a href="cbWinBufAlloc64.htm">cbWinBufAlloc64()</a>. See hardware-specific information to determine the type of buffer needed. If not specifically mentioned, use cbWinBufAlloc().</p>
+
+<p>Some devices support acquisition of scaled data. In these cases, create the buffer with <a href="cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>. See hardware-specific information to determine if the device supports scaled data.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">HGLOBAL cbWinBufAlloc(long NumPoints)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbWinBufAlloc(ByVal NumPoints&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>NumPoints</em></p>
+<p class="indent2">The size of the buffer to allocate. Specifies how many data points (16-bit integers, NOT bytes) can be stored in the buffer.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>0 if the buffer could not be allocated, or a non-zero integer handle to the buffer.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>
+<li>Unlike most other functions in the library, this function does not return an error code. It returns a Windows global memory handle which can then be passed to the scan functions in the library. If an error occurs the handle will come back as 0 to indicate that the buffer was not allocated.</li>
+</ul>
+</body>
+</html>

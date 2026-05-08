@@ -1,0 +1,95 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>FileAInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>FileAInScan()</h1>
+
+<p>Scans a range of A/D channels and stores the samples in a disk file. FileAInScan() reads the specified number of A/D samples at the specified sampling rate from the specified range of A/D channels from the board. If the A/D board has programmable gain, it sets the gain to the specified range.</p>
+<p>The collected data is returned to a file in binary format. Use <a href="FileRead.htm">FileRead()</a> to load data from that file into an array. Refer to board&ndash;specific information to determine if this method is supported on your device.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbFileAInScan()">FileAInScan</a>(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal fileName As String, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo FileAInScan(int lowChan, int highChan, int numPoints, ref int rate, MccDaq.Range range, string fileName, MccDaq.ScanOptions options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>lowChan</em></p>
+<p class="indent2">First A/D channel of the scan.</p>
+
+<p class="indent1"><em>highChan</em></p>
+<p class="indent2">Last A/D channel of the scan.</p>
+<p class="indent2">The maximum allowable channel depends on which type of A/D board is being used. For boards with both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured (for example, eight channels for differential, 16 for single ended).</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Specifies the total number of A/D samples that will be collected. If more than one channel is being sampled, the number of samples collected per channel is equal to Count / (HighChan &ndash; LowChan + 1).</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Sample rate in samples per second (Hz) per channel. The maximum sampling rate depends on the A/D board that is being used (refer to the rate description in <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>).</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">If the selected A/D board does not have a programmable range feature, this parameter is ignored. Otherwise set the range parameter to any range that is supported by the selected A/D board. Refer to board-specific information in the <em>Universal Library User's Guide</em> for a list of the <a href="javascript:void(0)" onclick="rangePopup()">supported A/D ranges</a> of each board.</p>
+
+<p class="indent1"><em>fileName</em></p>
+<p class="indent2">The name of the file in which to store the data. If the file doesn't exist, it will be created.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Set it to one of the constants in the <a href="#options">options parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>rate &ndash; actual sampling rate.</li>
+ </ul>
+
+<p class="page-break-before"></p>
+
+<!-- options parameter values ==========================================-->
+<h3><a name="options" href="javascript:void(0)" onclick="scanoptionsPopup()">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, refer to the MccDaq object and the ScanOptions enumeration (for example, variable = MccDaq.ScanOptions.ExtClock, variable = MccDaq.ScanOptions.ExtTrigger, and so on).</p>
+
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+<tr><td width="20%">ExtClock</td><td>If this option is used, conversions are controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion is triggered on the appropriate edge of the trigger input signal (see board specific info). Additionally, the Rate parameter is ignored. The sampling rate is dependent on the trigger  signal.</td></tr>
+<tr><td>ExtTrigger</td><td>If this option is specified, the sampling does not begin until the trigger condition is met.<br><br>On many boards, this trigger condition is programmable (refer to the <a href="../Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> method and board&ndash;specific info for details) and can be programmed for rising or falling edge or an analog level.<br><br>On other boards, only <em>polled gate</em> triggering is supported. Assuming active high operation, data acquisition commences immediately if the trigger input is high. If the trigger input is low, acquisition is held off until it goes high. Acquisition continues until numPoints samples are taken, regardless of the state of the trigger input. For <em>polled gate</em> triggering, this option is most useful if the signal is a pulse with a very low duty cycle (trigger signal is in a TTL low state most of the time) to hold off triggering until the pulse occurs.</td></tr>
+<tr><td>DtConnect</td><td>Samples are sent to the DT-Connect port if the board is  equipped with one.</td></tr>
+
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm#OVERRUN">OverRun error</a> - (Error code 29) This error indicates that the data was not written to the file as fast as the data was sampled. Consequently some data was lost. The value returned from <a href="FileGetInfo.htm">FileGetInfo()</a> in totalCount is the number of points that were successfully collected.</li>
+</ul>
+
+<!-- important ==========================================================-->
+<h2>Important!</h2>
+
+<p>In order to understand the methods, read the board-specific information in the <em>Universal Library User's Guide</em> and also in the ReadMe files installed with the Universal Library. We also urge you to examine and run one or more of the example programs supplied prior to attempting any programming of your own. Following this advice may save you hours of frustration, and wasted time.</p>
+
+<p>This note, which appears elsewhere, is especially applicable to this method. Now is the time to read the board-specific information for your board. We suggest that you make a copy of that page to refer to as you read this manual and examine the example programs.</p>
+
+</body>
+</html>

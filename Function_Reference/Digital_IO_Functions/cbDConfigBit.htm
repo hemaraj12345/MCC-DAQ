@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDConfigBit()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDConfigBit()</h1>
+
+<p>Configures a specific digital bit for input or output. This function treats all DIO ports on a board as a single port (AUXPORT); it is <em>not</em> supported by 8255 type DIO ports.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDConfigBit(int BoardNum, int PortType, int BitNum, int Direction)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDConfigBit(ByVal BoardNum&amp;, ByVal PortType&amp;, ByVal BitNum&amp;, ByVal Direction&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>PortType</em></p>
+<p class="indent2">The port (AUXPORT) whose bits are to be configured. The port specified must be bitwise configurable.</p>
+
+<p class="indent1"><em>BitNum</em></p>
+<p class="indent2">The bit number to configure as input or output.</p>
+
+<p class="indent1"><em>Direction</em></p>
+<p class="indent2">DIGITALOUT or DIGITALIN configures the specified bit for output or input, respectively.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+</body>
+</html>

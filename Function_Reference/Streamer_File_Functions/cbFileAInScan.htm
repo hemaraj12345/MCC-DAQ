@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbFileAInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<!--(Generated Script Links)========================================-->
+<script type="text/javascript" language="JavaScript" src="../../ehlpdhtm.js"></script>
+
+<script type="text/javascript">
+<!-- 
+if( typeof( kadovInitEffects ) != 'function' ) kadovInitEffects = new Function();if( typeof( kadovInitTrigger ) != 'function' ) kadovInitTrigger = new Function();if( typeof( kadovFilePopupInit ) != 'function' ) kadovFilePopupInit = new Function();if( typeof( kadovTextPopupInit ) != 'function' ) kadovTextPopupInit = new Function();
+ //-->
+</script>
+<!--(===========================================================)-->
+
+<h1>cbFileAInScan()</h1>
+
+<p>Scans a range of A/D channels and stores the samples in a disk file. cbFileAInScan() reads the specified number of A/D samples at the specified sampling rate from the specified range of A/D channels from the board. If the A/D board has programmable gain, it sets the gain to the specified range.</p>
+
+<p>The collected data is returned to a file in binary format. Use <a href="cbFileRead.htm">cbFileRead()</a> to load data from that file into an array. See board-specific information to determine if this function is supported on your board.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+
+<p class="code">int cbFileAInScan(int BoardNum, int LowChan, int HighChan, long Count, long *Rate, int Range, char *FileName, unsigned Options)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbFileAInScan(ByVal BoardNum&amp;, ByVal LowChan&amp;, ByVal HighChan&amp;, ByVal Count&amp;, Rate&amp;, ByVal Range&amp;, 
+ ByVal FileName$, ByVal Options&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. The specified board must have an A/D. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>LowChan</em></p>
+<p class="indent2">First A/D channel of scan</p>
+
+<p class="indent1"><em>HighChan</em></p>
+<p class="indent2">Last A/D channel of scan</p>
+
+<p class="indent2">The maximum allowable channel depends on which type of A/D board is being used. For boards with both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured (for example, eight channels for differential, 16 for single-ended).</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Specifies the total number of A/D samples that will be collected. If more than one channel is being sampled, the number of samples collected per channel is equal to Count / (HighChan-LowChan+1).</p>
+
+<p class="indent1"><em>Rate</em></p>
+<p class="indent2">Sample rate in samples per second (Hz) per channel. The maximum sampling rate depends on the A/D board that is being used (see Rate explanation in <a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>).</p>
+
+<p class="indent1"><em>Range</em></p>
+<p class="indent2">If the selected A/D board does not have a programmable range feature, this argument is ignored. Otherwise set the Range argument to any range that is supported by the selected A/D board. Refer to board-specific information for a list of the <a href="../../Misc/Supported_A_D_Ranges.htm">supported A/D ranges</a> of each board.</p>
+
+<p class="indent1"><em>FileName</em></p>
+<p class="indent2">The name of the file in which to store the data. If the file doesn't exist, it will be created.</p>
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. Refer to the constants in the <a href="#Options">Options argument values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>Rate &ndash; the actual sampling rate</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- Options argument values ==================================================-->
+<h3><a name="Options">Options argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+<tr><td width="20%">EXTCLOCK</td><td>If this option is used, conversions are controlled by 
+ the signal on the trigger input line rather than by the internal pacer 
+ clock. Each conversion is triggered on the appropriate edge of the trigger 
+ input signal (refer to board-specific information in the Universal 
+ Library User's Guide). Additionally, the Rate argument is ignored. 
+ The sampling rate is dependent on the trigger signal.</td></tr>
+<tr><td>EXTTRIGGER</td><td>If this option is specified, the sampling does not begin until the trigger condition is met.<br><br>On many boards, this trigger condition is programmable (refer to the <a href="../Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function and board-specific information for details) and can be programmed for rising or falling edge or an analog level.<br><br>On other boards, only <em>polled gate</em> triggering is supported. Assuming active high operation, data acquisition commences immediately if the trigger input is high. If the trigger input is low, acquisition is held off until it goes high. Acquisition continues until NumPoints&amp;  samples are taken, regardless of the state of the trigger input. For polled gate triggering, this option is most useful if the signal is a pulse with a very low duty cycle (trigger signal in TTL low state most of the  time) to hold off triggering until the pulse occurs.</td></tr>
+<tr><td>DTCONNECT</td><td>Samples are sent to the DT-Connect port if the board is equipped with one.</td></tr>
+<tr><td></td><td></td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm#OVERRUN">OVERRUN Error</a> - (Error code 29) This error indicates that the data was not written to the file as fast as the data was sampled. Consequently some  data was lost. The value returned from <a href="cbFileGetInfo.htm">cbFileGetInfo()</a> in TotalCount is the number of points that were successfully collected.</li>
+</ul>
+
+<!-- important ==========================================================-->
+<h3>Important!</h3>
+
+<p>In order to understand the functions, read the board-specific information contained in the <em>Universal Library User's Guide</em>. We also urge you to examine and run one or more of the example programs supplied prior to attempting any programming of your own. Following this advice may save you hours of frustration, and wasted time.</p>
+
+<p>This note, which appears elsewhere, is especially applicable to this function. Now is the time to read the board-specific information for your board. We suggest that you make a copy of that page to refer to as you read this manual and examine the example programs.</p>
+
+</body>
+</html>

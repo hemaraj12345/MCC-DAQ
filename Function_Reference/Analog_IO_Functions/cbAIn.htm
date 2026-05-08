@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbAIn()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbAIn()</h1>
+
+<p>Reads an A/D input channel from the specified board, and returns a 16-bit unsigned integer value. If the specified A/D board has programmable gain then it sets the gain to the specified range. The raw A/D value is converted to an A/D value and returned to DataValue.</p>
+
+<!-- Prototype ==========================================================-->
+
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbAIn(int BoardNum, int Channel, int Range, unsigned short *DataValue);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbAIn(ByVal BoardNum&amp;, ByVal Channel&amp;, ByVal Range&amp;, DataValue%) As Long</p>
+
+<!-- Arguments ==========================================================-->
+
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>Channel</em></p>
+<p class="indent2">A/D channel number. The maximum allowable channel depends on which type of A/D board is being used. For boards with both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured. For example, a USB-1608GX device has 8 differential  or 16 single-ended analog input channels. Expansion boards also support this function, so this argument can contain values up to 272. See board specific information for EXP boards if you are using an expansion board.</p>
+
+<p class="indent1"><em>Range</em></p>
+<p class="indent2">A/D Range code. If the selected A/D board does not have a programmable gain feature, this argument is ignored. If the A/D board does have programmable gain, set the Range argument to the desired A/D 
+ range. Refer to board specific information for a list of the <a href="../../Misc/Supported_A_D_Ranges.htm">supported A/D ranges</a> of each board.</p>
+
+<p class="indent1"><em>DataValue</em></p>
+<p class="indent2">Pointer or reference to the data value.</p>
+
+<!-- Returns ==========================================================-->
+
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>DataValue - Returns the value of the A/D sample.</li>
+</ul>
+
+</body>
+</html>
+

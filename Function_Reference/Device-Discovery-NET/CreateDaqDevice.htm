@@ -1,0 +1,46 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>CreateDaqDevice()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CreateDaqDevice() method</h1>
+<p>Creates a device object within the Universal Library for the DAQ device specified by the descriptor, and assigns the specified board number to the DAQ device.</p>
+<p>CreateDaqDevice() fails if the specified DAQ device has already been created, since the UL automatically adds any DAQ device stored in cb.cfg by InstaCal. If you want runtime control over device creation, invoke the IgnoreInstaCal() method first. Refer to <a href="IgnoreInstaCal.htm">IgnoreInstaCal()</a> for more information.</p>
+<p>Member of the <a href="../../Classes/DaqDeviceManager_Class.htm">DaqDeviceManager</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Shared <a class="tooltip" title="Calls the UL function cbCreateDaqDevice()">CreateDaqDevice</a>(ByVal boardNum As Integer, ByVal deviceDescriptor As <a href="../../Classes/DaqDeviceDescriptor_Class.htm">MccDaq.DaqDeviceDescriptor</a>) As <a href="../../CLASSES/MccBoard-class.htm">MccDaq.MccBoard</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public static MccBoard CreateDaqDevice(int boardNum, DaqDeviceDescriptor deviceDescriptor)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="Indent1"><em>boardNum</em></p>
+<p class="indent2">The board number to be assigned to the specified device. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>deviceDescriptor</em></p>
+<p class="indent2">Information about the device. All deviceDescriptor settings are properties of the <a href="../../Classes/DaqDeviceDescriptor_Class.htm">MccDaq.DaqDeviceDescriptor</a> class.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+</body>
+</html>

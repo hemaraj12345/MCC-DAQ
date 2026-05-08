@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>ConvertFile()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>ConvertFile()</h1>
+<p>Converts a binary log file to a comma-separated values (.CSV) text file 
+ or another text file format that you specify.</p>
+
+<p>Member of the <a href="DataLogger_Class_Overview.htm">DataLogger</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbLogConvertFile()">ConvertFile</a>(ByRef destFileName As String, ByVal startSample As Integer, ByVal count As Integer, ByVal delimiter As <a href="javascript:void(0)" onclick="fielddelimiterPopup()">MccDaq.FieldDelimiter</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> ConvertFile(string destFileName, int startSample, int count, <a href="javascript:void(0)" onclick="fielddelimiterPopup()">MccDaq.FieldDelimiter</a> delimiter)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameter</h2>
+
+<p class="indent1"><em>destFileName</em></p>
+<p class="indent2">The name and destination path of the converted file. Use 
+ the file extension of the file type that you want to create.</p>
+
+<p class="indent1"><em>startSample</em></p>
+<p class="indent2">The first sample to read.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">The number of samples to read.</p>
+
+<p class="indent1"><em>delimiter</em></p>
+<p class="indent2">Specifies the character to use between fields in the converted  file.</p>
+
+<p class="indent2">All of the delimiter settings are MccDaq.FieldDelimiter enumerated constants. Choices are MccDaq.FieldDelimiter.Comma, MccDaq.FieldDelimiter.Semicolon, MccDaq.FieldDelimiter.Space, and MccDaq.FieldDelimiter.Tab.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Time stamp data is stored according to the timeZone preference and timeFormat preference. Refer to SetPreferences().</li>
+
+	<li class="none">Time stamps in the converted file may be in either 12-hour or 24-hour format based  on the value of the timeFormat preference. Time stamps can optionally be converted to local time based on the value of the timeZone preference. 
+ </li>
+	
+	<li>AI temperature data is returned according to the units preference. Refer 
+ to <a href="SetPreferences.htm">SetPreferences()</a>.</li>
+	
+	<li class="none">The units preference is only applied to the AI data if the data was logged as temperature data. Refer to <a href="GetAIInfo.htm">GetAIInfo()</a>. This value is ignored if the AI data was logged as raw data.</li>
+	
+	<li class="none">The units preference is always applied to CJC data, since it is always logged as temperature data.</li>
+	
+	<li>If the destFileName argument ends with a .csv extension, the delimiter parameter must be set to MccDaq.FieldDelimiter.Comma. Otherwise, an <a href="../../Misc/Error_Codes.htm#INVALIDDELIMITER">INVALIDDELIMITER</a> error is returned.</li>
+	
+	<li class="none">You can open a comma-separated values text file (.csv) directly in Microsoft Excel.  Text files with extensions other than .csv can only be imported into Excel.</li>
+</ul>
+
+</body>
+
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PCM-DAC Series and PC-CARD-DAC08</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>PCM-DAC Series and PC-CARD-DAC08</h1>
+<p>The PCM-DAC Series includes the following hardware:</p>
+
+<ul>	
+	<li>PCM-DAC02</li>	
+	<li>PCM-DAC08</li>
+</ul>
+
+<p>This topic also includes the PC-CARD-DAC08.</p>
+
+<p>The PCM-DAC Series and PC-CARD-DAC08 support the following UL and UL for .NET features.</p>
+
+<h2>Analog output</h2>
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">PCM-DAC02: Ignored</p>
+<p class="indent1">PCM-DAC08 and PC-CARD-DAC08: SIMULTANEOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">DAC02: 0 to 1</p>
+<p class="indent1">DAC08: 0 to 7</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">HighChan - LowChan + 1 max</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">PCM-DAC08 and PC-CARD-DAC08: Ignored - Not programmable; fixed at BIP5VOLTS (&plusmn;5 volts)</p>
+
+<p class="indent1">PCM-DAC02:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+</table>
+</div>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>,  <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut(),</a> <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 15 using FIRSTPORTA or FIRSTPORTB</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 7 using FIRSTPORTA</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Pacing analog output </h5>
+<p>Software only</p>
+
+<h5>Digital configuration</h5>
+<p>Supports two configurable 4-bit ports &mdash; FIRSTPORTA and FIRSTPORTB. Each can be independently configured as either inputs or outputs via <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a> or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a>.</p>
+
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DaqDeviceDescriptor class</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DaqDeviceDescriptor class</h1>
+
+<p>The DaqDeviceDescriptor class includes the properties that you use to examine the descriptor information of a detected device.</p>
+
+<p>The DaqDeviceDescriptor class is a member of the MccDaq namespace. Refer to the <a href="../Users_Guide/Overview/UL_Interface.htm#MccDaqNamespace">Universal Library Language Interface</a> for an explanation of the MccDaq namespace.</p>
+
+<h2>Class Properties</h2>
+<p>The DaqDeviceDescriptor class includes the following properties:</p>
+
+<ul>
+	<li><a href="../Function_Reference/Device-Discovery-NET/ProductName-prop.htm">ProductName()</a> &ndash; Returns the product name of the device associated with the current instance of the DaqDeviceDescriptor class as a character array.</li>
+	
+	<li><a href="../Function_Reference/Device-Discovery-NET/ProductID-prop.htm">ProductID()</a> &ndash; Returns a number representing the device type associated with the current instance of the DaqDeviceDescriptor class.</li>
+
+		<li><a href="../Function_Reference/Device-Discovery-NET/InterfaceType-prop.htm">InterfaceType()</a> &ndash; Returns the bus type associated with the current instance of the DaqDeviceDescriptor class, such as USB, Bluetooth, or Ethernet.</li>
+
+		<li><a href="../Function_Reference/Device-Discovery-NET/DevString-prop.htm">DevString()</a> &ndash; Returns the string identifier associated with the current instance of the DaqDeviceDescriptor class as a character array. For Ethernet devices, this value represents a NetBIOS name. For some devices, this is the same as the ProductName, but may contain more specific information on other devices.</li>
+
+		<li><a href="../Function_Reference/Device-Discovery-NET/UniqueID-prop.htm">UniqueID()</a> &ndash; Returns the unique identifier of a device as a character array associated with the current instance of the DaqDeviceDescriptor class. This could be a serial number (USB devices) or a MAC address (BTH or Ethernet devices).</li>
+	
+		<li><a href="../Function_Reference/Device-Discovery-NET/NUID-prop.htm">NUID()</a> &ndash; Returns the numeric representation of the unique identifier associated with the current instance of the DaqDeviceDescriptor class as an array of bytes.</li>	
+</ul>
+
+</body>
+</html>

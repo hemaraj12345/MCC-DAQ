@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>WinArrayToBuf()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>WinArrayToBuf()</h1>
+<p>Copies data from a one-dimensional or two-dimensional array into a Windows memory buffer.</p>
+
+<p>Member of the <a href="../../Classes/MccService_Class.htm">MccService class</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET </p>
+<p class="indent2">Copies data from a one-dimensional array of short values:</p>
+<p class="code3">Public Shared Function <a class="tooltip" title="Calls the UL function cbWinArrayToBuf()">WinArrayToBuf</a>(ByVal dataArray As Short(), ByVal memHandle As IntPtr, ByVal firstPoint As Integer, ByVal numPoints As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent2">Copies data from a one-dimensional array of System.UInt16 values:</p>
+<p class="code3">Public Shared Function WinArrayToBuf(ByVal dataArray As System.UInt16(), ByVal memHandle As IntPtr, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+
+<p class="indent2">Copies data from a two-dimensional array of double values:</p>
+<p class="code3">Public Shared WinArrayToBuf(ByVal dataArray As Double(,), ByVal memHandle As IntPtr, ByVal firstPoint As Integer, ByVal numPoints As Integer, ByVal numChannels As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET </p>
+<p class="indent2">Copies data from a one-dimensional array of short values:</p>
+<p class="code3">public MccDaq.ErrorInfo WinArrayToBuf(short[] dataArray, IntPtr memHandle, int firstPoint, int numPoints)</p>
+
+<p class="indent2">Copies data from a one-dimensional array of System.UInt16 values:</p>
+<p class="code3">public MccDaq.ErrorInfo WinArrayToBuf(ushort[] dataArray, IntPtr memHandle, int firstPoint, int numPoints)</p>
+
+<p class="indent2">Copies data from a two-dimensional array of double values:</p>
+<p class="code3">public MccDaq.ErrorInfo WinArrayToBuf(double[,] dataArray, IntPtr memHandle, int firstPoint, int numPoints, int numChannels)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="indent2">Copies data from a one-dimensional array of short values:</p>
+<p class="code3">Public Shared Function WinArrayToBuf(ByRef dataArray As Short, ByVal memHandle As Integer, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="indent2">Copies data from a one-dimensional array of System.UInt16 values:</p>
+<p class="code3">Public Shared Function WinArrayToBuf(ByRef dataArray As System.UInt16, ByVal memHandle As Integer, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="indent2">Copies data from a two-dimensional array of double values:</p>
+<p class="code3">Public Shared WinArrayToBuf(ByRef dataArray As Double(,), ByVal memHandle As Integer, ByVal firstPoint As Integer, ByVal numPoints As Integer, ByVal numChannels As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET </p>
+<p class="indent2">Copies data from a one-dimensional array of short values:</p>
+<p class="code3">public static MccDaq.ErrorInfo WinArrayToBuf(ref short dataArray, int memHandle, int firstPoint, int numPoints)</p>
+<br><br>
+<p class="indent2">Copies data from a one-dimensional array of System.UInt16 values:</p>
+<p class="code3">public static MccDaq.ErrorInfo WinArrayToBuf(ref ushort dataArray, int memHandle, int firstPoint, int numPoints)</p>
+<br><br>
+<p class="indent2">Copies data from a two-dimensional array of double values:</p>
+<p class="code3">public static MccDaq.ErrorInfo WinArrayToBuf(ref double[,] dataArray, int memHandle, int firstPoint, int numPoints, int numChannels)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>dataArray</em></p>
+<p class="indent2">The array containing the data to be copied. The first dimension should equal the number of channels. The second dimension should equal the number of points/channel.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="WinBufAllocEx.htm">WinBufAllocEx()</a> when the buffer was allocated. The data will be copied into this buffer.</p>
+
+<p class="indent1"><em>firstPoint</em></p>
+<p class="indent2">Index of the first point in the memory buffer where data will be copied to.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of data points to copy from dataArray.</p>
+
+<p class="indent1"><em>numChannels</em></p>
+<p class="indent2">Number of channels to copy from dataArray.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This method copies data from an array to a Windows global memory buffer. This would typically be used to initialize the buffer with data before doing an output scan. You can use the firstPoint and numPoints parameters to fill a portion of the buffer. This is useful if you want to send new data to the buffer after a Background + Continuous output scan has been started, for example during circular buffering.</li>
+</ul>
+
+</body>
+</html>

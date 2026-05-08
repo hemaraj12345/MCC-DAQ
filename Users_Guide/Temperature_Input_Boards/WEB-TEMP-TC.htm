@@ -1,0 +1,212 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>WEB-TEMP and WEB-TC</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>WEB-TEMP and WEB-TC</h1>
+
+<p>The WEB-TEMP and WEB-TC support the following features.</p>
+
+<!-- Temp input ==========================================================-->
+<h2>Temperature input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a>, <a href="../../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a></p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN, NOSCALE*</p>
+<p class="indent1">*Refer to <a href="#noscale">NOSCALE</a> in the <em>Hardware considerations</em> section below for more information on this option.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Configuration</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+ <p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p><strong>Port I/O</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+ <p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255 on AUXPORT</p>
+
+<p><strong>Bit I/O</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+ <p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 7 on AUXPORT</p>
+
+<!-- Configuration ==========================================================-->
+<h2>Configuration</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, 
+ <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a>, 
+ <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>, 
+ <a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+ <p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a>, <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a>, <a href="../../Function_Reference/Config-python/set_config_string.htm">set_config_string()</a></p>
+ 
+<p><strong>ConfigItem</strong></p>
+<p class="indent1">BIUSERDEVID, BINETIOTIMEOUT, BIHIDELOGINDLG</p>
+
+<p><strong>Device Number</strong></p>
+<p class="indent1">0</p>
+
+<p><strong>maxConfigLen</strong></p>
+<p class="indent1">Up to 48</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbDeviceLogin.htm">cbDeviceLogin()</a>, 
+ <a href="../../Function_Reference/Miscellaneous_Functions/cbDeviceLogout.htm">cbDeviceLogout()</a>, 
+ <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DeviceLogin.htm">DeviceLogin</a><a 
+ href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">()</a>, 
+ <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DeviceLogout.htm">DeviceLogout</a><a 
+ href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">()</a>, 
+ <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/device_login.htm">device_login()</a>, <a href="../../Function_Reference/Misc-python/device_logout.htm">device_logout()</a>, <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+ 
+<p class="indent1">Call cbFlashLED()/FlashLED()/flash_led() to flash the POWER/COMM LED on a WEB device. This is useful if you have multiple devices connected and you want to identify a particular device.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Web based</h5>
+<p>If the user name and password have changed from the default, log in with the new user name and password to change configuration settings. Only one user can be logged in at a time. The log in session times out after five minutes of inactivity. Log in is not required to view the current configuration in InstaCal.</p>
+
+<p>Hardware options are configurable on the web browser or with InstaCal. If hardware options are changed on the web browser while InstaCal is open, restart or refresh InstaCal to update its configuration pages with the settings stored on the device. Network parameters and some configuration settings for resistance measurement are configurable with InstaCal only.</p>
+
+<p>Configuration options are stored in non-volatile memory in EEPROM, and are loaded on power up.</p>
+
+<h5>Network parameters</h5>
+<p>The following network parameters are configurable with InstaCal. Configurable network options are enabled when you start InstaCal if the default user name and password are assigned. If a custom user name and password are assigned, the configurable network options are enabled after you log in.</p>
+
+<ul>	
+	<li><em>Identifier</em>: Text that identifies the device. This value is optional, and is not set by default. You can enter up to 48 alpha-numeric characters. To set this value in code, use the UL ConfigItem option BIUSERDEVID with <a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a>.</li>
+	
+	<li><strong>DHCP</strong>: Enables automatic configuration of the IP address for a device by a DHCP Server. When a DHCP-enabled server is available, an IP address is automatically assigned to the device when it is detected on the network. This value is set to <em>Enabled</em> by default. Disable this option when the server is not DHCP-enabled, or when you want to enter a static IP address.</li>
+
+	<li><strong>IP</strong>: The IP address that is currently stored on the device is displayed in the <strong>Current Settings</strong> frame on the InstaCal <strong>Board Configuration</strong> dialog. By default, this address is set automatically when a DHCP server is available. If you are setting a static IP address manually, enter it in the IP text box on the Default Settings frame. Every device connected to the network must have a unique IP address. This value is set to 192.168.0.101 by default.</li>
+	
+	<li><strong>Subnet</strong>: The Subnet Mask that is currently stored on the device is displayed in the <strong>Current Settings</strong> frame on the InstaCal <strong>Board Configuration</strong> dialog. The Subnet Mask is the part of the IP address that denotes the local Subnet. By default, the Subnet Mask is set automatically when a DHCP server is available. If you are setting a static IP address manually, enter the Subnet Mask in the <strong>Subnet</strong> text box on the <strong>Default Settings</strong> frame.</li>
+	<li class="none">This value is set to 255.255.255.0 by default. The first three groups of numbers indicate the network number to which the device is connected, and the last group indicates the node number within the network that identifies the device.</li>
+
+	<li><strong>Gateway</strong>: The Gateway IP address that is currently stored on the device is displayed in the <strong>Current Settings</strong> frame on the InstaCal <strong>Board Configuration</strong> dialog. By default, the Gateway IP address is set automatically when a DHCP server is available. If you are setting a static IP address manually, enter the Gateway in the <strong>Gateway</strong> text box on the <strong>Default Settings</strong> frame. This value is set to 192.168.0.1 by default. The Gateway parameter is used for communication between devices on different networks.</li>
+	
+	<li><strong>Server</strong>: Enables or disables the device web page server. This value is set to <em>Enabled</em> by default. When enabled, you can view the device web page with a web browser. When disabled, you can only access the device with InstaCal or the Universal Library. Disable when you want to restrict access to the device web page. Changes to this setting take affect the next time you power up the device.</li>
+	
+	<li><strong>Change Login</strong> button: Opens a dialog to change the user name and password used to log in to a device session. Once changed, log in is required to change configurable options on the device. The user name and password are not stored on the host computer, and must be entered each time you start the application. Refer to <em>Logging in to a device session</em> below for more information.</li>
+	
+	<li><strong>Login</strong> button: This button is enabled when login is required.</li>
+</ul>
+
+<p>The InstaCal configuration page also lists the unique 64-bit physical (MAC) address assigned to the device. You cannot change this address.</p>
+
+<!-- Logging in to a device session ========================================-->
+<h5>Logging in to a device session</h5>
+<p>You must be logged in to a device session in order to change the configuration settings of a device or change the state of the digital outputs. A user name and password are required to log in if they are not set to the default values. For security, it is recommended that you change the login values from the defaults. The log in session times out after five minutes of inactivity.</p>
+
+<p>The default user name is set to <em>webtemp</em> for the WEB-TEMP, and <em>webtc</em> for the WEB-TC. The default password is <em>mccdaq</em> for both devices. You can change these values in InstaCal with the <strong>Change Login</strong> button after you are logged in to a device session.</p>
+
+<p>When the user name and password have changed from the default values, the configuration page opens with configurable items disabled and the <strong>Login</strong> button enabled. Click the <strong>Login</strong> button and then enter the values. The <a href="../../Misc/Error_Codes.htm#INVALIDLOGIN">INVALIDLOGIN</a> error is returned if the login information is not valid. The <a href="../../Misc/Error_Codes.htm#SESSIONINUSE">SESSIONINUSE</a> error is returned if you attempt to log in when a session is currently open by another user. Only one user can be logged in to a session at a time.</p>
+
+<p>Similarly, applications written with the Universal Library perform a background login when required, if the login parameters are set to the default values. If custom values are set, either allow the default login dialog to pop up when required, or disable the default dialog and handle login in your code.</p>
+
+<p>To disable the default login dialog with the Universal Library, select the <strong>Show Login dialog prompt</strong> checkbox in InstaCal. For a more permanent result, disable the default dialog using <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> with the <em>BIHIDELOGINDLG</em> ConfigItem argument within your application code.</p>
+
+<h5>Factory default reset</h5>
+<p>To restore the network parameters (including the user name and password) to the factory default settings, press and hold the device <strong>reset</strong> button for three seconds. You do not have to be logged in to restore the default network settings.</p>
+
+<h5>Manually adding devices to InstaCal</h5>
+<p>If a device is not yet connected to the local network, or if it is connected remotely to a different LAN, InstaCal will be unable to detect it. If autodetection fails, you can manually add the device to InstaCal using the <strong>E/WEB</strong> tab on the <strong>Board Selection List</strong> dialog, and specify the IP address and port to use in the broadcast.</p>
+
+<p>The default IP address and port add a placeholder to the configuration of a WEB device detected on the network. The default IP address broadcasts to all devices detected on the local subnet. The default port lists the default port number that is used to interface with the UL.</p>
+
+<p>Any instance of the device type responding to the broadcast will attach to the placeholder. You can specify the device to attach to the placeholder by clicking the MAC check box and entering the device type and instance ID. Enter <strong>C0</strong> to locate a WEB-TC, or <strong>C2</strong> to locate a WEB-TEMP. Enter any value from <strong>0x00000</strong> to <strong>0x2FFFE</strong> (except 0x1FFFF) for the instance ID. The first three octets of a MAC address indicate the vendor ID and cannot be changed.</p>
+
+<h5>Configuring the DIO channels to generate alarms</h5>
+<p>The WEB-TEMP and WEB-TC provide eight independent temperature alarms. Each alarm controls an associated digital I/O channel as an alarm output. The input to each alarm is one of the temperature input channels. You set up the temperature conditions to activate an alarm, and the output state of the digital channel (active high or low) when activated. You can view the alarm status on the web browser.</p>
+
+<p>Digital channels that are configured as alarms will power up in an output state. When an alarm is activated, the associated DIO channel is driven to the output state defined by the alarm configuration. Alarm configurations are stored in non-volatile memory on the device and are loaded on power up. Alarm settings can be configured using the device web browser or InstaCal.</p>
+
+<h5>Pacing temperature readings</h5>
+<p>The internal update rate for temperature measurement is a fixed value for these devices. If the UL reads the device faster than the internal update rate, temperature readings &quot;repeat.&quot; For example, if using <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a> in a loop to measure a rapidly changing temperature, readings do not change for several iterations of the loop, then &quot;jump&quot; when the update occurs internally.</p>
+
+<h5>Using single sensors with cbTInScan() (WEB-TEMP only)</h5>
+<p>When using single sensors for RTD or thermistor sensors, you should ignore the data for channels that do not have sensors attached. It is best to use <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a> for these configurations, since you can select which channels to read. If you use <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a>, however, data for all channels over the entire range of channels are returned. Since some channels are not populated in this configuration, filter out the data for channels without sensors.</p>
+ 
+<h5><a name="noscale">NOSCALE</a></h5>
+<p>Specify the NOSCALE option to retrieve raw data in volts or resistance from the device. When NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</p>
+
+<h5>Channel names</h5>
+<p>You can specify a custom name for each of the device channels with InstaCal. Enter up to 10 alpha-numeric characters in the <strong>Name</strong> text box on each channel configuration page.</p>
+
+<h5>Saving configuration settings</h5>
+<p>InstaCal allows you to save hardware configuration settings to a file, or load a configuration from a previously saved file. </p>
+
+<p>Each WEB-TEMP channel can be configured to measure temperature data collected by one of five categories of temperature sensors: thermistors, thermocouples, RTDs, semiconductors, and <em>Disabled</em>. Each WEB-TC channel can be configured to measure temperature data collected by one of eight types of thermocouples.</p>
+
+<h5>Recommended warm-up time </h5>
+<p>Allow the device to warm-up for 30 minutes before taking measurements. This warm-up time minimizes thermal drift and achieves the specified rated accuracy of measurements. For RTD or thermistor measurements, this warm-up time is also required to stabilize the internal current reference.</p>
+
+<h5>Calibration</h5>
+<p>You can manually calibrate the device using InstaCal or the web interface.</p>
+
+<p>The WEB-TEMP is automatically calibrated any time the sensor category is changed in the configuration. If the device is not warmed up when this occurs, re-calibrate after the specified warm-up time.</p>
+
+<h5>Timeout errors</h5>
+<p>In some cases, there can be delays in obtaining the data from the WEB device, causing a <a href="../../Misc/Error_Codes.htm#NOREMOTEACK">NOREMOTEACK</a> error to be generated. This can be caused by other users making configuration changes on the device, or by slow or busy network connections.</p>
+
+<p>You can use the ConfigItem option <em>BINETIOTIMEOUT</em> with <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> to set the time (in mS) to wait for a device to acknowledge a command or query made via the network connection.</p>
+
+</body>
+</html>

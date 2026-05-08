@@ -1,0 +1,122 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>EnableEvent()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>EnableEvent()</h1>
+
+<p>Binds one or more event conditions to a user-defined callback function. Upon detection of an event condition, the user-defined function is invoked with board- and event-specific data. Detection of event conditions occurs in response to interrupts. Typically, this method is used in conjunction with interrupt driven processes such as <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, or <a href="../Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbEnableEvent()">EnableEvent</a>(ByVal eventType As <a href="javascript:void(0)" onclick="eventtypePopup()">MccDaq.EventType</a>, ByVal eventParameter As Integer, ByVal callbackFunc As <a href="#EventCallback_NET">MccDaq.EventCallback</a>, ByVal userData As IntPtr) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function EnableEvent(ByVal eventType As MccDaq.EventType, ByVal eventParameter As System.UInt32, ByVal callbackFunc As MccDaq.EventCallback, ByVal userData As IntPtr) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="code">Public Function EnableEvent(ByVal eventType As MccDaq.EventType, ByVal eventParameter As MccDaq.EventParameter, ByVal callbackFunc As MccDaq.CallbackFunction, ByVal userData As IntPtr) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo EnableEvent(MccDaq.EventType eventType, uint eventParameter, MccDaq.EventCallback callbackFunc, System.IntPtr userData)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo EnableEvent(MccDaq.EventType eventType, int eventParameter, MccDaq.EventCallback callbackFunc, System.IntPtr userData)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo EnableEvent(MccDaq.EventType eventType, MccDaq.EventParameter eventParameter, MccDaq.CallbackFunction callbackFunc, System.IntPtr userData)</p>
+
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="eventtypePopup()"><em>eventType</em></a></p>
+<p class="indent2">Specifies one or more event conditions that will be bound to the user-defined callback function. More than one event type can be specified by bitwise OR'ing the event types. Set it to one of the constants in the <a href="#eventType">eventType Parameter Values</a> section below.</p>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="eventparameterPopup()"><em>eventParameter</em></a></p>
+<p class="indent2">Additional data required to specify some event conditions, such as an OnDataAvailable event or OnExternalInterrupt event.</p>
+<p class="indent2">For OnDataAvailable events, eventParameter is used to determine the minimum number of samples to acquire during an analog input scan before generating the event. For OnExternalInterrupt events, eventParameter is used to latch digital bits on supported hardware by setting it to one of the constants in the <a href="#eventParameter">eventParameter parameter Values</a> section below.</p>
+<p class="indent2">Most event conditions ignore this value.</p>
+
+<p class="indent1"><em>callbackFunc</em></p>
+<p class="indent2">A delegate type that is the user-defined callback function to handle the above event type(s). A <em>delegate</em> is a data structure that refers either to a static method, or to a class instance and an instance method of that class.</p>
+
+<p class="indent2">The callbackFunc needs the same parameters as the <a href="EventCallback_delegate.htm">EventCallback delegate</a> declaration. Refer to the &quot;EventCallback delegate&quot; section for proper syntax and return values.</p>
+
+<p class="indent1"><em>userData</em></p>
+<p class="indent2">Reference to user-defined data that is passed to the EventCallback delegate. This parameter is NOT de-referenced by the library or its drivers; as a consequence, a NULL pointer can be supplied.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- eventType parameter values ===================================================-->
+<h3><a name="eventType">eventType Parameter Values</a></h3>
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="20%">OnDataAvailable</td><td>Generates an event whenever the number of samples acquired during an analog input scan increases by eventParameter samples or more. Note that for BlockIo scans, events will be generated on packet transfers; for example, even if EventParameter is set to 1, events will only be generated every packet-size worth of data (256 samples for the PCI-DAS1602) for aggregate rates greater than 1 kHz for the default <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> mode.<br><br>For <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, the first event is not generated until a minimum of EventParameter samples after the pretrigger.</td></tr>
+
+<tr><td>OnEndOfInputScan</td><td>Generates an event upon completion or fatal error of <a  href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> or <a  href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>.<br><br>Some devices, such as the USB-1208FS and USB-1408FS, will generate an end of scan event after <a href="StopBackground.htm">StopBackground()</a> is called, but most devices do not. Handle post-scan tasks directly after calling StopBackground.</td></tr>
+
+<tr><td>OnEndOfOutputScan</td><td>Generates an event upon completion or fatal error of <a href="../Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>.<br><br>Some devices, such as the USB-1208FS and USB-1408FS, will generate an end of scan event after <a href="StopBackground.htm">StopBackground()</a> is called, but most devices do not. Handle post-scan tasks directly after calling StopBackground.</td></tr>
+
+<tr><td>OnExternalInterrupt</td><td>For some digital and counter boards, generates an event, latches digital input data, or latches digital output data upon detection of a pulse at the External Interrupt pin.</td></tr>
+
+<tr><td>OnPretrigger</td><td>For <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, generates an event upon detection of the first trigger.</td></tr>
+
+<tr><td>OnScanError</td><td>Generates an event upon detection of a driver error during Background input and output scans. This includes OverRun, UnderRun, and  TooFew errors.</td></tr>
+</table>
+
+<!-- eventParameter parameter values ==============================================-->
+<h3><a name="eventParameter">eventParameter Parameter Values</a></h3>
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">LatchDI</td><td>Returns the data that was latched in at the most recent 
+ interrupt edge.</td></tr>
+<tr><td>LatchDO</td><td>Latches out the data most recently written to the hardware.</td></tr>
+</table>
+
+
+<!-- Callback Function Prototypes ===============================================-->
+<h3><a name="EventCallback_NET">Callback Function Prototypes</a></h3>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public delegate void EventCallback( int BoardNum, MccDaq.EventType EventType, uint EventData, IntPtr pUserData);</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Sub MyCallback(ByVal BoardNum As Integer, ByVal EventType As MccDaq.EventType, ByVal EventData As UInt32, ByVal pUserData As System.IntPtr)</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>EnableEvent() cannot be called while any background operations (<a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, or <a href="../Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>) are active. If a background operation is in progress when EnableEvent() is called, EnableEvent() will return the AlreadyActive error. Perform a <a href="StopBackground.htm">StopBackground()</a> call before calling EnableEvent().</li>
+	
+	<li>Events will not be generated faster than the user callback function can handle them. If an event type becomes multi-signaled before the event handler returns, events are merged. The event handler is called once per event type, and is supplied with the event data corresponding to the latest event. When more than one event type is generated, the event handler for each event type is called in the same order in which they are enabled.</li>
+	
+	<li>Events are generated while handling board-generated interrupts. As a consequence, using <a href="StopBackground.htm">StopBackground()</a> to abort background operations will <span style="font-style: italic;">not</span> generate OnEndOfOutputScan or OnEndOfInputScan events. However, the event handlers can be called directly immediately after calling <a href="StopBackground.htm">StopBackground()</a>.</li>
+</ul>
+
+<!-- important ==========================================================-->
+<h2>Important!</h2>
+
+<p>In order to understand the methods, you must read the board-specific information contained in the <em>Universal Library User's Guide</em>. Review and run the example programs before attempting any  programming of your own. Following this advice will save you hours of frustration, and possibly time wasted holding for technical support.</p>
+
+<p>This note, which appears elsewhere, is especially applicable to this method. Now is the time to read the board-specific information for your board (see the <em>Universal Library User's Guide</em>). We suggest that you make a copy of that page to refer to as you read this manual and examine the example programs.</p>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>FileRead()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>FileRead()</h1>
+
+<p>This method reads data from a streamer file, and returns the data in a one-dimensional or two-dimensional array.</p>
+<p>When <a href="FileAInScan.htm">FileAInScan()</a> or <a href="FilePretrig.htm">FilePretrig()</a> fills the streamer file, this method returns the content of that file. Refer to information on your board in the <em>Universal Library User's Guide</em> to determine if your board supports FileAInScan() and/or FilePreTrig().</p>
+
+<p>Member of the <a href="../../Classes/MccService_Class.htm">MccService class</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Shared Function <a class="tooltip" title="Calls the UL function cb()FileRead">FileRead</a>(ByVal fileName As String, ByVal firstPoint As Integer, ByRef numPoints As Integer, ByVal dataBuffer As Short()) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Shared Function FileRead(ByVal fileName As String, ByVal firstPoint As Integer, ByRef numPoints As Integer, ByVal dataBuffer As System.UInt16()) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="code">Public Shared Function FileRead(ByVal fileName As String, ByVal firstPoint As Integer, ByRef numPoints As Integer, ByVal dataBuffer As System.double(,)) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo FileRead(string fileName, int firstPoint, ref int numPoints, short[] dataBuffer)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo FileRead(string fileName, int firstPoint, ref int numPoints, ushort[] dataBuffer)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo FileRead(string fileName, int firstPoint, ref int numPoints, double[,] dataBuffer)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET </p>
+<p class="indent2">Returns a one-dimensional array of short values:</p>
+<p class="code3">Public Shared Function FileRead(ByVal fileName As String, ByVal firstPoint As Integer, ByRef numPoints As Integer, ByRef dataBuffer As Short) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="indent2">Returns a one-dimensional array of System.UInt16 values:</p>
+<p class="code3">Public Shared Function FileRead(ByVal fileName As String, ByVal firstPoint As Integer, ByRef numPoints As Integer, ByRef dataBuffer As System.UInt16) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="indent2">Returns a two-dimensional array of double values:</p>
+<p class="code3">Public Shared Function FileRead(ByVal fileName As String, ByVal firstPoint As Integer, ByRef numPoints As Integer, ByRef dataBuffer As Double(,), ByVal numChannels As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET </p>
+<p class="indent2">Returns a one-dimensional array of short values:</p>
+<p class="code3">public static MccDaq.ErrorInfo FileRead(string fileName, int firstPoint, ref int numPoints, out short dataBuffer)</p>
+<br><br>
+<p class="indent2">Returns a one-dimensional array of System.UInt16 values:</p>
+<p class="code3">public static MccDaq.ErrorInfo FileRead(string fileName, int firstPoint, ref int numPoints, out ushort dataBuffer)</p>
+<br><br>
+<p class="indent2">Returns a two-dimensional array of double values:</p>
+<p class="code3">public static MccDaq.ErrorInfo FileRead(string fileName, int firstPoint, ref int numPoints, out double dataBuffer[,], int numChannels)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>fileName</em></p>
+<p class="indent2">The name of the streamer file to read.</p>
+
+<p class="indent1"><em>firstPoint</em></p>
+<p class="indent2">The index of the first point to read.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">The number of points to read in the file.</p>
+
+<p class="indent1"><em>dataBuffer</em></p>
+<p class="indent2">A reference to the array in the data buffer that the data is read into.</p>
+
+<p class="indent1"><em>numChannels</em></p>
+<p class="indent2">The number of channels to read into dataBuffer.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	
+	<li>dataBuffer &ndash; the data read from a file.</li>	
+	<li>numPoints &ndash; number of points actually read. numPoints may be less than the requested number of points if an error occurs.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Data format:</li>
+</ul>
+ <p class="nobul">The data is returned as 16-bits. The 16-bits may represent 12 bits of 
+ analog, 12-bits of analog plus 4 bits of channel, or 16-bits of analog data.</p>
+
+<ul>
+	<li>Loading portions of files:</li>
+</ul>
+<p class="nobul">The file may contain more data than can fit in dataBuffer. Use numPoints and firstPoint to read a selected piece of the file into dataBuffer. Call <a href="FileGetInfo.htm">FileGetInfo()</a> first to find out how many points are in the file.</p>
+
+</body>
+</html>

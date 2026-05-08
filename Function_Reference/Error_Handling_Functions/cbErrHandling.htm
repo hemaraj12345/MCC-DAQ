@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbErrHandling()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbErrHandling()</h1>
+
+<p>Sets the error handling for all subsequent function calls. Most functions return error codes after each call. In addition, other error handling features are built into the library. This function controls those features. 
+ If the Universal Library cannot find the configuration file CB.CFG, it always terminates the program, regardless of the cbErrHandling() setting.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbErrHandling(int ErrReporting, int ErrHandling)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbErrHandling(ByVal ErrReporting&amp;, ByVal ErrHandling&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>ErrReporting</em></p>
+<p class="indent2">This argument controls when the library will print error messages on the screen. The default is DONTPRINT. Set it to one of the constants in the &quot;<a href="#ErrReporting">ErrReporting argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>ErrHandling</em></p>
+
+<p class="indent2">This argument specifies what class of error will cause the program to halt. The default is DONTSTOP. Set it to one of the constants in the &quot;<a href="#ErrHandling">ErrHandling argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>Always returns 0.</li>
+</ul>
+
+
+<!-- new section ==========================================================-->
+<h3><a name="ErrReporting">ErrReporting argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="ErrReporting argument values">
+<tr><td width="20%">DONTPRINT</td><td>Errors will not generate a message to the screen. In that case your program must always check the returned error code after each library call to determine if an error occurred.</td></tr>
+<tr><td>PRINTWARNINGS</td><td>Only warning errors will generate a message to the screen. Your program will have to check for fatal errors.</td></tr>
+
+<tr><td>PRINTFATAL</td><td>Only fatal errors will generate a message to the screen. Your program must check for warning errors.</td></tr>
+
+<tr><td>PRINTALL</td><td>All errors will generate a message to the screen.</td></tr>
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="ErrHandling">ErrHandling argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="ErrHandling argument values">
+<tr><td width="20%">DONTSTOP</td><td>The program will always continue executing when an error 
+ occurs.</td></tr>
+<tr><td>STOPFATAL</td><td>The program will halt if a &quot;fatal&quot; error occurs.</td></tr>
+
+<tr><td>STOPALL</td><td>Will stop whenever any error occurs. If you are running in an Integrated Development Environment (IDE), when errors occur the environment may be shut down along with the program. If your IDE behaves  this way, (QuickBasic and VisualBasic do), then set ErrHandling to DONTSTOP. Refer to the &quot;<a href="../../Misc/Error_Codes.htm">Error Codes</a>&quot; topic for a complete list of error codes and their associated messages.</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Warnings vs Fatal Errors: All errors that can occur are classified as either &quot;warnings&quot; or &quot;fatal&quot;:</li>
+	<li class="none">Errors that can occur in normal operation in a bug free program (disk is full, too few samples before trigger occurred) are classified as &quot;warnings&quot;.</li>
+	<li class="none">All other errors indicate a more serious problem and are classified as &quot;fatal&quot;.</li>
+
+	<li><strong>STOPALL</strong> is not intended for 32-bit C console programs: Do not use the STOPALL 
+ option in 32-bit C console applications. Instead, use other methods to end the program, such as checking the return value of the function.</li>
+</ul>
+
+</body>
+</html>

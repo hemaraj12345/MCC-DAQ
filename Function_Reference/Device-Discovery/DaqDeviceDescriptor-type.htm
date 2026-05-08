@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DaqDeviceDescriptor</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DaqDeviceDescriptor</h1>
+<h2>Definition</h2>
+
+<p class="indent1">C/C++</p>
+
+<div class="tblnoborder">
+<table width="80%" style="margin-left:1.7em">
+	<tr><td class="code" width="30%">Typedef struct</td><td>&nbsp;</td></tr>
+	<tr><td>{</td><td>&nbsp;</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHAR</td><td>ProductName[64];</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UINT</td><td>ProductID;</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DaqDeviceInterface</td><td>InterfaceType;</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHAR</td><td>DevString[64];</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHAR</td><td>UniqueID[64];</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ULONGLONG</td><td>NUID;</td></tr>	
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CHAR</td><td>Reserved[512];</td></tr>	
+	<tr><td>}&nbsp;&nbsp;&nbsp;DaqDeviceDescriptor;</td><td>&nbsp;</td></tr>
+</table>
+</div>
+<br><br><br>
+<p class="indent1">Visual Basic</p>
+<div class="tblnoborder">
+<table width="80%" style="margin-left:1.7em">
+	<tr><td class="code" width="30%">Type DaqDeviceDescriptor</td><td>&nbsp;</td></tr>
+
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ProductName(0 To 63)</td><td>As Byte</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ProductID</td><td>As Long</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;InterfaceType</td><td>As <a href="../../Enumerations/MccDaq.DaqDeviceInterface.htm">DaqDeviceInterface</a></td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DevString(0 To 63)</td><td>As Byte</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;UniqueId(0 To 63)</td><td>As Byte</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;NUID(0 To 7)</td><td>As Byte</td></tr>
+	<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Reserved(0 To 511)</td><td>As Byte</td></tr>	
+	<tr><td>End Type</td><td>&nbsp;</td></tr>
+</table>
+</div>
+
+<h2>Elements</h2>
+<p class="Indent1"><em>ProductName</em></p>
+<p class="indent2">A character array indicating the product name of the detected device.</p>
+
+<p class="Indent1"><em>ProductID</em></p>
+<p class="Indent2">A number associated with the detected device.</p>
+
+<p class="Indent1"><em>InterfaceType</em></p>
+<p class="Indent2">The bus type associated with the detected DAQ device. Each InterfaceType setting is a <a href="../../Enumerations/MccDaq.DaqDeviceInterface.htm">DaqDeviceInterface</a> enumerated value.
+
+</p>
+
+<p class="Indent1"><em>DevString</em></p>
+<p class="Indent2">A character array associated with the detected device. For Ethernet devices, this value represents a NetBIOS name. This value may be the same as the ProductName on some devices, but may contain more specific information on other devices.</p>
+
+<p class="Indent1"><em>UniqueID</em></p>
+<p class="Indent2">A string identifier that indicates the serial number of a detected USB device, or the MAC address of a detected Bluetooth or Ethernet device.</p>
+
+<p class="Indent1"><em>NUID</em></p>
+<p class="Indent2">Byte array indicating the numeric representation of the unique identifier of the detected device.</p>
+
+</body>
+</html>

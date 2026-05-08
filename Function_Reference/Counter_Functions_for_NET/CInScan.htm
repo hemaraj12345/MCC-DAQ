@@ -1,0 +1,113 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>CInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CInScan()</h1>
+
+<p>Scans a range of counter channels, and stores the samples in an array. This method only works with counter boards that have counter scan capability.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCInScan()">CInScan</a>(ByVal firstCtr As Integer, ByVal lastCtr As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal memHandle As IntPtr, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CInScan(int firstCtr, int lastCtr, int numPoints, ref int rate, IntPtr memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> Options)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function CInScan(ByVal firstCtr As Integer, ByVal lastCtr As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal memHandle As Integer, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CInScan(int firstCtr, int lastCtr, int numPoints, int rate, int memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>firstCtr</em></p>
+<p class="indent2">First counter channel of the scan. This parameter is zero-based, so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent1"><em>lastCtr</em></p>
+<p class="indent2">Last counter channel of the scan. This parameter is zero-based, so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent2">The maximum allowable channel for both firstCtr and lastCtr depends on how many scan counters are available on the Measurement Computing device in use.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of counter samples to collect. Specifies the total number of counter samples that will be collected. If more than one channel is being sampled then the number of samples collected per channel is equal to Count / (firstCtr &ndash; lastCtr + 1).</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">The rate at which samples are taken &ndash; the counts are latched and saved in board memory, in samples per second.</p>
+
+<p class="indent2">Rate also returns the value of the actual rate set, which may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">The handle for the Windows buffer to store data (Windows). This buffer must have been previously allocated with the <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>  method.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. All of the option settings are <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> enumerated constants. Set it to one of the constants in the &quot;<a href="#options">options parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>rate &ndash; the actual sampling rate used.</li>	
+	<li>memHandle &ndash; the collected counter data returned via the Windows buffer.</li>
+</ul>
+
+<!-- options parameter values =================================================-->
+<h3><a name="options">options parameter values</a></h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (for example, variable = MccDaq.ScanOptions.Continuous, variable = MccDaq.ScanOptions.Background, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+<tr><td width="20%">Background</td><td>When the Background option is used, control returns immediately to the next line in your program, and the data collection from the counters into the buffer continues in the background. If the Background option is not used, the CInScan() method does not return to your program until all of the requested data has been collected and returned to the buffer.</td></tr>
+
+<tr><td>BlockIo</td><td>A/D transfers are handled in blocks (by REP-INSW for example). BlockIo is not recommended for slow acquisition rates. If the rate of acquisition is very slow (for example less than 200 Hz) BlockIo may not be the best transfer mode, as the operation status is not available until one packet of data is collected (typically 512 samples). For example, when acquiring 100 samples at 100 Hz using BlockIo, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>Continuous</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is by using <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with CtrFunction. Normally, you should use this option with Background so that your program regains control.</td></tr>
+
+<tr><td>Ctr16Bit</td><td>Sets the counter resolution to 16-bits. When using devices that return data in a 16-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAllocEx.htm">WinBufAllocEx()</a>.</td></tr>
+
+<tr><td>Ctr32Bit</td><td>Sets the counter resolution to 32-bits. When using devices that return data in a 32-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>.</td></tr>
+
+<tr><td>Ctr48Bit</td><td>Sets the counter resolution to 48-bits. When using devices that return data in a 64-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc64Ex.htm">WinBufAlloc64Ex()</a>.</td></tr>
+
+<tr><td>Ctr64Bit</td><td>Sets the counter resolution to 64-bits. When using devices that return data in a 64-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc64Ex.htm">WinBufAlloc64Ex()</a>.</td></tr>
+
+<tr><td>ExtClock</td><td>If this option is specified, conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal (refer to board-specific information in the <em>UL User's Guide</em>). When this option is used the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>ExtTrigger</td><td>If this option is specified, sampling does not begin until the trigger condition is met. You can set the trigger condition to rising edge, falling edge, or the level of the digital trigger input with the <a href="../Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> method. Refer to board-specific information in the <em>UL User's Guide</em>.</td></tr>
+
+<tr><td>HighResRate</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>NoClear</td><td>Disables the clearing of counters when the scan starts.</td></tr>
+
+<tr><td>RetrigMode</td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event (described below). The RetrigMode option can be used with the Continuous option to continue arming the trigger until StopBackground() is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count (retrigCount). Use <a href="../Configuration_Functions_for_NET/SetCtrRetrigCount.htm">SetCtrRetrigCount()</a> to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the CInScan() numPoints parameter, the trigger count is set to the value of numPoints.
+<br><br>Specify the Continuous option with the trigger count set to zero to fill the buffer with numPoints samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>SingleIo</td><td>A/D data is transferred to memory one sample at a time. Rates attainable using SingleIo are PC-dependent and generally less than 4 kHz.</td></tr>
+
+</table>
+
+</body>
+</html>

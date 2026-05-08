@@ -1,0 +1,277 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-TEMP Series, USB-TC Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>USB-TEMP Series, USB-TC Series</h1>
+
+<p>The USB-TEMP Series includes the following hardware:</p>
+
+<ul>	
+	<li>USB-TEMP</li>	
+	<li>USB-TEMP-AI</li>
+</ul>
+
+<p>The USB-TC Series includes the following hardware:</p>
+
+<ul>	
+	<li>USB-TC</li>	
+	<li>USB-TC-AI</li>
+</ul>
+
+<p>The USB-TEMP Series and the USB-TC Series support the following UL and UL for .NET features.</p>
+
+<!-- Temp input =================================================-->
+<h2>Temperature input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a>, <a href="../../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">N/A</p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN, NOSCALE*</p>
+<p class="indent1">*Refer to <a href="#noscale">NOSCALE</a> in the <em>Hardware considerations</em> section below for more information on this option.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">USB-TEMP and USB-TC: 0 to 7</p>
+<p class="indent1">USB-TEMP-AI and USB-TC-AI: 0 to 3</p>
+
+<!-- Voltage input ==========================================================-->
+<h2>Voltage input (USB-TEMP-AI and USB-TC-AI)</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbVIn.htm">cbVIn()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VIn.htm">VIn()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/AI-python/v_in.htm">v_in()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">N/A</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 3</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">This board uses the Range set in InstaCal, so the Range argument to this function is ignored.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Configuration</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p><strong>Port I/O</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255 for AUXPORT</p>
+
+<p><strong>Bit I/O</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 7 on AUXPORT</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O (USB-TEMP-AI and USB-TC-AI)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a>**</p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a>**</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/c_clear.htm">c_clear()</a>, <a href="../../Function_Reference/Ctr-python/c_in.htm">c_in()</a>*, <a href="../../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a>, <a href="../../Function_Reference/Ctr-python/c_load.htm">c_load()</a>**, <a href="../../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()**</a></p>
+
+<p class="indent2">*Although cbCIn()/CIn()/c_in() are valid for use with this counter, cbCIn32()/CIn32()/c_in_32() may be more appropriate, since the values returned may be greater than the data types used by cbCIn(), CIn(), and c_in() can handle.</p>
+
+<p class="indent2">**cbCLoad()/cbCLoad32(), CLoad()/CLoad32(), and c_load()/c_load32() only accept Count=0. These functions are used to reset the counter.</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2<sup>32</sup>&ndash;1 when reading the counter.</p>
+<p class="indent1">0 when loading the counter.</p>
+
+<p class="indent1">cbCLoad() and cbCLoad32() / CLoad() and CLoad32()are only used to reset the counter for this board to 0. No other values are valid.</p>
+
+<p class="indent1">The <a href="../Digital_Input_Output/DIO-hardware.htm#BasicSignedIntegers">Basic signed integers</a> guidelines in the <em>Digital Input/Hardware</em> topic apply when using cbCIn() or CIn() for values greater than 32,767 and when using cbCIn32() or CIn32() for values greater than 2,147,483,647.</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">1</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+
+<p class="indent1">Causes the LED on a USB device to blink. When you have several devices connected to the computer, use this function/method to identify a particular device.</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><em>Identifier</em> text box</p>
+
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1"><em>Chan 0:</em> through <em>Chan 7:</em> drop-down combo box</p>
+
+<p><strong>Input mode</strong> (USB-TC-AI only)</p>
+<p class="indent1"><em>Mode</em> drop-down combo box for single-ended or differential for each channel.</p>
+<p><strong>Note</strong>: The above settings are stored on the USB-TC-AI device.</p>	
+
+<p><strong>Range</strong> (USB-TC-AI only)</p>
+<p class="indent1"><em>Range</em> drop-down combo box for each channel.</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <em>Firmware Version</em> (read only)</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></p>
+<p class="indent2">ConfigItem = BIUSERDEVIDNUM</p>
+	<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceIdNum.htm">GetUserDeviceIdNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a></p>
+	<p class="indent2">config_item = USERDEVIDNUM</p>
+	<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a></p>
+	<p class="indent2">config_item = USERDEVIDNUM</p>
+		
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BICHANTCTYPE</p>
+	<p class="indent2">ConfigVal = TC_TYPE_J, TC_TYPE_K, TC_TYPE_R, TC_TYPE_S, TC_TYPE_B, TC_TYPE_E, TC_TYPE_T, TC_TYPE_N</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetChanTcType.htm">GetChanTcType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetChanTcType.htm">SetChanTcType()</a></p>	
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CHANTCTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TcType.htm">TcType</a> enum</p>
+
+<p><strong>Input mode</strong> (USB-TC-AI only)</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbAChanInputMode.htm">cbAChanInputMode()</a>, <a href="../../Function_Reference/Configuration_Functions/cbAInputMode.htm">cbAInputMode()</a>, </p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/AChanInputMode.htm">AChanInputMode()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/AInputMode.htm">AInputMode()</a></p>
+	<p class="indent1"><strong>Note</strong>: The above settings are stored on the USB-TC-AI device.</p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/a_input_mode.htm">a_input_mode</a></p>	
+
+<p><strong>Range</strong> (USB-TC-AI only)</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIRANGE</p>
+	<p class="indent2">DevNum = Channel number</p>
+	<p class="indent2">ConfigVal = Range value</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetRange.htm">GetRange()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetRange.htm">SetRange()</a> </p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+	<p class="indent2">config_item = RANGE</p>
+	<p class="indent2">dev_num = channel number</p>
+	<p class="indent2">config_val = <a href="../../Enumerations/py.ULRange.htm">Range</a></p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN</p>
+	
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVVERSION</p>
+	<p class="indent2">dev_num = MAIN</p>	
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+<h5>Retrieving data from the Windows buffer</h5>
+<p>Since USB-TEMP Series and USB-TC Series are high resolution devices, use <a href="../../Function_Reference/Windows_Memory_Management_Functions_For_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a> to allocate the buffer, and <a href="../../Function_Reference/Windows_Memory_Management_Functions_For_NET/WinBufToArray32.htm">WinBufToArray32()</a> to retrieve data from the buffer.</p>
+
+
+<h5>Pacing temperature readings</h5>
+<p>The internal update rate for measurements is a fixed value for these devices. If the UL reads the device faster than the internal update rate, readings &quot;repeat.&quot; For example, if using <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a> in a loop to measure a rapidly changing temperature, readings do not change for several iterations of the loop, then &quot;jump&quot; when the update occurs internally</p>
+
+<h5>Using single sensors with cbTInScan()</h5>
+<p>When using single sensors for RTD or thermistor sensors, you should ignore the data for channels that do not have sensors attached. It is best to use <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a> for these configurations, since you can select which channels to read. If you use <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a>/<a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a>, however, data for all channels over the entire range of channels are returned. Since some channels are not populated in this configuration, you should filter out the data for channels without sensors.</p>
+
+<h5><a name="noscale">NOSCALE</a></h5>
+<p>Specify the NOSCALE option to retrieve raw data in volts or resistance from the device. When NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</p>
+
+<h5>Saving configuration settings</h5>
+<p>InstaCal allows you to save configuration settings to a file or load a configuration from a previously saved file.</p>
+
+<ul>	
+	<li>Each USB-TEMP and USB-TEMP-AI channel can be configured to measure temperature data collected by one of five categories of temperature sensors: thermistors, thermocouples, RTDs, semiconductors, and <em>Disabled</em>.</li>	
+	<li>Each USB-TC and USB-TC-AI channel can be configured to measure temperature data collected 
+ by one of eight types of thermocouples.</li>	
+	<li>Each USB-TEMP-AI and USB-TC-AI voltage input channel can be configured for single-ended or differential mode and for one of four ranges - &plusmn;10 V, &plusmn;5 V, &plusmn;2.5 V, or &plusmn;1.25 V.</li>
+</ul>
+
+<h5>Recommended warm-up time</h5>
+<p>Allow the device to warm-up for 30 minutes before taking measurements. This warm-up time minimizes thermal drift and achieves the specified rated accuracy of measurements. </p>
+
+<p>For RTD or thermistor measurements, this warm-up time is also required to stabilize the internal current reference.</p>
+
+<h5>Calibration</h5>
+<p>Any time the sensor category is changed in the configuration, a calibration is automatically performed by InstaCal. If the device has not been warmed up when this occurs, you should re-calibrate after the specified warm-up time.</p>
+
+<h5>Error temperature values</h5>
+<ul>	
+	<li><em>-9999</em> is returned when a value is out of range or an open connection is detected.</li>	
+	<li><em>-9000</em> is returned when the device is not ready. This usually occurs right after the device is powered up and calibration factors are being loaded.</li>
+</ul> 
+
+</body>
+</html>

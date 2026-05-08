@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PPIO-AI08</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>PPIO-AI08</h1>
+<p>The PPIO-AI08 supports the following UL and UL for .NET features.</p>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">CONVERTDATA</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">This board does not have programmable gain, so the Range argument to analog input functions is ignored.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT*</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 15 using <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a> or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p class="indent1">0 to 7 using <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a> or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a></p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 3 using <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a> or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">0 to 2 using <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a> or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a></p>
+
+<p>* AUXPORT is not configurable for this board.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware Considerations</h2>
+
+<h5>Pacing analog input</h5>
+<p>Software pacing only</p>
+
+</body>
+
+</html>

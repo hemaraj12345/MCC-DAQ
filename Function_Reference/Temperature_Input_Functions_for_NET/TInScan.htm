@@ -1,0 +1,123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>TInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)=========================================================-->
+<body>
+
+<h1>TInScan()</h1>
+
+<p>Reads a range of channels from an analog input board, linearizes them according to temperature sensor type, if required, and returns the temperatures to an array in units determined by the Scale argument.</p>
+<p>The CJC channel, the gain, and temperature sensor type are read from the configuration file. Use the InstaCal configuration program to change any of these options.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbTInScan()">TInScan</a>(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal scale As <a href="javascript:void(0)" onclick="tempscalePopup()">MccDaq.TempScale</a>, ByVal dataBuffer As Single(), ByVal options As <a href="javascript:void(0)" onclick="thermocoupleoptionsPopup()">MccDaq.ThermocoupleOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo TInScan(int lowChan, int highChan, TempScale scale, float[] dataBuffer, <a href="javascript:void(0)" onclick="thermocoupleoptionsPopup()">MccDaq.ThermocoupleOptions</a> options)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function TInScan(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal scale As MccDaq.TempScale,  ByRef dataBuffer As Single, ByVal options As MccDaq.ThermocoupleOptions) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo TInScan(int lowChan, int highChan, MccDaq.TempScale scale, out float dataBuffer, MccDaq.ThermocoupleOptions options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>lowChan</em></p>
+<p class="indent2">Low channel of the scan.</p>
+
+<p class="indent1"><em>highChan</em></p>
+<p class="indent2">High channel of the scan.</p>
+
+<p class="indent1"><em>scale</em></p>
+<p class="indent2">Specifies the temperature scale that the input is converted to.  All scale settings are MccDaq.TempScale enumerated constants. Choices are Celsius, Fahrenheit, Kelvin, Volts, and NoScale.</p>
+
+<p class="indent1"><em>dataBuffer</em></p>
+<p class="indent2">The temperature is returned in units determined by the Scale argument. Each element in the array corresponds to a channel in the scan. dataBuffer must be at least large enough to hold highChan - lowChan + 1 temperature values.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Set it to one of the constants in the &quot;<a href="#options">options parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>dataBuffer[] - Temperature values in degrees are returned here for each channel in the scan.</li>
+</ul>
+
+<!-- options parameter values ==========================================================-->
+<h3><a name="options">options</a> parameter values</h3>
+
+<p>All of the options settings are <a href="javascript:void(0)" onclick="thermocoupleoptionsPopup()">MccDaq.ThermocoupleOptions</a> enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ThermocoupleOptions enumeration (for example, variable = MccDaq.ThermocoupleOptions.Filter or variable = MccDaq.ThermocoupleOptions.NoFilter).</p>
+ 
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+<tr><td width="20%">Filter</td><td>When selected, a smoothing function is applied to temperature readings, very much like the electrical smoothing inherent in all hand held temperature sensor instruments. This is the default. Ten samples are read from the specified channel and averaged. The average is the reading returned. Averaging removes normally distributed signal line noise.</td></tr>
+<tr><td>NoFilter</td><td>When selected, the temperature readings are not smoothed, resulting in a scattering of readings around a mean.</td></tr>
+
+<tr><td>WaitForNewData</td><td>Waits for new data to become available.</td></tr>
+</table>
+<p>Refer to the board-specific information in the <em>Universal Library User's Guide</em> to determine if your hardware supports these options.</p>
+ 
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<h5>scale options</h5>
+<ul>
+<li>Specify the <em>NoScale</em> option to retrieve raw data from the device. When NoScale is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</li>
+<li>Specify the <em>Volts</em> option to read the voltage input of a thermocouple.</li>
+</ul>
+<p>Refer to board-specific information in the <em>Universal Library User's Guide</em> to determine if your hardware supports these options.</p>
+
+<!-- CIO-EXP ============================-->
+<h5>Using CIO-EXP boards</h5>
+<p>For CIO-EXP boards, the channel number is calculated using the following formula:</p>
+<p class="indent2">Chan = (ADChan &times; 16) + (16 + MuxChan)</p>
+<p>where:</p>
+<p class="indent1">ADChan is the A/D channel that is connected to the multiplexer.</p>
+<p class="indent1">MuxChan is a number ranging from 0 to 15 that specifies the channel number on a particular bank of the multiplexer board.</p>
+
+<p>For example, you have an EXP16 connected to a CIO-DAS08 via the CIO-DAS08 channel 0. (Remember that DAS08 channels are numbered 0, 1, 2, 3, 4, 5, 6 and 7). If you connect a thermocouple to channel 5 of the EXP16, the value for Chan would be (0 &times; 16) + (16 + 5)= 0 + 21 = 21.</p>
+
+<!-- CJC channel =============================-->
+<h5>CJC channel</h5>
+<p>The CJC channel is set in the InstaCal installation and configuration program. If you have multiple EXP boards, the Universal Library will apply the CJC reading to the linearization formula in the following manner:</p>
+<ul>	
+	<li>If you have chosen a CJC channel for the EXP board that the channel you are reading is on, it will use the CJC temp reading from that channel.</li>
+<li>If you left the CJC channel for the EXP board that the channel you are reading is on to NOT SET, the library will use the CJC reading from the next lower EXP board with a CJC channel selected.</li>
+</ul>
+
+<p class="nobul">For example: You have four CIO-EXP16 boards connected to a CIO-DAS08 on channel 0, 1, 2 and 3. You choose CIO-EXP16 #1 (connected to CIO-DAS08 channel 0) to have its CJC read on CIO-DAS08 channel 7, AND, you leave the CIO-EXP16's 2, 3 and 4 CJC channels to NOT SET. Result: The CIO-EXP boards will all use the CJC reading from CIO-EXP16 #1, connected to channel 7 for linearization. <em>It is important to keep the CIO-EXP boards in the same case and out of any breezes to ensure a clean CJC reading.</em></p>
+
+<!-- specific errors ====================================-->	
+<h5>Specific Errors</h5>
+<p>For most boards, if an <a href="../../Misc/Error_Codes.htm#OUTOFRANGE">OUTOFRANGE</a> or <a href="../../Misc/Error_Codes.htm#OPENCONNECTION">OPENCONNECTION</a> error occurs, the value in the array element associated with the channel causing the error returned will be &ndash;9999.0.</p>
+
+<!-- important ==========================================================-->
+<h2>Important!</h2>
+
+<p>If the EXP board is connected to an A/D that does not have programmable gain (DAS08, DAS16, DAS16F) then the A/D board range is read from the configuration file (CB.CFG). In most cases, hardware selectable ranges should be set to &plusmn;5 V for thermocouples, and 0&ndash;10 V for RTDs. Refer to the board-specific information in the <em>Universal Library User's Guide</em> or in the user manual for your board. If the board has programmable gains, the TIn() method will set the appropriate A/D range.</p>
+
+</body>
+</html>

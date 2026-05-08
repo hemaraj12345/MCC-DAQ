@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DeclareRevision()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DeclareRevision()</h1>
+<p>Initializes the Universal Library with the revision number of the library used to write the program. This method must be the first Universal Library method to be called by the program.</p>
+
+<p>Member of the <a href="../../Classes/MccService_Class.htm">MccService class</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Shared Function <a class="tooltip" title="Calls the UL function cbDeclareRevision()">DeclareRevision</a>(ByRef revNum As Single) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public static MccDaq.ErrorInfo DeclareRevision(ref float revNum)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>revNum</em></p>
+<p class="indent2">Revision number of the Universal Library used to interpret method parameters.</p>
+
+<p class="indent1"><em>default</em></p>
+<p class="indent2">Any program using the 32-bit library and <em>not</em> containing this line of code will be defaulted to revision 5.4 parameter assignments.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>
+	<li>By default, any program using the 32-bit library and <em>not</em> containing this line of code will be defaulted to revision 5.4 parameter assignments.</li>
+
+	<li>As new revisions of the library are released, bugs from previous revisions are fixed and occasionally new properties and methods are added. It is our goal to preserve existing programs you have written, and never change the order or number of parameters in a method.</li>
+	
+	<li>With the DeclareRevision() method, programs do not have to be rewritten in each line where new functions are used, and the program then recompiled. The revision control method initializes the DLL so that the functions are interpreted according to the format of the revision that you wrote and compiled your program in. The method works by interpreting the UL function call from your program and filling in any arguments needed  to run with the new revision.</li>
+	
+	<li>If your program has declared you are running code written for an earlier revision and you call a new method, you must rewrite your program to include the new parameter, and declare the current revision in the DeclareRevision() method call.</li>
+</ul>
+
+</body>
+</html>

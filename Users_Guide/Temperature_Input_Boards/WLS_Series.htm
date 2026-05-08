@@ -1,0 +1,233 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>WLS Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>WLS Series</h1>
+
+<p>The WLS Series includes the following hardware:</p>
+
+<ul>	
+	<li>WLS-IFC</li>	
+	<li>WLS-TEMP</li>	
+	<li>WLS-TC</li>
+</ul>
+
+<p>These devices support the following UL and UL for .NET features.</p>
+
+<!-- Temp input ========================================================-->
+<h2>Temperature input (WLS-TEMP and WLS-TC)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>, 
+ <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN, NOSCALE*</p>
+<p class="indent1">*Refer to <a href="#noscale">NOSCALE</a> in the <em>Hardware considerations</em> section below for more information on this option.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O (WLS-TEMP and WLS-TC)</h2>
+
+<p><strong>Configuration</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p><strong>Port I/O</strong> Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255 on AUXPORT</p>
+
+<p><strong>Bit I/O</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AUXPORT</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 7 on AUXPORT</p>
+
+<!-- Configuration ==========================================================-->
+<h2>Configuration</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a>, 
+ <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceNotes.htm">GetDeviceNotes()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetDeviceNotes.htm">SetDeviceNotes()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceId.htm">GetDeviceId()</a>, 
+ <a href="../../Function_Reference/Configuration_Functions_for_NET/SetDeviceId.htm">SetDeviceId()</a>,  <a href="../../Function_Reference/Configuration_Functions_for_NET/GetPanID.htm">GetPANID()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetPanID.htm">SetPANID()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/GetRFChannel.htm">GetRFChannel()</a>,  <a href="../../Function_Reference/Configuration_Functions_for_NET/SetRFChannel.htm">SetRFChannel()</a>,  <a href="../../Function_Reference/Configuration_Functions_for_NET/GetRSS.htm">GetRSS()</a></p>
+
+<p><strong>ConfigItem</strong></p>
+<p class="indent1">BIRFCHANNEL, BIPANID, BINODEID, BIDEVNOTES</p>
+<p class="indent1">BIRSS is also valid for the WLS-TEMP and WLS-TC when they are operating as remote devices</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+
+<p class="indent1">Causes the LED on a USB device to blink.</p>
+<p class="indent1">When you have several devices connected to the computer, use this function/method to identify a particular device by making its LED blink.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<p>You can operate the WLS-TEMP and WLS-TC as remote devices that communicate with the computer through a USB-to-wireless interface device, such as the WLS-IFC. The interface device can communicate with multiple remote WLS Series devices over a wireless link.</p>
+
+<h5>Network parameters (wireless operation)</h5>
+<p>Use InstaCal to configure the network parameters required for wireless communication. Configuration options are stored in non-volatile memory in EEPROM, and are loaded on power up.</p>
+
+<p>Network parameters can only be modified when the device is connected locally to the computer through the USB port. After configuring the network settings for a remote device, unplug from the computer and move the device to its remote location. </p>
+
+<p>The following network parameters are programmable with InstaCal:</p>
+	<ul>
+		<li><strong>Identifier</strong>: Text that identifies the WLS Series device. This value is optional, and is not set by default. You can enter up to 20 alpha-numeric characters to identify the device.<br><br>You can set the text identifier value using the ConfigItem option BINODEID with <a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a> or <a href="../../Function_Reference/Configuration_Functions_for_NET/SetDeviceId.htm">SetDeviceId()</a> while the device is connected locally to the computer through the USB port, or when the device is operating remotely. BINODEID reads up to maxConfigLen character/bytes from the device.</li>
+
+	 <li><strong>PAN</strong>: The personal area network ID assigned to the device. This value is set to 1000 hex by default (4096 decimal). Most users do not need to change this value. However, you may want to change the PAN value in the following situations:</li>
+</ul>
+
+<ul class="sub">
+	<li>You have multiple WLS Series devices and do not want to allow communication between all of them. Set the PAN ID to the same value on each device that you want to communicate.</li>
+	<li>If other WLS Series devices are operating in the vicinity, you can avoid accidental changes to your device settings by changing the default PAN value.</li>
+	<li class="none">To change the PAN ID, enter a 16-bit hexadecimal value between 0 and  FFFE. (Hexadecimal values consist of numbers between 0 and 9 and letters  between A and F. In this case, up to four characters could be entered.)</li>
+	<li class="none">You can set the PAN value using the ConfigItem option BIPANID with <a 
+ href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> when the device is connected locally to the computer through the USB port.</li>
+</ul>
+	
+ <ul>
+	 <li><strong>RF channel</strong>: The IEEE 802.15.4 RF (radio frequency) channel number used to transmit/receive data over the wireless link. Select a channel number between 12 and 23.</li>
+	<li class="none">The table below lists each channel available along with its corresponding transmission frequency.</li>
+</ul>
+
+<table class="bordered" align="center" width="50%" summary="transmission frequency of each RF channel">
+	<tr><td><strong>RF Channel</strong></td><td width="35%"><strong>Transmission Frequency (GHz)</strong></td><td style="border-left: medium double"><strong>RF Channel</strong></td><td width="35%"><strong>Transmission Frequency (GHz)</strong></td></tr>
+	<tr><td>12</td><td>2.410</td><td style="border-left:medium double">18</td><td>2.440</td></tr>
+	<tr><td>13</td><td>2.415</td><td style="border-left:medium double">19</td><td>2.445</td></tr>
+	<tr><td>14</td><td>2.420</td><td style="border-left:medium double">20</td><td>2.450</td></tr>
+	<tr><td>15</td><td>2.425</td><td style="border-left:medium double">21</td><td>2.455</td></tr>
+	<tr><td>16</td><td>2.430</td><td style="border-left:medium double">22</td><td>2.460</td></tr>
+	<tr><td>17</td><td>2.435</td><td style="border-left:medium double">23</td><td>2.465</td></tr>
+</table>
+
+<ul>
+	<li class="none">You can set the RF channel using the ConfigItem option BIRFCHANNEL with cbSetConfig() while the device is connected locally to the computer through the USB port.</li>
+
+	<li><strong>AES Key</strong>: The value used to encrypt a message (optional). Click the AES Key button and enter up to 16 alpha-numeric characters to enable encryption. This value is write-only; it cannot be read back.</li>
+		<li class="none">Only devices with matching parameter settings for PAN ID, RF channel, and AES encryption (if set) can communicate with each other.</li>
+</ul>
+
+<ul>	
+	<li><strong>Device Notes</strong>: Use the Device Notes tab to enter up to 239 ASCII characters of additional text &ndash; for example, what the device is measuring, and which device it is communicating with. You should also enter the AES key on this tab, since that value cannot be read back by the device. </li>
+<li class="none">Use the ConfigItem option BIDEVNOTES with <a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a> to set the text to store in the device memory. BIDEVNOTES reads up to maxConfigLen characters/bytes from the device notes memory, starting at the location defined by DevNum.</li>
+</ul>
+
+<p>The InstaCal configuration page also lists the unique 64-bit address assigned to the device. You cannot change this address.</p>
+
+<h5>Received Signal Strength (wireless operations)</h5>
+<p>When a WLS Series device is operating remotely, the InstaCal configuration page includes a bar graph. The bar graph indicates the strength of the signal received by the remote device from the wireless interface module, and the fade margin of signals received by a device (refer to the following table.)</p>
+
+<table class="bordered" align="center" width="50%" summary="Active bars and associated fade margin">
+	<tr><td><strong>Active bars</strong></td><td><strong>Fade margin</strong></td><td><strong>RSS (dBm)</strong></td></tr>
+	<tr><td>0 - Weak signal</td><td>&lt; 10 dBm</td><td>&ndash;82 dBm &gt; rss</td></tr>
+	<tr><td>1 - Moderate signal</td><td>&ge; 10 dBm</td><td>&ndash;72 dBm &gt; rss &ge; &ndash;82 dBm</td></tr>
+	<tr><td>2 - Strong signal</td><td>&ge; 20 dBm</td><td>&ndash;62 dBm &gt; rss &ge; &ndash;72 dBm</td></tr>
+	<tr><td>3 - Very strong signal</td><td>&ge; 30 dBm</td><td>rss &gt; &ndash;62 dBm</td></tr>
+</table>
+
+<p>The number of bars corresponds to the number of LEDs that are lit on the remote device. The bar graph display updates every two seconds on the InstaCal form.</p>
+
+<p>If the signal is not strong enough for communication between the interface device and the remote device, no bars or LEDs show, and a <a href="../../Misc/Error_Codes.htm#NOREMOTEACK">NOREMOTEACK</a> error is returned. If this occurs, try moving or re-orienting the device to increase the strength of the signal.</p>
+
+<p>You can retrieve the value in dBm of the signal strength received by a remote device using the ConfigItem option BIRSS with <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>.</p>
+
+<h5>External power required for wireless operations</h5>
+<p>An external power supply is required to power remote devices. For wireless operations, connect the device USB cable to the AC-to-USB power adapter that shipped with the device.</p>
+
+<h5>Always connect an external hub to its power supply</h5>
+<p>If you are using a hybrid hub &ndash; one that can operate in either self-powered or bus-powered mode &ndash; always connect it to its external power supply.</p>
+
+<p>If you use a hub of this type without connecting to external power, communication errors may occur that could result in corrupt configuration information on the wireless device. You can restore the factory default configuration settings with InstaCal.</p>
+
+<h5>Factory default reset</h5>
+<p>To restore factory default configuration settings, click on the <strong>Reset Defaults</strong> button on the InstaCal configuration page. The device must be locally connected to the computer USB port to restore default settings.</p>
+
+<h5>Configuring the DIO channels to generate alarms (WLS-TEMP and WLS-TC)</h5>
+<p>The WLS-TEMP and WLS-TC both provide eight independent temperature alarms. Each alarm controls an associated digital I/O channel as an alarm output. The input to each alarm is one of the temperature input channels. Use InstaCal to set up the temperature conditions to activate an alarm, and the output state of the channel (active high or low) when activated.</p>
+
+<p>Digital channels that are configured as alarms will power up in an output state. When an alarm is activated, the associated DIO channel is driven to the output state defined by the alarm configuration. The alarms function both in wireless mode and while attached to the USB port on a computer. The alarm configurations are stored in non-volatile memory on the device and are loaded on power up.</p>
+
+<p>Alarm settings can be configured when the device is connected locally to the computer through the USB port, or when the device is operated remotely through a wireless interface.</p>
+
+<h5>Pacing temperature readings</h5>
+<p>The internal update rate for temperature measurement is a fixed-value for these devices. If the UL reads the device faster than the internal update rate, temperature readings &quot;repeat.&quot; For example, if using <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a  href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a> in a loop to measure a rapidly changing temperature, readings do not change for several iterations of the loop, then &quot;jump&quot; when the update occurs internally.</p>
+
+<h5>Using single sensors with cbTInScan()</h5>
+<p>When using single sensors for RTD or thermistor sensors, you should ignore the data for channels that do not have sensors attached. It is best to use <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a> for these configurations, since you can select which channels to read. If you use <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a>/<a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a>, however, data for all channels over the entire range of channels are returned. Since some channels are not populated in this configuration, you should filter out the data for channels without sensors.</p>
+
+<h5><a name="noscale">NOSCALE</a></h5>
+<p>Specify the NOSCALE option to retrieve raw data in volts or resistance from the device. When NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</p>
+
+<h5>Saving configuration settings (WLS-TEMP and WLS-TC)</h5>
+<p>InstaCal allows you to save WLS-TEMP and WLS-TC configuration settings to a file or load a configuration from a previously saved file.</p>
+<p>Each WLS-TEMP channel can be configured to measure temperature data collected by one of five categories of temperature sensors: thermistors, thermocouples, RTDs, semiconductors, and <em>Disabled</em>.</p>
+<p>Each WLS-TC channel can be configured to measure temperature data collected by one of eight types of thermocouples.</p>
+
+<h5>Recommended warm-up time</h5>
+<p>Allow the WLS-TEMP and WLS-TC to warm-up for 30 minutes before taking measurements. This warm-up time minimizes thermal drift and achieves the specified rated accuracy of measurements.</p>
+<p>For RTD or thermistor measurements, this warm-up time is also required to stabilize the internal current reference.</p>
+
+<h5>Calibration</h5>
+<p>Any time the sensor category is changed in the configuration for the WLS-TEMP, a calibration is automatically performed by InstaCal. If the device has not been warmed up when this occurs, you should re-calibrate after the specified warm-up time.</p>
+
+<h5>Error codes</h5>
+<p>The UL returns <em>-9999</em> when a value is out of range or an open connection is detected.</p>
+<p>The UL returns <em>-9000</em> when the device is not ready. This usually occurs right after the device is powered up and calibration factors are being loaded.</p>
+<p>With wireless operations, the UL returns <a href="../../Misc/Error_Codes.htm#NOREMOTEACK">NOREMOTEACK</a>  when the signal is not strong enough for communication between the interface device and the remote device.</p>
+
+</body>
+</html>

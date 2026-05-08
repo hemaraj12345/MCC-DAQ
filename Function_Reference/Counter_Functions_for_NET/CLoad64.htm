@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>CLoad64()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CLoad64()</h1>
+
+<p>Loads a value into the specified counter register.</p>
+<p>For some devices, the value is directly loaded into the count register. For other devices, the value is first loaded into the load or hold register. Once the counter is enabled, the count is loaded from the appropriate register, generally on the first valid pulse.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET:</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCLoad64()">CLoad64</a>(ByVal regNum As <a href="javascript:void(0)" onclick="counterregisterPopup()">MccDaq.CounterRegister</a>, ByVal loadValue As Long) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function CLoad64(ByVal regNum As MccDaq.CounterRegister, ByVal loadValue As ULong) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET: </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CLoad64(<a href="javascript:void(0)" onclick="counterregisterPopup()">MccDaq.CounterRegister</a> regNum, uint loadValue)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo CLoad64(MccDaq.CounterRegister regNum, int loadValue)</p>
+
+<!-- Parameters =======================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>regNum</em></p>
+<p class="indent2">The register to load the value into. Set it to one of the constants in the &quot;<a href="#regNum">regNum parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>loadValue</em></p>
+<p class="indent2">The value to be loaded into regNum.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!--  parameter values =================================================-->
+<h3><a name="regNum">regNum parameter values</a></h3>
+
+<p>All of the regNum settings are MccDaq.CounterRegister enumerated constants. To set a variable to one of these constants, refer to the MccDaq object and the CounterRegister enumeration (for example, variable = MccDaq.CounterRegister.LoadReg0, variable = MccDaq.CounterRegister.HoldReg1, etc.).</p>
+ 
+<table class="bordered" width="90%" align="center" summary="regNum parameter values">
+<tr><td width="35%">LoadReg0 to LoadReg20</td><td>Load registers 0 to 20. This can span many chips.</td></tr>
+<tr><td>HoldReg1 to HoldReg20</td><td>Hold registers 1 to 20. This can span several chips. (9513 only)</td></tr>
+<tr><td>Alarm1Chip1</td><td>Alarm register 1 of the first counter chip. (9513 only)</td></tr>
+<tr><td>Alarm2Chip1</td><td>Alarm register 2 of the first counter chip. (9513 only)</td></tr>
+<tr><td>Alarm1Chip2</td><td>Alarm register 1 of the second counter chip. (9513 only)</td></tr>
+<tr><td>Alarm2Chip2</td><td>Alarm register 2 of the second counter chip. (9513 only)</td></tr>
+<tr><td>Alarm1Chip3</td><td>Alarm register 1 of the third counter chip. (9513 only)</td></tr>
+<tr><td>Alarm2Chip3</td><td>Alarm register 2 of the third counter chip. (9513 only)</td></tr>
+<tr><td>Alarm1Chip4</td><td>Alarm register 1 of the fourth counter chip. (9513 only)</td></tr>
+<tr><td>Alarm2Chip4</td><td>Alarm register 2 of the fourth counter chip. (9513 only)</td></tr>
+<tr><td>QuadCount1 to QuadCount4</td><td>Used to initialize the counter. (LS7266 only)</td></tr>
+<tr><td>QuadPreset1 to QuadPreset4</td><td>Used to set the upper limit of the counter in some modes. (LS7266 only)</td></tr>
+<tr><td>QuadPreScaler1 to QuadPreScaler4</td><td>Used for clock filtering (valid values: 0 to 255). (LS7266 only)</td></tr>
+<tr><td>MinLimitReg0 to MinLimitReg7</td><td>Min limit register. (USB-CTR Series and USB-QUAD08 only)</td></tr>
+<tr><td>MaxLimitReg0 to MaxLimitReg7</td><td>Max limit register. (USB-CTR Series and USB-QUAD08 only)</td></tr>
+<tr><td>OutputVal0Reg0 to OutputVal0Reg7</td><td>Output register 0. (USB-CTR Series only)</td></tr>
+<tr><td>OutputVal1Reg0 to OutputVal1Reg7</td><td>Output register 1. (USB-CTR Series only)</td></tr>
+</table>
+<!-- Notes ==========================================================-->
+
+<h2>Notes</h2>
+
+<ul>	
+	<li><a href="CLoad.htm">CLoad()</a> vs CLoad64()</li>
+		<li class="none">Although the CLoad() and CLoad32() methods perform the same operation, CLoad64() is the preferred method to use. The only difference between the two is that CLoad() loads a 16-bit count value and CLoad64() loads a 64-bit value. The only time you need to use CLoad64() is to load counts that are larger than 32-bits (counts &gt;4,294,967,295).</li>
+</ul>
+
+</body>
+
+</html>

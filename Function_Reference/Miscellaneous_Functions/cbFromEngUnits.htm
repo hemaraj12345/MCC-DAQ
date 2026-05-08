@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbFromEngUnits()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbFromEngUnits()</h1>
+
+<p>Converts a single precision voltage (or current) value in engineering units to an integer count value. This function is typically used to obtain a data value from a voltage value for output to a D/A with functions such as cbAOut().</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbFromEngUnits(int BoardNum, int Range, float EngUnits, unsigned short *DataVal)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbFromEngUnits(ByVal BoardNum&amp;, ByVal Range&amp;, ByVal EngUnits!, DataVal%) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>.This function uses the board number to determine the resolution and polarity values to use in the conversion. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>Range</em></p>
+<p class="indent2">The voltage (or current) range to use for the conversion to counts. When using this function to obtain a value to send to a D/A board, keep in mind that some D/A boards have programmable voltage ranges, and others set the voltage range via switches on the board. In either case, the desired range must be passed to this function. </p>
+
+<p class="indent2">Refer to board-specific information in the <em>Universal Library User's Guide</em> for a list of the <a href="../../Misc/Supported_A_D_Ranges.htm">supported A/D ranges</a> of each board.</p>
+
+<p class="indent1"><em>EngUnits</em></p>
+<p class="indent2">The single precision voltage (or current) value to use for the conversion to counts. Set the value to be within the range specified by the Range argument.</p>
+
+<p class="indent1"><em>DataVal</em></p>
+<p class="indent2">The function returns an integer count to this variable that is equivalent to the EngUnits argument using the resolution of the D/A on the board referenced by BoardNum (if any).</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>DataVal &ndash; the integer count equivalent to EngUnits is returned here.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li>This function is not supported for hardware with resolution greater than 16 bits.</li>
+		<li class="none">The default resolution of this function is 12 bits. If the device referenced by BoardNum has neither analog input nor analog output, the result is a 12 bit conversion.</li>
+	<li class="none">If the device referenced by BoardNum has both analog input and analog output, the resolution and transfer function of the D/A converter on the device is used.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>MemReadPretrig()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>MemReadPretrig()</h1>
+
+<p>Reads pre-trigger data from a memory board that has been collected with the <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a> method and re-arranges the data in the correct order (pre-trigger data first, then post-trigger data). This method can only be used to retrieve data that has been collected with the APretrig() method with ExtMemory set in the options parameter. After each APretrig() call, all data must be unloaded from the memory board with this method. If any more data is sent to the memory board then the pre-trigger data will be lost.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbMemReadPretrig()">MemReadPretrig</a>(ByVal dataBuffer As Short(), ByVal firstPoint As Integer, ByVal numPoints As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function MemReadPretrig(ByVal dataBuffer As System.UInt16(), ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+<p class="code">publicMccDaq.ErrorInfo MemReadPretrig(short[] dataBuffer, int firstPoint, int numPoints)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo MemReadPretrig(ushort[] dataBuffer, int firstPoint, int numPoints)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function MemReadPretrig(ByRef dataBuffer As Short, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="code">Public Function MemReadPretrig(ByRef dataBuffer As System.UInt16, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo MemReadPretrig(out short dataBuffer, int firstPoint, int numPoints)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo MemReadPretrig(out ushort dataBuffer, int firstPoint, int numPoints)</p>
+
+<!--  Parameters ====================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>dataBuffer</em></p>
+<p class="indent2">Reference to the data array.</p>
+
+<p class="indent1"><em>firstPoint</em></p>
+<p class="indent2">Index of first point to read or FromHere. Use the FirstPoint parameter to specify the first point to be read. For example, to read data sample numbers 200 through 250, set firstPoint = 200 and numPoints = 50.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of data samples (words) to read.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>dataBuffer - data read from memory board</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>If you are going to read a large amount of data from the board in small chunks, set FirstPoint to FromHere to read each successive chunk. Using FromHere speeds up the operation of MemReadPretrig() when working with large amounts of data.</li>
+	<li class="none">For example, to read 300,000 points in 100,000 chunks, the calls would look like this:</li>
+</ul>
+
+<p class="code3">DaqBoard0.MemReadPretrig(dataBuffer, 0, 100000)</p>
+<p class="code3">DaqBoard0.MemReadPretrig(dataBuffer, FROMHERE, 1000000)</p>
+<p class="code3">DaqBoard0.MemReadPretrig(dataBuffer, FROMHERE, 1000000)</p>
+
+<ul>
+	<li><strong>DT-Connect conflicts</strong>: The MemReadPretrig() method cannot be called while a DT-Connect transfer is in progress. For example, if you start collecting A/D data to the memory board in the background (by calling <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> with the DTConnect + Background options) you cannot call MemReadPretrig()until the AInScan() has completed. If you do you will get a <a href="../../Misc/Error_Codes.htm#DTACTIVE">DTACTIVE</a> error.</li>
+</ul>
+
+</body>
+</html>

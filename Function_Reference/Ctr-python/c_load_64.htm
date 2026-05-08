@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>c_load_64()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>c_load_64()</h1>
+<p>Loads a value into the specified counter register. For some devices, the value is directly loaded into the count register. For other devices, the value is first loaded into the load or hold register. Once the counter is enabled, the count is loaded from the appropriate register, generally on the first valid pulse.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">c_load_64(board_num, reg_num, load_value)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>reg_num (int)</em></p>
+<p class="indent2">The register to load the count to. Set it to one of the constants in the &quot;<a href="#reg_num">reg_num parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>load_value (int)</em></p>
+<p class="indent2">The value to be loaded. Must be between 0 and 2<sup>resolution</sup> &ndash; 1 of the counter. For example, a 16-bit counter is 2<sup>16</sup> &ndash; 1, or 65,535.</p>
+<p class="indent2">The counter to read the current count from. Valid values are in the range of 0 to 20, depending on the device and the number of counters available on the device; refer to board-specific information.</p>
+
+<!-- parameter values ==================================================-->
+<h3><a name="reg_num">reg_num parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="40%">LOADREG0 to LOADREG20</td><td>Load registers 0 through 20. This may span several chips.</td></tr>
+
+<tr><td>MINLIMITREG0 to MINLIMITREG7</td><td>Min limit register. (USB-CTR Series and USB-QUAD08 only)</td></tr>
+<tr><td>MAXLIMITREG0 to MAXLIMITREG7</td><td>Max limit register. (USB-CTR Series and USB-QUAD08 only)</td></tr>
+<tr><td>OUTPUTVAL0REG0 to OUTPUTVAL0REG7</td><td>Output register 0. (USB-CTR Series only)</td>
+<tr><td>OUTPUTVAL1REG0 to OUTPUTVAL1REG7</td><td>Output register 1. (USB-CTR Series only)</td>
+
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>You cannot load a count-down-only counter with less than 2.</li>	
+	<li>Counter Types: There are several counter types supported. Refer to the counter chip's data sheet for the registers that are available.</li>	
+	<li><a href="c_load.htm">c_load()</a> vs c_load_32()</li>
+		<li class="none">Although the c_load() and c_load_32() functions perform the same operation, c_load_32() is the preferred function to use.</li>
+	<li class="none">The only difference between the two is that c_load() loads a 16-bit count value, and c_load_32() loads a 32-bit value. The only time you need to use c_load_32() is to load counts that are larger than 32-bits (counts &gt;4,294,967,295).</li>
+</ul>
+
+</body>
+</html>

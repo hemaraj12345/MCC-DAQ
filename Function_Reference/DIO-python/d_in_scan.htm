@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>d_in_scan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>d_in_scan()</h1>
+
+<p>Performs multiple reads of a digital input port on a device with a pacer clock.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">d_in_scan(board_num, port_type, count, rate, memhandle, options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>port_type (<a href="../../Enumerations/py.DigitalPortType.htm">DigitalPortType</a>)</em></p>
+<p class="indent2">The digital port to read, usually DigitalPortType.FIRSTPORTA or DigitalPortType.FIRSTPORTB.</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">The number of times to read the digital port.</p>
+
+<p class="indent1"><em>rate (int)</em></p>
+<p class="indent2">Number of times per second (Hz) to read the port. The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated with <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a> or <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a>.</p>
+
+<p class="indent1"><em>options (<a href="../../Enumerations/py.ScanOptions.htm">ScanOptions</a>)</em></p>
+<p class="indent2">Flags that control various options. Refer to the constants in the <a href="#options">options parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>The actual rate set, which may be different from the requested rate because of pacer limitations (int)</li>	
+</ul>
+
+<!-- Options parameter values =======================================-->
+<h3><a name="options">options parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">BACKGROUND</td><td>If the BACKGROUND option is not used, the <a href="d_in_scan.htm">d_in_scan()</a> will not return to your program until all of the requested data has been collected and returned to MemHandle.<br><br>When the BACKGROUND option is used, control returns immediately to the next line in your program and the transfer from the digital input port to MemHandle will continue in the background. Use <a href="../Misc-python/get_status.htm">get_status()</a> with DIFUNCTION to check on the status of the background operation. Use <a href="../Misc-python/stop_background.htm">stop_background()</a> with DIFUNCTION to terminate the background process before it has completed.</td></tr>
+
+<tr><td>BLOCKIO</td><td>Data transfers are handled in blocks (by REP-INSW for example). BLOCKIO is not recommended for slow acquisition rates. If the rate of acquisition is very slow (for example less than 200 Hz) BLOCKIO may not be the best transfer mode, as the operation status is not available until one packet of data is collected (typically 512 samples). For example, when acquiring 100 samples at 100 Hz using BLOCKIO, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it transfers the required number of bytes it resets to the start of DataBuffer and begins again. The only way to stop this operation is with <a href="../Misc-python/stop_background.htm">stop_background()</a> with DIFUNCTION. Normally this option should be used in combination with BACKGROUND so that your program will regain control.</td></tr>
+
+<tr><td>DWORDXFER</td><td>Normally this function reads a single (byte) 16-bit port. When DWORDXFER is specified, this function reads two adjacent 16-bit ports at a time, and stores the value of both ports together as the low and high byte of a single array element in the buffer. It is usually required to set port_type to AUXPORT0.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is used then transfers will be controlled by the signal on the trigger input line rather than by the internal pacer clock. Each transfer will be triggered on the appropriate edge of the trigger input signal; refer to board-specific information. When this option is used the rate parameter is ignored. The transfer rate is dependent on the trigger signal.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>If this option is used, then the scan will not begin until the signal on the trigger input line meets the trigger criteria.</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot;; refer to the <em>rate</em> parameter above.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of digital input samples to acquire per trigger - this is the trigger count. The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until <a href="../Misc-python/stop_background.htm">stop_background()</a> is called.<br><br>
+You specify the trigger count with the <a href="../Config-python/set_config.htm">set_config()</a> ConfigItem option DITRIGCOUNT. If you specify a trigger count that is either zero or greater than the value of the <em>count</em> parameter, the trigger count is set to the value of the count parameter.
+<br><br>Specify the CONTINUOUS option with the trigger count set to zero to fill the buffer with <em>count</em> samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>SINGLEIO</td><td>Data is transferred to memory one sample at a time. Rates attainable using SINGLEIO are PC-dependent and generally less than 4 kHz.</td></tr>
+
+<tr><td>WORDXFER</td><td>Normally this function reads a single (byte) 8-bit port. When WORDXFER is specified, this function reads two adjacent 8-bit ports at a time, and stores the value of both ports together as the low and high byte of a single array element in the buffer. It is usually required to set PortType to FIRSTPORTA.</td></tr>
+</table>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>The actual rate set, which may be different from the requested rate because of pacer limitations (int)</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>C9513Config()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>C9513Config()</h1>
+<p>Sets all of the configurable options of a 9513 counter.</p>
+
+<p>For more information, refer to the AM9513A data sheet (9513A.pdf) in the <em>Documents</em> subdirectory where you installed the UL (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbC9513Config()">C9513Config</a>(ByVal counterNum As Integer, ByVal gateControl As <a href="javascript:void(0)" onclick="gatecontrolPopup()">MccDaq.GateControl</a>, ByVal counterEdge As <a href="javascript:void(0)" onclick="countedgePopup()">MccDaq.CountEdge</a>, ByVal counterSource As <a href="javascript:void(0)" onclick="countersourcePopup()">MccDaq.CounterSource</a>, ByVal specialGate As <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a>, ByVal reload As <a href="javascript:void(0)" onclick="reloadPopup()">MccDaq.Reload</a>, ByVal recycleMode As <a href="javascript:void(0)" onclick="recyclemodePopup()">MccDaq.RecycleMode</a>, ByVal bcdMode As <a href="javascript:void(0)" onclick="bcdmodePopup()">MccDaq.BCDMode</a>, ByVal countDirection As <a href="javascript:void(0)" onclick="countdirectionPopup()">MccDaq.CountDirection</a>, ByVal outputControl As <a href="javascript:void(0)" onclick="c9513outputcontrolPopup()">MccDaq.C9513OutputControl</a>)  As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> C9513Config(int counterNum, <a href="javascript:void(0)" onclick="gatecontrolPopup()">MccDaq.GateControl</a>  gateControl, <a href="javascript:void(0)" onclick="countedgePopup()">MccDaq.CountEdge</a> counterEdge, <a href="javascript:void(0)" onclick="countersourcePopup()">MccDaq.CounterSource</a> counterSource, <a href="javascript:void(0)" onclick="optionstatePopup()">MccDaq.OptionState</a>  specialGate, <a href="javascript:void(0)" onclick="reloadPopup()">MccDaq.Reload</a> reload, <a href="javascript:void(0)" onclick="recyclemodePopup()">MccDaq.RecycleMode</a> recycleMode, <a href="javascript:void(0)" onclick="bcdmodePopup()">MccDaq.BCDMode</a> bcdMode, <a href="javascript:void(0)" onclick="countdirectionPopup()">MccDaq.CountDirection</a> countDirection, <a href="javascript:void(0)" onclick="c9513outputcontrolPopup()">MccDaq.C9513OutputControl</a> outputControl)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>counterNum</em></p>
+<p class="indent2">Counter number (1 - n) where n is the number of counters  on the board. (For example, a CIO-CTR5 has 5, a CIO-CTR10 has 10, and so on. See board-specific info).</p>
+
+<p class="indent1"><em>gateControl</em></p>
+<p class="indent2">Sets the gating response for level, edge, etc. Set it to one of the constants in the &quot;<a href="#gateControl">gateControl parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>counterEdge</em></p>
+<p class="indent2">Which edge to count. Referred to as &quot;Source Edge&quot; in the 9513 data book. Can be set to <em>POSITIVEEDGE</em> (count on rising edge) or <em>NEGATIVEEDGE</em> (count on falling edge).</p>
+
+<p class="indent1"><em>counterSource</em></p>
+<p class="indent2">Each counter may be set to count from one of 16 internal or external sources. Set it to one of the constants in the &quot;<a href="#counterSource">counterSource parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>specialGate</em></p>
+<p class="indent2">Special gate may be enabled (MccDaq.OptionState.Enabled) or disabled (MccDaq.OptionState.Disabled).</p>
+
+<p class="indent1"><em>reload</em></p>
+<p class="indent2">Reload the counter from the load register (reload = MccDaq.Reload.LoadReg) or alternately load from the load register, then the hold register (reload = MccDaq.Reload.LoadAndHoldReg).</p>
+
+<p class="indent1"><em>recycleMode</em></p>
+<p class="indent2">Execute once (MccDaq.RecycleMode.OneTime) or reload and recycle (MccDaq.RecycleMode.Recycle) to count repetitively.</p>
+
+<p class="indent1"><em>bcdMode</em></p>
+<p class="indent2">Counter may operate in binary coded decimal count (MccDaq.BCDMode.BCDCount) or binary count (MccDaq.BCDMode.BinaryCount). </p>
+
+<p class="indent1"><em>countDirection</em></p>
+<p class="indent2">AM9513 may count up (MccDaq.CountDirection.CountUp) or down (MccDaq.CountDirection.CountDown). </p>
+
+<p class="indent1"><em>outputControl</em></p>
+<p class="indent2">The type of output desired. Set it to one of the constants in the &quot;<a href="#outputControl">outputControl parameter values</a>&quot; section below.</p>
+
+<!-- Returns ======================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- gateControl parameter values ==================================-->
+<h3><a name="gateControl">gateControl parameter values</a></h3>
+
+<p>All of the gateControl settings are MccDaq.GateControl enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the GateControl enumeration (for example, variable = MccDaq.GateControl.NoGate, variable = MccDaq.GateControl.AhlTcPrevCtr, etc.).</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="gateControl parameter values">
+<tr><td width="20%">NoGate</td><td>No gating</td></tr>
+<tr><td>AhlTcPrevCtr</td><td>Active high TCN -1</td></tr>
+<tr><td>AhlNextGate</td><td>Active High Level GATE N + 1</td></tr>
+<tr><td>AhlPrevGate</td><td>Active High Level GATE N - 1</td></tr>
+<tr><td>AhlGate</td><td>Active High Level GATE N</td></tr>
+<tr><td>AllGate</td><td>Active Low Level GATE N</td></tr>
+<tr><td>AheGate</td><td>Active High Edge GATE N</td></tr>
+<tr><td>Alegate</td><td>Active Low Edge GATE N</td></tr>
+</table>
+
+<!----------------------------- counterSource parameter values ------------------------------------>
+<h3><a name="counterSource">counterSource parameter values</a></h3>
+
+<p>All of the counterSource settings are MccDaq.CounterSource enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the CounterSource enumeration (for example, variable = MccDaq.CounterSource.TcPrevCtr, variable = MccDaq.CounterSource.CtrInput1, etc.).</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="counterSource parameter values">
+<tr><td width="20%">TcPrevCtr</td><td>TCN - 1 (Terminal count of previous counter)</td></tr>
+<tr><td>CtrInput1</td><td>SRC 1 (Counter Input 1)</td></tr>
+<tr><td>CtrInput2</td><td>SRC 2 (Counter Input 2)</td></tr>
+<tr><td>CtrInput3</td><td>SRC 3 (Counter Input 3)</td></tr>
+<tr><td>CtrInput4</td><td>SRC 4 (Counter Input 4)</td></tr>
+<tr><td>CtrInput5</td><td>SRC 5 (Counter Input 5)</td></tr>
+<tr><td>Gate1</td><td>GATE1</td></tr>
+<tr><td>Gate2</td><td>GATE2</td></tr>
+<tr><td>Gate3</td><td>GATE3</td></tr>
+<tr><td>Gate4</td><td>GATE4</td></tr>
+<tr><td>Gate5</td><td>GATE5</td></tr>
+<tr><td>Freq1</td><td>F1</td></tr>
+<tr><td>Freq2</td><td>F2</td></tr>
+<tr><td>Freq3</td><td>F3</td></tr>
+<tr><td>Freq4</td><td>F4</td></tr>
+<tr><td>Freq5</td><td>F5</td></tr>
+</table>
+
+<!----------------------------- outputControl parameter values ------------------------------------>
+<h3><a name="outputControl">outputControl parameter values</a></h3>
+
+<p>All of the outputControl settings are MccDaq.9513OutputControl enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the 9513OutputControl enumeration (for example, variable = MccDaq.9513OutputControl.AlwaysLow, variable = MccDaq.9513OutputControl.HighPulseOnTc, etc.).</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="outputControl parameter values">
+<tr><td width="20%">AlwaysLow</td><td>AlwaysLow</td></tr>
+<tr><td>HighPulseOnTc</td><td>High pulse on Terminal Count</td></tr>
+<tr><td>ToggleOnTc</td><td>TC Toggled</td></tr>
+<tr><td>Disconnected</td><td>Inactive, Output High Impedance</td></tr>
+<tr><td>LowPulseOnTc</td><td>Active Low Terminal Count Pulse</td></tr>
+<tr><td>3, 6, 7</td><td>(numeric values) Illegal</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>The information provided here and in <a href="C9513Init.htm">C9513Init()</a> will only help you understand how Universal Library syntax corresponds to the 9513 data sheet (9513A.pdf). It is not a substitute for the data sheet. You cannot program and use a 9513 counter/timer without it.</li>
+</ul>
+
+</body>
+
+</html>

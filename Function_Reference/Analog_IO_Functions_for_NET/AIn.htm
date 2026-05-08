@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>AIn()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>AIn()</h1>
+
+<p>Reads an A/D input channel, and returns a 16-bit integer value. This method reads the specified A/D channel from the specified board. If the specified A/D board has programmable gain then it sets the gain to the  specified range. The raw A/D value is converted to an A/D value and returned to dataValue.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbAIn()">AIn</a>(ByVal channel As Integer, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByRef dataValue As Short) As <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function AIn(ByVal channel As Integer, ByVal range As MccDaq.Range, ByRef dataValue As System.UInt16) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET</p>
+<p class="code"><a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> AIn(int channel, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a> range, out ushort dataValue)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo AIn(int channel, MccDaq.Range range, out short dataValue)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>channel</em></p>
+<p class="indent2">A/D channel number. The maximum allowable channel depends on which type of A/D board is being used. For boards with both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured. For example, a USB-1608GX device has 8 differential  or 16 single-ended analog input channels. Expansion boards also support this method, so this parameter can contain values up to 272. See board specific information for EXP boards if you are using an expansion board.</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">A/D range code. If the selected A/D board does not have a programmable gain feature, this parameter is ignored. If the A/D board does have programmable gain, set the range parameter to the desired A/D  range. Refer to board specific information for a list of the supported A/D ranges of each board.</p>
+
+<p class="indent1"><em>dataValue</em></p>
+<p class="indent2">Reference to data value.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>dataValue &ndash; The value of the A/D sample.</li>
+</ul>
+
+</body>
+
+</html>

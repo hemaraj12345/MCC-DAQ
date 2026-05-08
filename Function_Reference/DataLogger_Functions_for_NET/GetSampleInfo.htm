@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>GetSampleInfo()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>GetSampleInfo()</h1>
+<p>Returns the sample interval, sample count, and the date and time of the first data point in a binary file.</p>
+<p>Member of the <a href="DataLogger_Class_Overview.htm">DataLogger</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbLogGetSampleInfo()">GetSampleInfo</a>(ByRef sampleInterval As Integer, ByRef sampleCount As Integer, ByRef startDate As Integer, ByRef startTime As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> GetSampleInfo(ref int sampleInterval, ref int sampleCount, ref int startDate, ref int startTime)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameter</h2>
+
+<p class="indent1"><em>sampleInterval</em></p>
+<p class="indent2">The time, in seconds, between samples.</p>
+
+<p class="indent1"><em>sampleCount</em></p>
+<p class="indent2">The number of samples contained in the file.</p>
+
+<p class="indent1"><em>startDate</em></p>
+<p class="indent2">The date of the first data point logged in the file. Date 
+ values are packed in the following format:</p>
+<p class="indent2">Byte 0: day<br>Byte 1: month<br>Byte 2 - 3: year</p>
+
+<p class="indent1"><em>startTime</em></p>
+<p class="indent2">The time when the first data point was logged in the file. Time values are packed in the following format:</p>
+<p class="indent2">Byte 0: seconds<br>Byte 1: minutes<br>Byte 2: hours<br>Byte 3: 0xff = 24hour format, 0x0 = AM, 0x1 = PM</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	
+	<li>sampleInterval &ndash; Returns the time, in seconds, between samples.</li>	
+	<li>sampleCount &ndash; Returns the number of samples in the file.</li>	
+	<li>startData &ndash; Returns the date of the first data point logged in the file.</li>	
+	<li>startTime &ndash; Returns the time when the first data point was logged in the file.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Time stamped data is returned according to the timeZone and timeFormat preferences. 
+ Refer to <a href="SetPreferences.htm">SetPreferences()</a> for more information.</li>
+</ul>
+
+</body>
+
+</html>

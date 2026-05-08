@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbGetSignal()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>cbGetSignal()</h1>
+
+<p>Returns the configured Auxiliary or DAQ Sync connection and polarity for the specified timing and control signal.</p>
+
+<p>This function is intended for advanced users. Except for the SYNC_CLK input, you can easily view the settings for the timing and control signals using InstaCal. This function is not supported by all board types.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbGetSignal(int BoardNum, int Direction, int Signal, int Index, int* Connection, int* Polarity)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbGetSignal(ByVal BoardNum&amp;, ByVal Direction&amp;, ByVal Signal&amp;, ByVal Index&amp;, ByRef Connection, ByRef Polarity) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have configurable signal inputs and outputs.</p>
+
+<p class="indent1"><em>Direction</em></p>
+<p class="indent2">Specifies whether retrieving the source (SIGNAL_IN) or destination (SIGNAL_OUT) of the specified signal.</p>
+
+<p class="indent1"><em>Signal</em></p>
+<p class="indent2">Signal type whose connection is to be retrieved. See <a  href="cbSelectSignal.htm">cbSelectSignal</a> for valid signal types.</p>
+
+<p class="indent1"><em>Index</em></p>
+<p class="indent2">Used to indicate which connection to reference when there is more than one connection associated with the output Signal type. When querying output signals, increment this value until BADINDEX is returned or 0 is returned via the Connection parameter to determine all the output Connections for the specified output Signal. The first Connection is indexed by 0.</p>
+<p class="indent2">For input signals (Direction=SIGNAL_IN), this should always be set to 0.</p>
+
+<p class="indent1"><em>Connection</em></p>
+<p class="indent2">The specified connection is returned through this variable. This is set to 0 if no connection is associated with the Signal, or if the Index is set to an invalid value.</p>
+
+<p class="indent1"><em>Polarity</em></p>
+<p class="indent2">Holds the polarity for the associated Signal and Connection.</p>
+<p class="indent2">For output Signals assigned an AUXOUT Connection, the return value is either INVERTED or NONINVERTED.</p>
+<p class="indent2">For Signal settings of ADC_CONVERT, DAC_UPDATE, ADC_TB_SRC and DAC_TB_SRC input signals, either POSITIVEEDGE or NEGATIVEEDGE is returned.</p>
+<p class="indent2">All other signals return 0.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<p>Timing and control configuration information can be viewed and edited inside InstaCal. Do the following:</p>
+<ol>
+	<li>Run InstaCal.</li>
+	<li>Click on the board and press the <strong>Configure...</strong> button or menu item. If the board supports DAQ Sync and Auxiliary Input/Output signal connections, a button labeled <strong>Advanced Timing &amp; Control Configuration</strong> displays.</li>
+	<li>Press this button to open a display for viewing and modifying the above timing and control signals.</li>
+</ol>
+
+</body>
+</html>

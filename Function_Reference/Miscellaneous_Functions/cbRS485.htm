@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbRS485()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbRS485()</h1>
+<p>Sets the direction of RS-485 communications port buffers.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbRS485(int BoardNum, int Transmit, int Receive)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbRS485(ByVal BoardNum&amp;, ByVal Transmit&amp;, ByVal Receive&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>Transmit</em></p>
+<p class="indent2">Set to ENABLED or DISABLED (CBENABLED or CBDISABLED in Visual Basic). The transmit RS-485 line driver is turned on. Data written to the RS-485 UART chip is transmitted to the cable connected to that port.</p>
+
+<p class="indent1"><em>Receive</em></p>
+<p class="indent2">Set to ENABLED or DISABLED (CBENABLED or CBDISABLED in Visual Basic). The receive RS-485 buffer is turned on. Data present on the cable connected to the RS-485 port is received by the UART chip.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li>You can simultaneously enable or disable the transmit and receive buffers. If both are enabled, data written to the port is also received by the port.</li>
+</ul>
+
+</body>
+</html>

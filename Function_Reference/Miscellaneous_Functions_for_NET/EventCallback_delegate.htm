@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>EventCallback delegate</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>EventCallback delegate</h1>
+<p>The EventCallback delegate is called as a parameter of the <a href="EnableEvent.htm">EnableEvent()</a> method. A delegate is a data structure that refers either to a static method, or to a class instance and an instance method of that class.</p>
+<p>You create the data structure using the prototype shown below. You call the delegate by passing either its address or a pointer to the delegate to the callbackFunc parameter of the EnableEvent() method.</p>
+
+<!-- prototype =====================================================-->
+<h2>Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Sub MyCallback(ByVal BoardNum As Integer, ByVal EventType As <a href="javascript:void(0)" onclick="eventtypePopup()">MccDaq.EventType</a>, ByVal EventData As UInt32, ByVal pUserData As System.IntPtr)</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public delegate void EventCallback(int BoardNum, MccDaq.EventType EventType, uint EventData, IntPtr pUserData);</p>
+
+<!-- Parameters =======================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">Indicates which board caused the event.</p>
+
+<p class="indent1"><em>EventType</em></p>
+<p class="indent2">Indicates which event occurred.</p>
+
+<p class="indent1"><em>EventData</em></p>
+<p class="indent2">Board-specific data associated with this event. Returns the value of the EventType as listed in the &quot;<a href="#EventData">EventData 
+ parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>pUserData</em></p>
+<p class="indent2">Pointer to or reference of data supplied by the userData parameter in the <a href="EnableEvent.htm">EnableEvent()</a> method. Note that before using this parameter value, it must be cast to the same data type as it was passed to EnableEvent().</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>pUserData &ndash; Returns the value specified by the userData parameter in <a href="EnableEvent.htm">EnableEvent()</a>.</li>
+</ul>
+
+<!--  parameter values ================================================-->
+<h3><a name="EventData">EventData parameter values</a></h3>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="EventData parameter values">
+
+<tr><td width="30%"><strong>EventType</strong></td><td><strong>Value of EventData</strong></td>
+</tr>
+<tr><td>OnDataAvailable</td><td>The number of samples acquired since the start of the scan.</td></tr>
+<tr><td>OnEndOfInputScan</td><td>The total number of samples acquired upon the scan completion or end.</td></tr>
+<tr><td>OnEndOfOutputScan</td><td>The total number of samples output upon the scan completion or end.</td></tr>
+<tr><td>OnExternalInterrupt</td><td>The number of interrupts generated since enabling the OnExternalInterrupt event.</td></tr>
+
+<tr><td>OnPretrigger</td><td>The number of pretrigger samples available at the time of pretrigger. Value is invalid for some boards when a <a href="../../Misc/Error_Codes.htm#TOOFEW">TOOFEW</a> error  occurs. See board details.</td></tr>
+
+<tr><td>OnScanError</td><td>The <a href="../../Misc/Error_Codes.htm">Error code</a> of the scan error.</td></tr>
+</table>
+
+</body>
+</html>

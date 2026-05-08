@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbC8536Init()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbC8536Init()</h1>
+
+<p>Initializes the counter linking features of an 8536 counter chip. The linking of counters 1 &amp; 2 must be accomplished prior to enabling the counters.</p>
+
+<p>For more information, refer to the Zilog 8536 product specification (Z8536.pdf) for a description of the hardware affected by this mode. This document is available on our web site <a href="http://www.mccdaq.com">mccdaq.com</a>.</p> 
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbC8536Init(int BoardNum, int ChipNum, int CtrlOutput)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbC8536Init(ByVal BoardNum&amp;, ByVal ChipNum&amp;, 
+ ByVal Ctr1Output&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have an 8536 counter.</p>
+
+<p class="indent1"><em>ChipNum</em></p>
+<p class="indent2">Selects one of the 8536 chips on the board, 1 to <em>n</em>.</p>
+
+<p class="indent1"><em>CtrlOutput</em></p>
+<p class="indent2">Specifies how the counter 1 is to be linked to counter 2, if at all. Set it to one of the constants in the &quot;<a href="#CtrlOutput">CtrlOutput argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="CtrlOutput">CtrlOutput argument values</a></h3>
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">NOTLINKED</td><td>Counter 1 is not connected to any other counters inputs.</td></tr>
+<tr><td>GATECTR2</td><td>Output of counter 1 is connected to the GATE of counter #2.</td></tr>
+<tr><td>TRIGCTR2</td><td>Output of counter 1 is connected to the trigger of counter #2.</td></tr>
+<tr><td>INCTR2</td><td>Output of counter 1 is connected to the counter #2 clock input.</td></tr>
+</table>
+
+</body>
+</html>

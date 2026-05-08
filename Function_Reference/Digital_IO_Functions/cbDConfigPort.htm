@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDConfigPort()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDConfigPort()</h1>
+
+<p>Configures a digital port as input or output.</p>
+
+<p>This function is for use with ports that may be programmed as input or output, such as those on the 82C55 chips and 8536 chips. Refer to the 82C55A data sheet (82C55A.pdf) for details of chip operation. This document is installed in the <em>Documents</em> subdirectory where the UL is installed. Refer to the Zilog 8536 manual for details of 8536 chip operation.</p>
+
+<p>Refer to the &quot;<a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional information about the UL digital I/O functions.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDConfigPort(int BoardNum, int PortType, int Direction)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDConfigPort(ByVal BoardNum&amp;, ByVal PortType&amp;, ByVal Direction&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>PortType</em></p>
+<p class="indent2">The port to configure. The port must be configurable. For most boards, AUXPORT is not configurable. Check the board-specific information in the <em>Universal Library User's Guide</em> for details.</p>
+
+<p class="indent1"><em>Direction</em></p>
+<p class="indent2">DIGITALOUT or DIGITALIN configures the entire eight or four bit port for output or input.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Note</h2>
+
+<ul>	
+	<li>When used on ports within an 8255 chip, this function will reset all ports on that chip configured for output to a zero state. This means that if you set an output value on FIRSTPORTA and then change the configuration on FIRSTPORTB from OUTPUT to INPUT, the output value at FIRSTPORTA will be all zeros. You can, however, set the configuration on SECONDPORT<em>x</em> without affecting the value at FIRSTPORTA. For this reason, this function is usually called at the beginning of the program for each port requiring configuration.</li>
+</ul>
+
+</body>
+</html>

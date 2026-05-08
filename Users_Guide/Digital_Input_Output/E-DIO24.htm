@@ -1,0 +1,262 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>E-DIO24</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>E-DIO24</h1>
+
+<p>An OEM version of this device is also available:</p>
+<ul>
+	<li>E-DIO24-OEM</li>
+</ul>
+
+<p>The E-DIO24 supports the following features. Unless otherwise indicated, the OEM version supports the same features as the standard version.</p>
+
+<!-- DIO ====================================================================-->
+<h2>Digital I/O</h2>
+
+<!-- Configuration ==========================================================-->
+<p><strong>Configuration</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AuxPort0, AuxPort1, AuxPort2</p>
+
+<p>PortType</p>
+<p class="indent1">AuxPort</p>
+
+<!-- port I/O ===================================================-->
+<p><strong>Port I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>,
+<a href="../../Function_Reference/Digital_IO_Functions/cbDInArray.htm">cbDInArray()</a>,
+<a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>,
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DInArray.htm">DInArray()</a>,
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_in_array.htm">d_in_array()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a>,</p>
+
+<p>Rate</p>
+<p class="indent1">5 kHz, max, typical, on a local network</p>
+
+<p>PortNum</p>
+<p class="indent1">AuxPort0 (8 bits, bit-configurable)</p>
+<p class="indent1">AuxPort1 (8 bits, bit-configurable)</p>
+<p class="indent1">AuxPort2 (8 bits, bit-configurable)</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255 on AuxPort0</p>
+<p class="indent1">0 to 255 on AuxPort1</p>
+<p class="indent1">0 to 255 on AuxPort2</p>
+
+<!-- bit I/O ===================================================-->
+<p><strong>Bit I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AuxPort</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 23 on AuxPort</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>*,  <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>**, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a>**</p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>*,  <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>**, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a>**</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/c_clear.htm">c_clear()</a>, <a href="../../Function_Reference/Ctr-python/c_in.htm">c_in()</a>*, <a href="../../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a>, <a href="../../Function_Reference/Ctr-python/c_load.htm">c_load()</a>**, <a href="../../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()**</a></p>
+
+<p class="indent2">*Although cbCIn()/CIn()/c_in() are valid for use with this counter, cbCIn32()/CIn32()/c_in_32() may be more appropriate, since the values returned may be greater than the data types used by cbCIn()/CIn()/c_in() can handle.</p>
+
+<p class="indent2">**cbCLoad()/cbCLoad32(), CLoad()/CLoad32(), and c_load()/c_load32() only accept Count=0. These functions are used to reset the counter.</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">0</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">0 to 2<sup>32</sup>&ndash;1 when reading the counter.</p>
+<p class="indent1">0 when loading the counter.</p>
+
+<p class="indent1">cbCLoad() and cbCLoad32() / CLoad() and CLoad32() are only used to reset the counter for this board to 0. No other values are valid.</p>
+
+<p class="indent1">The <a href="DIO-hardware.htm#BasicSignedIntegers">Basic signed integers</a> guidelines apply when using cbCIn() or CIn() for values greater than 32,767, and when using cbCIn32() or CIn32() for values greater than 2,147,483,647.</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">LOADREG0</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+
+<p class="indent1">Causes the device LED to blink. When you have several devices connected, use this function to identify a particular device.</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>MAC address</strong></p>
+<p class="indent1">Listed as <em>MAC Address</em> (read only)</p>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><em>Device Identifier</em> text box</p>
+
+<p><strong>Calibration date</strong></p>
+<p class="indent1">Listed as <em>Calibrated</em> (read only)</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <em>Firmware Version</em> (read only)</p>
+
+<p><strong>Connection code</strong></p>
+<p class="indent1">Listed as <em>Connection Code</em></p>
+
+<p><strong>Note</strong>: Network settings are stored on the device, and can only be changed through InstaCal, except for the network connection code which can be changed with the API. Additional information is specified in the Hardware Considerations section below.</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>MAC Address</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVMACADDR</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceMacAddress.htm">GetDeviceMacAddress()</a></p>
+<p class="indent1">Python for Windows: </p><p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVMACADDR</p>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIUSERDEVID</p>
+	<p class="indent2">maxConfigLen = up to 64 characters</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceId.htm">GetUserDeviceId()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetUserDeviceId.htm">SetUserDeviceId()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a>, <a href="../../Function_Reference/Config-python/set_config_string.htm">set_config_string()</a></p>
+	<p class="indent2">config_item = USERDEVID</p>
+	<p class="indent2">max_config_len = up to 64 characters</p>
+
+<p><strong>Connection code</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BINETCONNECTIONCODE</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetNetConnectionCode.htm">GetNetConnectionCode()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetNetConnectionCode.htm">SetNetConnectionCode()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+	<p class="indent2">config_item = NETCONNECTIONCODE</p>	
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN</p>
+	
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVVERSION</p>
+	<p class="indent2">dev_num = MAIN</p>
+		
+<p><strong>Note</strong>: Alarm and network settings are stored on the device, and can only be changed through InstaCal (except for the network connection code, which can be changed with the API). Additional information is specified in the Hardware Considerations section below.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+<h5>Checking the port/bit direction</h5>
+<p>To disable automatic checking of the direction of a port or bit, use the ConfigItem option DIDISABLEDIRCHECK with cbGetConfig().</p>
+
+<h5>Hardware compatability</h5>
+<p>The E-DIO24 is compatible with USB-DIO24 Series and USB-1024 Series hardware.</p>
+
+<p>Refer to the &quot;<a href="DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional details on using digital I/O boards with the UL DIO functions and methods.</p>
+
+<h5>Shared DIO and counter functionality</h5>
+<p> Pin P2D7 is both a digital I/O bit and an event counter.</p>
+
+<h5>Factory default reset</h5>
+<p>To restore the network and alarm configuration settings to factory default values, press and hold the device <strong>reset</strong> button for approximately 4 seconds, until the device Power and Activity LEDs blink once. This indicates taht default settings have been restored. If you release the button before the LEDs bline, the  current network settings will not be changed.</p>
+
+<h5>Firmware update mode</h5>
+<p>If a firmware update fails, you can force the device into firmware update mode in order to recover from the failure. Press and hold the device <strong>reset</strong> button before powering up to put the device into firmware update mode. When power is applied, the device LEDs will continuously blink. InstaCal will detect a device in firmware update mode as a bootloader device. Download the firmware, click the <strong>Refresh Boards</strong> toolbar button, and add the device to InstaCal again.</p>
+
+<!-- InstaCal settings =======================================================-->
+<h5>Adding an Ethernet device to InstaCal</h5>
+<p>To add an Ethernet device to InstaCal, click the <strong>Add Board</strong> toolbar button and select the <strong>ENET</strong> tab.</p>
+<ul>
+	<li>All devices within the local subnet will be detected and displayed. Select each device that you want to add to the InstaCal configuration file and click  <strong>Add</strong>.</li>
+	<li>A device that is not within the local subnet must be manually added to InstaCal: in the <strong>Detection type</strong> list select <strong>Manual</strong>, and enter the IP address to use in the broadcast.  For a remote network also enter the port. Click <strong>Add</strong> to add the device to the InstaCal configuration file.</li>
+</ul>
+
+<!-- Network parameters =======================================================-->
+<h5>Network parameters</h5>
+<p>Set network parameters with InstaCal on the <strong>Network Settings</strong> tab of the <strong>Board Configuration</strong> dialog box. Configuration options are stored in non-volatile memory in EEPROM, and are loaded on power up.</p>
+
+<ul>
+	<li><strong>MAC Address</strong>: The unique 64-bit physical (MAC) address assigned to the device. This value cannot be changed.</li>
+
+	<li><strong>Connection Code</strong>: A value (between 0 (default) and 999999999) that prevents other users from connecting to the device. The device is visible to other users, but connection by another user is not allowed.</li>
+</ul>
+
+<p>The Current Settings area lists the network parameters currently set for the device:</p>
+<ul>
+	
+	<li><strong>Configure IPv4 address</strong>: The IP address configuration. Select <strong>DHCP or Link Local</strong>, <strong>Link Local Only</strong>, <strong>DHCP Local Only</strong>, or <strong>Static</strong>.</li>
+
+	<li><strong>Subnet Mask</strong>: The Subnet Mask that is currently stored on the device.<br>The Subnet Mask is the part of the IP address that denotes the local Subnet. It is set automatically by default when a DHCP server is available. When manually setting a static IP address, enter the value in the <strong>Default Settings</strong> area <strong>Subnet Mask</strong> field.</li>
+
+	<li><strong>Gateway</strong>: The Gateway IP address that is currently stored on the device.<br>The Gateway parameter is used for communication between devices on different networks. It is set automatically by default when a DHCP server is available. When manually setting a static IP address, enter the value in the <strong>Default Settings</strong> area <strong>Gateway</strong> field.</li>
+</ul>
+
+<p>The Default Settings area list the default network parameters for the device. You can change these values when manually configuring the network settings.</p>
+<ul>
+	<li><strong>IP4V Address</strong>: Enter a static IP address if DHCP is not enabled, or if you want to manually configure a device.</li>
+	<li><strong>Subnet Mask</strong>: Enter the Subnet Mask value when using a static IP address.</li>
+	<li><strong>Gateway</strong>: Enter the Gateway value when using a static IP address.</li>
+</ul>
+
+</body>
+</html>

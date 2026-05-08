@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>disable_event()</title>
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>disable_event()</h1>
+
+<p>Disables one or more event conditions and disconnects their user-defined handlers.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1 code1">disable_event(board_num, event_type)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>event_type (EventType)</em></p>
+<p class="indent2">Specifies one or more event conditions to disable. More than one event type can be specified by adding the event types. Note that specifying an event that has not been enabled is benign and will not cause any errors. Refer to <a href="enable_event.htm">enable_event()</a> for valid event_type settings.</p>
+
+<p class="indent2">To disable all events in a single call, use EventType.ALL_EVENT_TYPES.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>For most event types, this function cannot be called while any background operations (<a href="../AI-python/a_in_scan.htm">a_in_scan()</a>, <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>, or <a href="../AI-python/a_out_scan.htm">a_out_scan()</a>) are active. Perform a <a href="stop_background.htm">stop_background()</a> before calling disable_event(). However, for EventType.ON_EXTERNAL_INTERRUPT events, you can call disable_event() while the board is actively generating events.</li>
+</ul>
+
+</body>
+</html>

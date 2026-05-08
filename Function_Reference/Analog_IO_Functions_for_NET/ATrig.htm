@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>ATrig()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>ATrig()</h1>
+
+<p>Waits for a specified analog input channel to go above or below a specified value. ATrig() continuously reads the specified channel and compares its value to trigValue. Depending on whether trigType is set to TrigAbove or TrigBelow, it waits for the first A/D sample that is above or below trigValue. The first sample that meets the trigger criteria is returned to dataValue.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbATrig()">ATrig</a>(ByVal chan As Integer, ByVal trigType As <a href="javascript:void(0)" onclick="triggertypePopup()">MccDaq.TriggerType</a>, ByVal trigValue As Short, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByRef dataValue As Short) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function ATrig(ByVal chan As Integer, ByVal trigType As MccDaq.TriggerType, ByVal trigValue As System.UInt16, ByVal range As MccDaq.Range, ByRef dataValue As System.UInt16) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> ATrig(int chan, <a href="javascript:void(0)" onclick="triggertypePopup()">MccDaq.TriggerType</a> trigType, short trigValue, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a> range, out short dataValue)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo ATrig(int chan, MccDaq.TriggerType trigType, ushort trigValue, MccDaq.Range range, out ushort dataValue)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>chan</em></p>
+
+<p class="indent2">A/D channel number. The maximum allowable channel depends on which type of A/D board is being used. When a board has both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured (such as 8 channels for DIFF inputs, and 16 channels for SE inputs).</p>
+
+<p class="indent1"><em>trigType</em></p>
+<p class="indent2">MccDaq.TriggerType.TrigAbove or MccDaq.TriggerType.TrigBelow. Specifies  whether to wait for the analog input to be above or below the specified trigger value.</p>
+
+<p class="indent1"><em>trigValue</em></p>
+<p class="indent2">The threshold value that all A/D values are compared to. Must be in the range 0 to 4,095 for 12-bit A/D boards, or 0 to 65,535 for 16-bit A/D boards. Refer to your BASIC manual for information on signed BASIC integer data types.</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">Gain code. If the selected A/D board does not have a programmable gain feature, this parameter is ignored. Otherwise, set to any range that is supported by the selected A/D board. Refer to board specific information for a list of the supported A/D ranges of each board.</p>
+
+<p class="indent1"><em>dataValue</em></p>
+<p class="indent2">Returns the value of the first A/D sample to meet the trigger criteria.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>dataValue &ndash; value of the first A/D sample to match the trigger criteria.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Pressing  &lt;Ctrl-C&gt; will not terminate the wait for an analog trigger that meets the specified 
+ condition. There are only two ways to terminate this call: satisfy the trigger condition, or to reset the computer.</li>
+</ul>
+
+<!-- Caution=========================================================-->
+<h2>Caution!</h2>
+<p>Use caution when using this method in Windows programs. All active windows will lock on the screen until the trigger condition is satisfied. All keyboard and mouse activity will also lock until the trigger condition is satisfied.</p>
+
+</body>
+
+</html>

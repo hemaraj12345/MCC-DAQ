@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>WinArrayToBuf32()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>WinArrayToBuf32()</h1>
+<p>Copies 32-bit data from a one-dimensional or two-dimensional array into a Windows memory buffer.</p>
+
+<p>Member of the <a href="../../Classes/MccService_Class.htm">MccService class</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET </p>
+
+
+
+<p class="indent2">Copies data from a one-dimensional array of integer values:</p>
+<p class="code3">Public Shared Function <a class="tooltip" title="Calls the UL function cbWinArrayToBuf32()">WinArrayToBuf32</a>(ByVal dataArray As Integer(), ByVal memHandle As IntPtr, ByVal firstPoint As Integer, ByVal numPoints As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent2">Copies data from a one-dimensional array of System.UInt32 values:</p>
+<p class="code3">Public Shared WinArrayToBuf32(ByVal dataArray As System.UInt32(), ByVal memHandle As IntPtr, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET</p>
+<p class="indent2">Copies data from a one-dimensional array of integer values:</p>
+<p class="code3">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> WinArrayToBuf32(int[] dataArray, IntPtr memHandle, int firstPoint, int numPoints)</p>
+
+<p class="indent2">Copies data from a one-dimensional array of System.UInt32 values:</p>
+<p class="code3">public MccDaq.ErrorInfo WinArrayToBuf32(uint[] dataArray, IntPtr memHandle, int firstPoint, int numPoints)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>dataArray</em></p>
+<p class="indent2">The array containing the data to be copied. The first dimension should equal the number of channels. The second dimension should equal the number of points/channel.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a> when the buffer was allocated. The data will be copied into this buffer.</p>
+
+<p class="indent1"><em>firstPoint</em></p>
+<p class="indent2">Index of the first point in the memory buffer where data will be copied to.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of data points to copy from dataArray.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>
+	<li>This method copies data from an array to a Windows global memory buffer. This would typically be used to initialize the buffer with data before doing an output scan. You can use the firstPoint and numPoints parameters to fill a portion of the buffer. This is useful if you want to send new data to the buffer after a Background + Continuous output scan has been started, for example during circular buffering.</li>
+</ul>
+
+</body>
+</html>

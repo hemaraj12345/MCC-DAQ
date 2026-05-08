@@ -1,0 +1,443 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>PCI-2500 Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>PCI-2500 Series</h1>
+
+<p>The PCI-2500 Series includes the following hardware:</p>
+
+<ul>	
+	<li>PCI-2511</li>
+	<li>PCI-2513</li>
+	<li>PCI-2515</li>
+	<li>PCI-2517</li>
+</ul>
+
+<p>The PCI-2500 Series support the following UL and UL for .NET features.</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>*, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>*, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a></p>
+
+<p class="indent1">* Pretrigger capability is implemented in software. PretrigCount must be less than the TotalCount and cannot exceed 100000 samples. TotalCount must be greater than the PretrigCount. If a trigger occurs while the number of collected samples is less than the PretrigCount, that trigger will be ignored. Requires a call to <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger</a>/<a  href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger</a> for the analog trigger type.</p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, BLOCKIO, CONTINUOUS, CONVERTDATA, DMAIO, EXTCLOCK, EXTTRIGGER, HIGHRESRATE</p>
+<p class="indent1">With EXTTRIGGER mode, the first channel in the scan is the analog trigger channel.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">PCI-2517, PCI-2515, PCI-2513:</p>
+<p class="indent2">0 to 15 in single-ended mode, 0 to 7 in differential mode</p>
+
+<p class="indent1">PCI-2511:</p>
+<p class="indent2">0 to 15 in single-ended mode</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Up to 1 MHz</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">PCI-2517, PCI-2515, PCI-2513:</p>
+
+<!--(Table)=========================================================-->
+<div class="tblnoborder">
+<table  width="70%" style="margin-left:1.7em">
+<tr><td  style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td >BIPPT5VOLTS (&plusmn;0.5 volts)</td></tr>
+<tr><td >BIP5VOLTS (&plusmn;5 volts)</td><td >BIPPT2VOLTS (&plusmn;0.2 volts)</td></tr>
+<tr><td >BIP2VOLTS (&plusmn;2 volts)</td><td >BIPPT1VOLTS (&plusmn;0.1 volts)</td></tr>
+<tr><td >BIP1VOLTS (&plusmn;1 volt)</td><td >&nbsp;</td></tr>
+</table>
+</div>
+
+<p class="indent1">PCI-2511:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td >&nbsp;</td></tr>
+</table>
+</div>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog Output (PCI-2517 and PCI-2515 only)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">ADCCLOCK, ADCCLOCKTRIG, BACKGROUND, CONTINUOUS, EXTCLOCK, NONSTREAMEDIO, SIMULTANEOUS  </p>
+
+<p class="indent1">NONSTREAMEDIO can only be used with the number of samples set equal to the size of the FIFO or less. The FIFO holds 524288 samples.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">PCI-2517: 0 to 3</p>
+<p class="indent1">PCI-2515: 0 to 1</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">1 MHz</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored - not programmable; fixed at BIP10VOLTS (&plusmn;10 volts)</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Hardware pacing, external or internal clock supported.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Configuration</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTC</p>
+
+<p>PortType </p>
+<p class="indent1">FIRSTPORTA</p>
+
+<p><strong>Port I/O</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOutScan.htm">cbDOutScan()</a>*</p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan()</a>*</p>
+
+<p class="indent1">*FIRSTPORTA and FIRSTPORTB must be set for output to use this function. Refer to <a href="#DIOportnum">DIO PortNum</a> in the <em>Hardware Considerations</em> section below for more information.</p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">ADCCLOCK, ADCCLOCKTRIG, BACKGROUND, CONTINUOUS, EXTCLOCK, EXTTRIGGER, HIGHRESRATE, NONSTREAMEDIO, WORDXFER,</p>
+<p class="indent1">The EXTTRIGGER option can only be used with the <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a> function. You can use the <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function to program the trigger for rising edge, falling edge, or the level of the digital trigger input (TTL).</p>
+
+<p class="indent1">The WORDXFER option can only be used with FIRSTPORTA.</p>
+<p class="indent1">The NONSTREAMEDIO, ADCCLOCKTRIG, and ADCCLOCK options can only be used with the <a href="../../Function_Reference/Digital_IO_Functions/cbDOutScan.htm">cbDOutScan()</a> function.</p>
+
+<p class="indent1">The NONSTREAMEDIO option can only be used with the number of samples set equal to the size of the FIFO or less. The FIFO holds 524288 samples.</p>
+
+<p>Rate</p>
+<p class="indent1">12 MHz</p>
+
+<p>PortNum</p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTC</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255</p>
+<p class="indent1">0 to 65,535 using the WORDXFER option with FIRSTPORTA</p>
+
+<p><strong>Bit I/O</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p>PortType</p>
+<p class="indent1">FIRSTPORTA</p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 23</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCConfigScan.htm">cbCConfigScan()</a>, <a href="../../Function_Reference/Counter_Functions/cbCInScan.htm">cbCInScan()</a>, <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CConfigScan.htm">CConfigScan</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CInScan.htm">CInScan()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a></p>
+
+<p class="indent1">Note: Counters on these boards are zero-based (the first counter number is &quot;0&quot;).</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">6 MHz</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">0 to 3</p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTTRIGGER</p>
+
+<p class="indent1">You can use the <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function to program the trigger for rising edge, falling edge, or the level of the digital trigger input (TTL).</p>
+
+<p><strong>Mode</strong></p>
+<ul>
+	<li>TOTALIZE: BIT_32, CLEAR_ON_READ, DECREMENT_ON, GATING_ON, LATCH_ON_MAP, STOP_AT_MAX</li>	
+	<li>ENCODER: ENCODER_MODE_CLEAR_ON_Z_ON, ENCODER_MODE_LATCH_ON_Z, ENCODER_MODE_X1, ENCODER_MODE_X2, ENCODER_MODE_X4</li>
+	<li>PERIOD: PERIOD_MODE_BIT_32, PERIOD_MODE_BIT_48, PERIOD_MODE_GATING_ON, PERIOD_MODE_X1000</li>	
+	<li>PULSEWIDTH: PULSEWIDTH_MODE_BIT_32, PULSEWIDTH_MODE_BIT_48, PULSEWIDTH_MODE_GATING_ON</li>
+</ul>
+<p class="indent1">When using Period and PulseWidth modes, note that the initial period is dependent upon the frequency of the signal being measured, a signal is required in order to latch data into the register, and the first sample in a scan is always zero, since it is not data that has been latched by the measured signal.</p>
+
+<p class="indent1">When using cbCIn()/CIn() and cbCIn32()/CIn32, PERIOD, PULSEWIDTH, and ENCODER modes are not available.</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to &quot;<a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a>&quot; for information on 16-bit values using unsigned integers.)</p>
+
+<!-- Timer ==========================================================-->
+<h2>Timer Output</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbTimerOutStart.htm">cbTimerOutStart()</a>, 
+ <a href="../../Function_Reference/Counter_Functions/cbTimerOutStop.htm">cbTimerOutStop()</a> 
+ </p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/TimerOutStart.htm">TimerOutStart()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/TimerOutStop.htm">TimerOutStop()</a></p>
+
+<p><strong>TimerNum</strong></p>
+<p class="indent1">0 to 1</p>
+
+<p><strong>Frequency</strong></p>
+<p class="indent1">15.260 Hz to 1.0 MHz</p>
+
+<!-- Triggering ==========================================================-->
+<h2>Triggering</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></p>
+
+<p><strong>TrigType</strong></p>
+<p class="indent1">TRIGABOVE, TRIGBELOW, TRIGHIGH, TRIGLOW, TRIGPOSEDGE, TRIGNEGEDGE</p>
+<p class="indent1">Digital triggering (TRIG_HIGH, TRIG_LOW, TRIGPOSEDGE, TRIGNEGEDGE) is not supported for pre-trigger acquisitions (<a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a> function).</p>
+
+<p class="indent1">Analog triggering (TRIGABOVE, TRIGBELOW) is not supported 
+ for the <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a> function and the <a href="../../Function_Reference/Counter_Functions/cbCInScan.htm">cbCInScan()</a> function.</p>
+
+<p><strong>Threshold</strong></p>
+<p class="indent1">Analog hardware triggering, 12-bit resolution: 0 to 4,095 (supported for <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> only)</p>
+
+<p class="indent1">Analog software triggering, 16-bit resolution: 0 to 65,535 (supported for <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a> only)</p>
+
+<p><strong>Note</strong>: When the cbAInScan() EXTTRIGGER mode is enabled, the first channel in the scan is the analog trigger channel.</p>
+
+<!-- DAQ input ==========================================================-->
+<h2>DAQ Input</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, BLOCKIO, CONTINUOUS, CONVERTDATA, DMAIO, EXTCLOCK, EXTTRIGGER, HIGHRESRATE</p>
+
+<p><strong>ChanTypeArray</strong></p>
+<p class="indent1">ANALOG, DIGITAL8, DIGITAL16, CTR16, CTR32LOW, CTR32HIGH, SETPOINTSTATUS</p>
+
+<p><strong>ChanArray</strong></p>
+<p class="indent1">ANALOG:</p>		
+	<ul>
+		<li style="margin-left:4em">PCI-2517, PCI-2515, PCI-2513: 0 to 15 in single-ended mode, 0 to 7 in differential mode</li>		
+		<li style="margin-left:4em">PCI-2511: 0 to 15 in single-ended mode</li>
+	</ul>	
+<p class="indent1">DIGITAL8: FIRSTPORTA, FIRSTPORTB, FIRSTPORTC</p>
+<p class="indent1">DIGITAL16: FIRSTPORTA</p>
+<p class="indent1">CTR16: 0-3 counters</p>
+<p class="indent1">CTR32LOW: 0-3 counters</p>
+<p class="indent1">CTR32HIGH: 0-3 counters</p>
+<p class="indent1">SETPOINTSTATUS: 16-bit port that indicates the current state of the 16 possible setpoints.</p>
+<p class="indent1">ChanTypeArray flag value: </p>
+	<ul>		
+		<li style="margin-left:4em">SETPOINT_ENABLE: Enables a setpoint. Refer to <a href="#setpoints">Setpoints</a> in the <em>Hardware Considerations</em> section below for more information.</li>
+	</ul>	
+	
+<p><strong>Rate</strong></p>
+<p class="indent1">Analog: Up to 1 MHz.</p>
+<p class="indent1">Digital: Up to 12 MHz if no analog channel is selected. Otherwise up to 1 MHz.</p>
+<p class="indent1">Counter: Up to 12 MHz if no analog channel is selected. Otherwise up to 1 MHz.</p>
+
+<p><strong>GainArray</strong></p>
+<p class="indent1">ANALOG only; ignore for other ChanTypeArray values.</p>
+<p class="indent1">PCI-2517, PCI-2515, PCI-2513:</p>
+
+<!--(Table)=========================================================-->
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td >BIPPT5VOLTS (&plusmn;0.5 volts)</td></tr>
+<tr><td >BIP5VOLTS (&plusmn;5 volts)</td><td >BIPPT2VOLTS (&plusmn;0.2 volts)</td></tr>
+<tr><td >BIP2VOLTS (&plusmn;2 volts)</td><td >BIPPT1VOLTS (&plusmn;0.1 volts)</td></tr>
+<tr><td >BIP1VOLTS (&plusmn;1 volt)</td><td >&nbsp;</td></tr>
+</table>
+</div>
+
+<p class="indent1">PCI-2511:</p>
+<p class="indent2">Ignored; fixed at BIP10VOLTS (&plusmn;10 volts)</p>
+
+<p><strong>ChanCount</strong></p>
+<p class="indent1">Number of elements in ChanArray, ChanTypeArray and GainArray. Up to 512 elements max.</p>
+
+<p><strong>PretrigCount</strong></p>
+<p class="indent1">100000 max. This argument is ignored if the EXTTRIGGER option is not specified.</p>
+
+<!-- DAQ Triggering ==========================================================-->
+<h2>DAQ Triggering</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqSetTrigger.htm">cbDaqSetTrigger()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqSetTrigger.htm">DaqSetTrigger()</a></p>
+
+<p><strong>TrigSource</strong></p>
+<p class="indent1">TRIG_IMMEDIATE, TRIG_EXTTTL, TRIG_ANALOGHW, TRIG_ ANALOGSW, TRIG_DIGPATTERN, TRIG_COUNTER, TRIG_SCANCOUNT</p>
+
+<p><strong>TrigSense</strong></p>
+<p class="indent1">RISING_EDGE, FALLING_EDGE, ABOVE_LEVEL, BELOW_LEVEL, EQ_LEVEL, NE_LEVEL</p>
+
+<p><strong>TrigEvent</strong></p>
+<p class="indent1">START_EVENT, STOP_EVENT</p>
+
+<!-- DAQ Setpoint ==========================================================-->
+<h2>DAQ Setpoint</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqSetSetpoints.htm">cbDaqSetSetpoints()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqSetSetpoints.htm">DaqSetSetpoints()</a></p>
+
+<p><strong>SetpointFlagsArray</strong></p>
+<p class="indent1">SF_EQUAL_LIMITA, SF_LESSTHAN_LIMITA, SF_GREATERTHAN_LIMITB, SF_OUTSIDE_LIMITS, SF_HYSTERESIS, SF_UPDATEON_TRUEONLY, SF_UPDATEON_TRUEANDFALSE</p>
+
+<p><strong>SetpointOutputArray</strong></p>
+<p class="indent1">SO_NONE, SO_FIRSTPORTC, SO_TMR0, SO_TMR1</p>
+<p class="indent1">Also available for PCI-2515 and PCI-2517:</p>
+<p class="indent2">SO_DAC0, SO_DAC1</p>
+<p class="indent1">Also available for PCI-2517:</p>
+<p class="indent2">SO_DAC2, SO_DAC3</p>
+
+<p><strong>LimitAArray</strong></p>
+<p class="indent1">Any value valid for the associated input channel. </p>
+<p class="indent1">Ignored for SF_GREATERTHAN_LIMITB</p>
+
+<p><strong>LimitBArray</strong></p>
+<p class="indent1">Any value valid for the associated input channel and less than LimitA.</p>
+<p class="indent1">Ignored for SF_EQUAL_LIMITA, SF_LESSTHAN_LIMITA</p>
+
+<p><strong>Output#Array</strong></p>
+<p class="indent1">For SetpointOutputArray = SO_NONE: Ignored</p>
+<p class="indent1">For SetpointOutputArray = SO_FIRSTPORTC: 0 to 65,535</p>
+<p class="indent1">For SetpointOutputArray = SO_TMR#: 0 (to disable the timer) or 15.26 to 1000000 (to set the output frequency)</p>
+<p class="indent1">For SetpointOutputArray = SO_DAC#: Voltage values between &ndash;10 and +10</p>
+
+<p><strong>OutputMask#Array</strong>></p>
+<p class="indent1">For SetpointOutputArray = SO_FIRSTPORTC: 0 to 65,535</p>
+<p class="indent1">For SetpointOutputArray = all other values: Ignored</p>
+
+<p><strong>SetpointCount</strong></p>
+<p class="indent1">0 (to disable setpoints) to 16</p>
+
+<!-- DAQ Output ==========================================================-->
+<h2>DAQ Output (PCI-2517 and PCI-2515 only)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqOutScan.htm">cbDaqOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqOutScan.htm">DaqOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, SIMULTANEOUS, NONSTREAMEDIO, ADCCLOCKTRIG, ADCCLOCK</p>
+
+<p><strong>ChanType</strong></p>
+<p class="indent1">ANALOG, DIGITAL16</p>
+
+<p><strong>ChanArray</strong></p>
+<p class="indent1">ANALOG:</p>
+<p class="indent2">PCI-2517: 0 to 3</p>
+<p class="indent2">PCI-2515: 0 to 1</p>
+<p class="indent1">DIGITAL16:</p>
+<p class="indent2">FIRSTPORTA (FIRSTPORTB must be configured as an output)</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">ANALOG: Up to 1 MHz.</p>
+<p class="indent1">DIGITAL16: Up to 12 MHz if no analog channel is selected. Otherwise up to 1 MHz.</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2><a name="hwconsid">Hardware considerations</a></h2>
+
+<h5>Channel count</h5>
+<p>For input and output scans, the count must be set to an integer multiple of the number of channels or a <a href="../../Misc/Error_Codes.htm#BADCOUNT">BADCOUNT</a> error is returned.</p>
+ 
+<h5>Sampling and update rates</h5>
+<p>Sampling and update rates are system-dependent. Data overruns/underruns may occur with higher sampling rates when using BACKGROUND and CONTINUOUS modes. To avoid this, use a larger buffer/count size, or use NONSTREAMEDIO mode, if supported.</p>
+<p>The minimum size buffer is 256 for cbAOutScan(), cbDInScan(), and cbDOutScan(). Values less than that result in a <a href="../../Misc/Error_Codes.htm#BADBUFFERSIZE">BADBUFFERSIZE</a> error.</p>
+
+<h5>Settling time</h5>
+<p>For most applications, settling time should be left at the default value of 1 &micro;s. However, if you are scanning multiple channels and one or more channels are connected to a high impedance source, you may get better results by increasing the settling time. Keep in mind that increasing the settling time reduces the maximum acquisition rate. You can set the time between A/D conversions with the ADC Settling Time option in InstaCal. Select between 1 &micro;s, 5 &micro;s, 10 &micro;s, or 1 ms.</p>
+
+<h5><a name="setpoints">Setpoints</a></h5>
+<p>You enable setpoints with the SETPOINT_ENABLE flag. This flag must be OR'ed with the ChanTypeArray argument values. You set the setpoint criteria with the <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqSetSetpoints.htm">cbDaqSetSetpoints()</a>/<a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqSetSetpoints.htm">DaqSetSetpoints()</a>. The number of channels set with the SETPOINT_ENABLE flag must match the number of setpoints set by the SetpointCount argument (<a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqSetSetpoints.htm">cbDaqSetSetpoints()</a>/<a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqSetSetpoints.htm">DaqSetSetpoints()</a>).</p>
+
+<h5>Output non-streamed data to a DAC output channel</h5>
+<p>With NONSTREAMEDIO mode, you can output non-streamed data to a specific DAC output channel. The aggregate size of the data output buffer must be less than or equal to the size of the internal data output FIFO in the device. The FIFO holds 524288 samples. This allows the data output buffer to be loaded into the device's internal output FIFO. Once the sample  data are transferred or downloaded to the device, the device is responsible for outputting the data. You can't make any changes to the output buffer once the output begins.</p>
+
+<h5>Trigger DAC output operations with the ADC clock</h5>
+<p>Specify the ADCCLOCKTRIG option to trigger a data output operation upon the start of the ADC clock.</p>
+
+<h5><a name="DIOportnum">DIO PortNum</a></h5>
+<p>For cbDOutScan()/DOutScan() and cbDaqOutScan()/DaqOutScan(), FIRSTPORTA and FIRSTPORTB are treated as one 16-bit port. These functions can only be used with FIRSTPORTA. You must configure both FIRSTPORTA and FIRSTPORTB for output using the cbDConfigPort() function.</p>
+
+<h5>Synchronous scanning with multiple boards</h5>
+<p>You can operate up to four PCI-2500 Series boards synchronously by setting the direction of the A/D and D/A pacer pins (<strong>XAPCR</strong> or <strong>XDPCR</strong>) in InstaCal.</p>
+<p>On the board used to pace each device, set the pacer pin that you want to use (XAPCR or XDPCR) for <em>Output</em>. On the board(s) that you want to synchronize with this board, set the pacer pin that you want to use (XAPCR or XDPCR) for <em>Input</em>.</p>
+
+<p>You set the direction using the InstaCal configuration dialog's <strong>XAPCR Pin Direction </strong>
+ and <strong>XDPCR Pin Direction</strong> settings. If you have an older version of InstaCal, these settings 
+ might be labeled &quot;ADC Clock Output&quot; (set to Enabled to configure XAPCR for <em>output</em>) or &quot;DAC Clock Output&quot; (set to Enabled to configure XDPCR for <em>output</em>).</p>
+
+<p>Wire the pacer pin configured for output to each of the pacer input pins that you want to synchronize.</p>
+
+<h5>Quadrature encoder operations</h5>
+<p>To configure a counter channel as a multi-axis quadrature encoder, use the <a href="../../Function_Reference/Counter_Functions/cbCConfigScan.htm">cbCConfigScan()</a>/<a href="../../Function_Reference/Counter_Functions_for_NET/CConfigScan.htm">CConfigScan()</a> Mode argument values to set a  specified counter to encoder mode, set the encoder measurement mode to X1, X2, or X4, and then set the count to be latched either by the internal &quot;start of scan&quot; signal (default) or by the signal on the mapped channel.</p>
+
+<p>You can optionally perform the following operations:</p>
+
+<ul>	
+	<li>Enable gating, so that the counter is enabled when the mapped channel to gate the counter is high. When the mapped channel is low, the counter is disabled but holds the count value.</li>	
+	<li>Enable &quot;latch on Z&quot; to latch counter outputs using the Encoder Z mapped signal.</li>	
+	<li>Enable &quot;clear on Z&quot; so that the counter is cleared on the rising edge of the mapped (Z) channel. By default, &quot;clear on Z&quot; is disabled, and the counter is not cleared.</li>
+</ul>
+
+<h5>Asynchronous reads</h5>
+<p>The CConfigScan() method's Bit32 counter mode option only affects counter resolution for asynchronous calls (<a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a> and <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>), and only when the counter is configured for StopAtMax.<br><br>This mode is recommended for use only with CIn32(). Using the Bit32 option with CIn() is not very useful, since the value returned by CIn() is only 16 bits. The effect is that the value returned by CIn() rolls over 65,535 times before stopping.</p>
+
+<h5>PERIOD and PULSEWIDTH counter modes</h5>
+<p>When using Period and PulseWidth modes, note that the initial period is dependent upon the frequency of the signal being measured, a signal is required in order to latch data into the register, and the first sample in a scan is always zero, since it is not data that has been latched by the measured signal.</p>
+
+<h5>Concurrent operations</h5>
+<p>Concurrent operations are not allowed. If you invoke a function while another function is already running on the device, the ALREADYACTIVE error is returned.</p>
+
+</body>
+</html>

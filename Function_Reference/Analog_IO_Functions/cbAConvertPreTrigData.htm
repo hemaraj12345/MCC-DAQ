@@ -1,0 +1,100 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbAConvertPretrigData()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbAConvertPretrigData()</h1>
+
+<p>For products with pretrigger implemented in hardware (most products), this function converts and aligns the raw data collected by <a href="cbAPretrig.htm">cbAPretrig()</a>. The <a href="cbAPretrig.htm">cbAPretrig()</a> function can return either raw A/D data or converted data, depending on whether or not the CONVERTDATA option was used. The raw data as it is collected is not in the correct order. After the data collection is completed it must be rearranged into the correct order. This function correctly orders the data also, starting with the first pretrigger data point and ending with the last post-trigger point.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbAConvertPretrigData(int BoardNum, long PretrigCount, long TotalCount, unsigned short ADData[], unsigned short ChanTags[])</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbAConvertPretrigData(ByVal BoardNum&amp;, ByVal PretrigCount&amp;, ByVal TotalCount&amp;, ADData%, ChanTags%) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>PretrigCount</em></p>
+<p class="indent2">Number of pre-trigger samples. This value must match the value returned 
+ by the PretrigCount argument in the <a href="cbAPretrig.htm">cbAPretrig()</a> 
+ function.</p>
+
+<p class="indent1"><em>TotalCount</em></p>
+<p class="indent2">Total number of samples that were collected.</p>
+
+<p class="indent1"><em>ADData</em></p>
+<p class="indent2">Pointer to the data array. this value must match the array name used in the <a href="cbAPretrig.htm">cbAPretrig()</a> function.</p>
+
+<p class="indent1"><em>ChanTags</em></p>
+<p class="indent2">Pointer to the channel tag array or a NULL pointer may be passed if using 16-bit boards or if channel tags are not desired; see the note regarding 16-bit boards below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+	<li>ADData - converted data.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>When you collect data with <a href="cbAPretrig.htm">cbAPretrig()</a> and you don't use the CONVERTDATA option, you must use this function to convert the data after it is collected. There are cases where the CONVERTDATA option is not allowed, for example, if you use the BACKGROUND option with <a href="cbAPretrig.htm">cbAPretrig()</a>  on some devices, the CONVERTDATA option is not allowed. In those cases this function should be used to convert the data after the data collection is complete.</li>
+</ul>
+
+<ul>	
+	<li>12-Bit A/D boards</li>
+	<li class="none">On some 12-bit boards, each raw data point consists 
+ of a 12-bit A/D value with a 4-bit channel number. This function pulls 
+ each data point apart and puts the A/D value into the ADData and the channel 
+ number into the ChanTags array.</li>
+ 	<li class="none">The name of the ADData array must match that used in <a href="cbAInScan.htm">cbAInScan()</a> or <a href="../Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a>.</li>
+
+	<li class="none">Upon returning from cbAConvertPretrigData(), ADData array contains only 12-bit A/D data.</li>
+
+	<li>16-Bit A/D boards</li>
+		<li class="none">This function is for use with 16-bit A/D boards only insofar as ordering the data. No channel tags are returned.</li>
+</ul>
+
+<!-- VB Programmers ==========================================================-->
+<h3>Visual Basic Programmers</h3>
+
+<p>After the data is collected with <a href="cbAPretrig.htm">cbAPretrig()</a> it must be copied to an array with <a href="../Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a>.</p>
+
+<p><strong>Important</strong>: The entire array must be copied. This array includes the extra 512 samples needed by <a href="cbAPretrig.htm">cbAPretrig()</a>. Example code is given below:</p>
+
+<p class="code">Count&amp; = 10000<br><br>
+Dim ADData%(Count&amp; + 512)<br>
+Dim ChanTags%(Count&amp; + 512)</p>
+
+<p class="code">cbAPretrig%(BoardNum, LowChan, HighChan, PretrigCount&amp;, Count&amp;...)</p>
+
+<p class="code">cbWinBufToArray%(MemHandle%, ADData%, Count&amp; + 512)<br><br>
+cbAConvertPretrigData%(PretrigCount&amp;, Count&amp;, ADData%, ChanTags%)</p>
+
+</body>
+</html>
+

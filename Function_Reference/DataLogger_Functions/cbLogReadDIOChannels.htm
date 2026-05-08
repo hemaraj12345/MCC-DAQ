@@ -1,0 +1,84 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogReadDIOChannels()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogReadDIOChannels()</h1>
+
+<p>Reads digital I/O channel data from a binary file, and stores the values in an array.</p>
+
+<!-- Prototype ========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogReadDIOChannels(char* Filename, int StartSample, int Count, int* DIOChannels)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogReadDIOChannels(ByVal Filename$, ByVal StartSample&, ByVal SampleCount&, ByRef DIOChannelData&) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>FileName</em></p>
+<p class="indent2">The name of the file to retrieve the information from.</p>
+
+<p class="indent1"><em>StartSample</em></p>
+<p class="indent2">The first sample to read from the binary file.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">The number of samples to read from the binary file.</p>
+
+<p class="indent1"><em>DIOChannels</em></p>
+<p class="indent2">Receives the DIO input values.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>DIOChannels &ndash; Returns the DIO channel values logged in the file. Each element of the array contains the value of one bit from a digital channel.</li>
+</ul>
+
+<!-- DIO array =========================================================-->
+<h3>DIO array</h3>
+
+<p>The user is responsible for allocating the size of the DIO array, and ensuring that it is large enough to hold the data that will be returned. You can calculate the array allocation using the SampleCount value from <a href="cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a> and the DIOCount value from <a href="cbLogGetDIOInfo.htm">cbLogGetDIOInfo()</a>:</p>
+
+<p class=Code1>int* DIOChannels = new int[SampleCount * DIOCount];</p>
+<p>The figure below shows the layout of the DIO array, and how the elements should be indexed.</p>
+
+<!-- center an image ====================================================-->
+<div align="center"><img src="Array_dio.gif" alt="analog array" style="border:0" width="509" height="110"></div>
+
+<p class="page-break-before"></p>
+
+<p>Where <em>n</em> is (DIOCount - 1)</p>
+<p>Use the following code fragment to access the elements of the DIO array:</p>
+
+<p class="Code1">for (i=0; i&lt;numberOfSamples; i++)</p>
+<p class="Code1">{</p>
+<p class="Code2">for (j=0; j&lt;numberOfDIOChannels; j++)</p>
+<p class="Code2">{</p>
+<p class="Code3">d = dioArray[(i * numberOfDIOChannels) + j];</p>
+<p class="Code2">}</p>
+<p class="Code1">}</p>
+
+<p>where</p>
+
+<p class="indent1">the numberOfSamples is set by the SampleCount value from <a href="cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a> </p>
+
+<p class="indent1">the numberOfDIOChannels is set by the DIOCount value from <a href="cbLogGetDIOInfo.htm">cbLogGetDIOInfo()</a></p>
+
+</body>
+</html>

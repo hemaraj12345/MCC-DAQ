@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>t_in_scan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>t_in_scan</h1>
+
+<p>Reads a range of channels from an analog input board, linearizes them according to temperature sensor type, if required, and returns the temperatures to an array in units determined by the scale parameter.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+
+<p class="indent1 code1">t_in_scan(board_num, low_chan, high_chan, scale, options=0, data_array=None)</p>
+
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class=Indent1><em>low_chan (int)</em></p>
+<p class=Indent2>Low channel of the scan.</p>
+
+<p class=Indent1><em>high_chan (int)</em></p>
+<p class=Indent2>High channel of the scan.</p>
+
+<p class=Indent1><em>scale (<a href="../../Enumerations/py.TempScale.htm">TempScale</a>)</em></p>
+<p class=Indent2>Specifies the temperature scale that the input will be converted to.</p>
+
+<p class=Indent1><em>options (<a href="../../Enumerations/py.TInOptions.htm">TInOptions</a>, optional)</em></p>
+<p class=Indent2>Flags that control various options. Refer to the constants in the &quot;<a href="#Options">options parameter values</a>&quot; section below.</p>
+
+<p class=Indent1><em>data_array (POINTER(c_float))</em></p>
+<p class=Indent2>Pointer to the temperature data array. If this parameter is omitted (or None), the array will be allocated by this function. Reusing the array by passing it in as the parameter may be useful as an optimization to prevent excessive allocations, saving memory and CPU time.</p>
+
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>err_code (int) – The error code, which will either be ErrorCode.OUTOFRANGE, ErrorCode.OPENCONNECTION, or ErrorCode.NOERRORS. ErrorCode.OUTOFRANGE will be returned if any of the converted data is out of range. This typically indicates an open TC connection. All other errors will raise a ULError as usual.</li>	
+	<li>data_array (POINTER(c_float)) – A pointer to the C array containing the converted temperature data.</li>
+</ul>
+
+<!-- parameter values ==================================================-->
+<h3><a name="Options">options parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options parameter values">
+<tr><td width="20%">FILTER</td><td>When selected, a smoothing function is applied to temperature readings, very much like the electrical smoothing inherent in all hand held temperature sensor instruments. This is the default. When selected, 10 samples are read from the specified channel and averaged. The average is the reading returned. Averaging removes normally distributed signal line noise.</td></tr>
+
+<tr><td>NOFILTER</td><td>If you use the NOFILTER option, the readings will not be smoothed and you will see a scattering of readings around a mean.</td></tr>
+
+<tr><td>WAITFORNEWDATA</td><td>Waits for new data to become available.</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h5>Notes on Scale options</h5>
+<ul>
+<li>Specify TempScale.NOSCALE to retrieve raw data from the device. When TempScale.NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</li>
+<li>Specify the TempScale.VOLTS option to read the voltage input of a thermocouple.</li>
+</ul>
+<p>Refer to board-specific information to determine if your hardware supports these options.</p>
+
+</body>
+</html>

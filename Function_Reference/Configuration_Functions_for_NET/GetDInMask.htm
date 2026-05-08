@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DioConfig.GetDInMask()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DioConfig.GetDInMask() method</h1>
+<p>Determines the bits on a specified port that are configured for input.</p>
+
+<p>Member of the <a href="../../CLASSES/cDIOConfig_Class.htm">cDIOConfig</a> class. Accessible from the <a href="DioConfig_property.htm">MccBoard.DioConfig</a> property.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function prototype</h2>
+
+<p class="indent1">VB .NET: </p>
+<p class="indent2">Public Function GetDInMask(ByVal devNum As Integer, ByRef configVal As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET: </p>
+<p class="indent2">public MccDaq.ErrorInfo GetDInMask(int devNum, out int configVal)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>devNum</em></p>
+<p class="indent2">Number of the port whose input bit configuration you want to determine.</p>
+
+<p class="indent1"><em>configVal</em></p>
+<p class="indent2">Returns the bit configuration of the specified port. Any of the lower eight bits that return a value of 1 are configured for input.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<p>Use GetDInMask() with the <a href="GetDOutMask.htm">GetDOutMask()</a> method to determine if an AuxPort is configurable. If you apply both methods to the same port, and both configVal parameters returned have input and output bits that overlap, the port is not configurable. You can determine overlapping bits by ANDing both parameters.</p>
+
+<p>For example, the PCI-DAS08 has seven bits of digital I/O (four outputs and three inputs). For this board, the configVal parameter returned by GetDInMask()is always 7 (0000 0111), while the configVal 
+ parameter returned by GetDOutMask() is always 15 (0000 1111). When you <em>And</em> both configVal parameters together, you get a non-zero number (7). Any non-zero number indicates that input and output  bits overlap for the specified port, and that port is a non-configurable AuxPort.</p>
+
+</body>
+</html>

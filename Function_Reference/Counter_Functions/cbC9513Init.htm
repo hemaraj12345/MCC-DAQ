@@ -1,0 +1,115 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbC9513Init()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbC9513Init()</h1>
+
+<p>Initializes all of the chip level features of a 9513 counter chip. This function can only be used with 9513 counters.</p>
+
+<p>For more information, refer to the AM9513A data sheet (9513A.pdf) in the <em>Documents</em> subdirectory where you installed the UL (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbC9513Init(int BoardNum, int ChipNum, int FOutDivider, int FOutSource, int Compare1, int Compare2, int TimeOfDay)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbC9513Init(ByVal BoardNum&amp;, ByVal ChipNum&amp;, ByVal FOutDivider&amp;, ByVal FOutSource&amp;, ByVal Compare1&amp;, ByVal Compare2&amp;, ByVal TimeOfDay&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>&nbsp;Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have a 9513 counter.</p>
+
+<p class="indent1"><em>ChipNum</em></p>
+<p class="indent2">Specifies which 9513 chip is to be initialized. For a CTR05 board this should be set to 1. For a CTR10 board it should be either 1 or 2, and for a CTR20 it should be 1-4.</p>
+
+<p class="indent1"><em>FOutDivider</em></p>
+<p class="indent2">F-Out divider (0-15). If set to 0, FoutDivider is the rate of FoutSource divided by 16. If set to a number between 1 ands 15, FoutDivider is the rate of FoutSource divided by FoutDivider.</p>
+
+<p class="indent1"><em>FOutSource</em></p>
+<p class="indent2">Specifies source of the signal for F-Out signal. Set it to one of the constants in the &quot;<a href="#FOutSource">FOutSource argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>Compare1</em></p>
+<p class="indent2">Compare1 ENABLED or Compare1 DISABLED. (CBENABLED or CBDISABLED in Visual Basic).</p>
+
+<p class="indent1"><em>Compare2</em></p>
+<p class="indent2">Compare2 ENABLED or Compare2 DISABLED. (CBENABLED or CBDISABLED in Visual Basic).</p>
+
+<p class="indent1"><em>TimeOfDay</em></p>
+<p class="indent2">TimeOfDay ENABLED or TimeOfDay DISABLED. (CBENABLED or CBDISABLED in Visual Basic). The options for this argument are listed in the &quot;<a href="#TimeOfDay">TimeofDay argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- FOutSource argument values =================================-->
+<h3><a name="FOutSource">FOutSource argument values</a>and 9513 Data Sheet Equivalent</h3>
+
+<!--(Table)=======================================================-->
+<table class="bordered" width="60%" style="margin-left:2.5em">
+<tr><td width="20%">TCPREVCTR</td><td>TCN - 1 (Terminal count of previous counter)</td></tr>
+<tr><td>CTRINPUT1</td><td>SRC 1 (Counter Input 1)</td></tr>
+<tr><td>CTRINPUT2</td><td>SRC 2 (Counter Input 2)</td></tr>
+<tr><td>CTRINPUT3</td><td>SRC 3 (Counter Input 3)</td></tr>
+<tr><td>CTRINPUT4</td><td>SRC 4 (Counter Input 4)</td></tr>
+<tr><td>CTRINPUT5</td><td>SRC 5 (Counter Input 5)</td></tr>
+<tr><td>GATE1</td><td>GATE 1</td></tr>
+<tr><td>GATE2</td><td>GATE 2</td></tr>
+<tr><td>GATE3</td><td>GATE 3</td></tr>
+<tr><td>GATE4</td><td>GATE 4</td></tr>
+<tr><td>GATE5</td><td>GATE 5</td></tr>
+<tr><td>FREQ1</td><td>F1</td></tr>
+<tr><td>FREQ2</td><td>F2</td></tr>
+<tr><td>FREQ3</td><td>F3</td></tr>
+<tr><td>FREQ4</td><td>F4</td></tr>
+<tr><td>FREQ5</td><td>F5</td></tr>
+</table>
+
+<!-- TimeOfDay argument values =====================================-->
+<h3><a name="TimeOfDay">TimeOfDay argument values and 9513 Data Sheet Equivalent</a></h3>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="60%" style="margin-left:2.5em">
+<tr><td width="20%">CBDISABLED</td><td>TOD Disabled</td></tr>
+<tr><td>1</td><td>TOD Enabled / 5 Input</td></tr>
+<tr><td>2</td><td>TOD Enabled / 6 Input</td></tr>
+<tr><td>3</td><td>TOD Enabled / 10 Input</td></tr>
+</table>
+
+<p>No Arguments - For:</p>
+<ul>	
+	<li>&nbsp;0 (FOUT on): FOUT Gate</li>	
+	<li>&nbsp;0 (Data bus matches board): Data Bus Width</li>	
+	<li>&nbsp;1 (Disable Increment): Data Pointer Control</li>	
+	<li>&nbsp;1 (BCD Scaling): Scalar Control</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>The information provided here and in <a href="cbC9513Config.htm">cbC9513Config()</a> will help you understand how Universal Library syntax corresponds to the 9513 data sheet (9513A.pdf), but is not a substitute for the data sheet. You cannot program and use a 9513 without this data sheet.</li> 	
+</ul>
+
+</body>
+</html>

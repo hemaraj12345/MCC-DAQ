@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>AConvertPreTrigData()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>AConvertPreTrigData()</h1>
+
+<p>For products with pretrigger implemented in hardware (most products), this function converts the raw data collected by <a href="APreTrig.htm">APretrig()</a>. The APretrig() method can return either raw A/D data or converted data, depending on whether or not the ConvertData option was used. The raw data is not in the correct order as it is collected. After the data collection is completed, it must be rearranged into the correct order. This method also orders the data, starting with the first pretrigger data point and ending with the last post-trigger point.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbAConvertPreTrigData()">AConvertPreTrigData</a>(ByVal preTrigCount As Integer, ByVal totalCount As Integer, ByVal adData As Short(), ByVal chanTags As Short()) As <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function AConvertPretrigData(ByVal preTrigCount As Integer, ByVal totalCount As Integer, ByVal adData As System.UInt16(), ByVal chanTags As System.UInt16()) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> AConvertPreTrigData(int preTrigCount, int totalCount, short[] adData, short[] chanTags)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo AConvertPretrigData(int preTrigCount, int totalCount, ushort[] adData, ushort[] chanTags)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function AConvertPreTrigData(ByVal preTrigCount As Integer, ByVal totalCount As Integer, ByRef adData As Short, ByRef chanTags As Short) As <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+<br><br>
+
+<p class="code">Public Function AConvertPretrigData(ByVal preTrigCount As Integer, ByVal totalCount As Integer, ByRef adData As System.UInt16, ByRef chanTags As System.UInt16) As MccDaq.ErrorInfo</p>
+<br><br>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> AConvertPreTrigData(int preTrigCount, int totalCount, ref ushort adData, out ushort chanTags)</p>
+<br><br>
+
+<p class="code">public AConvertPretrigData(int preTrigCount, int totalCount, ref short adData, out short chanTags)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>preTrigCount</em></p>
+<p class="indent2">Number of pre-trigger samples (this value must match the value returned by the PretrigCount parameter in the APretrig() method).</p>
+
+<p class="indent1"><em>totalCount</em></p>
+<p class="indent2">Total number of samples that were collected.</p>
+
+<p class="indent1"><em>adData</em></p>
+<p class="indent2">Reference to data array (must match array name used in APretrig() method).</p>
+
+<p class="indent1"><em>chanTags</em></p>
+<p class="indent2">A pointer to the start of the channel tag array (if available). Returns NULL if using a 16-bit board or if channel tags are not available. Refer to the note regarding <a href="#16bit">16-bit A/D boards</a> below.
+
+</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>adData - converted data</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>When you collect data with APretrig() and you don't use the ConvertData option, you must use this method to convert the data after it is collected. There are cases where the ConvertData option is not allowed: for example, if you use the Background option with APretrig() on some devices, the ConvertData option is not allowed. In those cases this method should be used to convert the data after the data collection is complete.</li>	
+	<li>12-Bit A/D boards: On some 12-bit boards, each raw data point consists of a 12-bit A/D value with a 4-bit channel number. This method pulls each data point apart and puts the A/D value into the adData and the channel number into the chanTags array.</li>
+	<li class="none">Upon returning from AConvertPretrigData(), adData array contains only 12-bit A/D data.</li>
+
+	<li><a name="16bit">16-Bit A/D boards</a>: This method is for use with 16-bit A/D boards only insofar as ordering the data. No channel tags are returned.</li>
+	<li class="none">The name of the ADData array must match that used in <a href="AInScan.htm">AInScan()</a> or <a href="../Windows_Memory_Management_Functions_for_NET/WinBufToArray.htm">WinBufToArray()</a>.</li>
+</ul>
+
+<ul>
+	<li>VB .Net Programmers: After the data is collected with <a href="APreTrig.htm">APretrig()</a>, 
+ it must be copied to a BASIC array with <a href="../Windows_Memory_Management_Functions_for_NET/WinBufToArray.htm">WinBufToArray()</a>.</li>
+
+		<li class="none"><strong>Important</strong>: The entire array must be copied, which includes the extra 512 samples needed by APretrig(). Example code is provided here:</li>
+</ul>
+
+<p class="code3">SampleCount&amp; = 10000<br><br>
+Dim A_D_Data%(SampleCount&amp; + 512)<br>
+Dim Chan_Tags%(SampleCount&amp; + 512)</p>
+
+<p class="code3">APretrig%(LowChan, HighChan, PretrigCount&amp;, SampleCount&amp;...)</p>
+
+<p class="code3">WinBufToArray%(MemHandle%, A_D_Data%, SampleCount&amp; + 512)<br>
+AConvertPretrigData%(Pretrig_Count&amp;, SampleCount&amp;, A_D_Data%, Chan_Tags%)</p>
+
+</body>
+
+</html>

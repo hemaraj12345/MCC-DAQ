@@ -1,0 +1,119 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>APreTrig()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>APreTrig()</h1>
+
+<p>Waits for a trigger to occur and then returns a specified number of analog samples before and after the trigger occurred. If only 'polled gate' triggering is supported, the trigger input line (refer to the User's Guide for the hardware) must be at TTL low before this method is called, or a <a href="../../Misc/Error_Codes.htm#TRIGSTATE">TrigState</a> error will occur. The trigger occurs when the trigger condition is met. Refer to the <a href="../Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> 
+ method for more details.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+<!--  parameter values ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbAPreTrig()">APreTrig</a>(ByVal lowChan As Integer, ByVal highChan As Integer, ByRef pretrigCount As Integer, ByRef totalCount As Integer, ByRef rate As Integer, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal memHandle As IntPtr, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a  href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a  href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> APreTrig(int lowChan, int highChan, ref int pretrigCount, ref int totalCount,ref int rate, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a> range, IntPtr memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function APreTrig(ByVal lowChan As Integer, ByVal highChan As Integer, ByRef pretrigCount As Integer, ByRef totalCount As Integer, ByRef rate As Integer, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal memHandle As Integer, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a  href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> APreTrig(int lowChan, int highChan, ref int pretrigCount, ref int totalCount, ref int rate, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a> range, int memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>  options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>lowChan</em></p>
+<p class="indent2">First A/D channel of scan.</p>
+
+<p class="indent1"><em>highChan</em></p>
+<p class="indent2">Last A/D channel of scan.</p>
+
+<p class="indent2">lowChan/highChan: The maximum allowable channel depends on which type of A/D board is being used. When a board has both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured (such as 8 channels for DIFF inputs, and 16 channels for SE inputs).</p>
+
+<p class="indent1"><em>pretrigCount</em></p>
+<p class="indent2">Number of pre-trigger A/D samples to collect. Specifies the number of samples to collect before the trigger occurs.</p>
+
+<p class="indent2">For products using a hardware implementation of pretrigger (most products), pretrigCount must be less than the (totalCount &ndash; 512). For these devices, if the trigger occurs too early, fewer than the requested number of pre-trigger samples are collected, and a <a  href="../../Misc/Error_Codes.htm#TOOFEW">TOOFEW</a> error occurs. The pretrigCount is set to indicate how many samples were actually collected. The post trigger samples will still be collected.</p>
+
+<p class="indent2">For software implementations of pretrigger, pretrigCount must be less than totalCount. For these devices, triggers that occur before the requested number of pre-trigger samples are collected are ignored. See board-specific information.</p>
+
+<p class="indent1"><em>totalCount</em></p>
+<p class="indent2">Total number of A/D samples to collect. Specifies the total number of samples that will be collected and stored in the buffer.</p>
+
+<p class="indent2">For products using a hardware implementation of pretrigger (most products), totalCount must be greater than or equal to the pretrigCount + 512. If the trigger occurs too early, fewer than the requested number of samples will be collected, and a TooFew error will occur. The totalCount will be set to indicate how many samples were actually collected.</p>
+
+<p class="indent2">For software implementations of pretrigger, totalCount must be greater than pretrigCount. For these devices, triggers that occur before the requested number of pre-trigger samples are collected are ignored. See board-specific information.</p>
+
+<p class="indent2">totalCount must be evenly divisible by the number of channels being scanned. If it is not, this method will adjust the number (down) to the next valid value and return that value to the totalCount parameter.</p>
+
+<p class="indent2">pretrigCount must also be evenly divisible by the number of channels being scanned. If it is not, this function will adjust the number (up) to the next valid value and return that value to the pretrigCount parameter.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Sample rate in scans per second.</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">A/D Range code. If the selected A/D board does not have a programmable gain feature, this parameter is ignored. Otherwise, set to any range that is supported by the selected A/D board. Refer to board  specific information for a list of the supported A/D ranges of each board.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for Windows buffer to store data. This buffer must have been previously allocated with the <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc.htm">WinBufAlloc()</a> method.</p>
+
+<p class="indent2">For hardware trigger types, the buffer referenced by memHandle must be big enough to hold at least totalCount + 512 integers.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Refer to the constants in the <a href="#options">options Parameter Values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>pretrigCount &ndash; number of pre-trigger samples.</li>	
+	<li>totalCount &ndash; total number of samples collected.</li>	
+	<li>rate &ndash; actual sampling rate.</li>	
+	<li>memHandle &ndash; collected A/D data returned via the Windows buffer.</li>
+</ul>
+
+<!-- options parameter values ==========================================================-->
+<h3><a name="options" href="javascript:void(0)" onclick="scanoptionsPopup()">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (variable = MccDaq.ScanOptions.DtConnect, variable = MccDaq.ScanOptions.ExtMemory, etc.).</p>
+
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="20%">Background</td><td>If the Background option is not used, the APretrig() method will not return to your program until all of the requested data has been collected and returned to the buffer. When the Background option is used, control returns immediately to the next line in your program, and the data collection from the A/D into the buffer will continue in the background. Use <a href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> with AiFunction to check on the status of the background operation. Alternatively, some boards support <a href="../Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a> for event notification of changes in status of BACKGROUND scans. Use <a  href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with AiFunction to terminate the background process before it has completed. <br><br>Call StopBackground() after normal termination of all  background methods to clear variables and flags.<br><br> For hardware trigger types, you cannot use the ConvertData option in combination with the Background option for this method. To correctly order and parse the data, use <a href="AConvertData.htm">AConvertPretrigData()</a> after the function completes.</td></tr>
+
+<tr><td>ConvertData</td><td>For hardware trigger types, the data is collected into a &quot;circular&quot; buffer. The ConvertData option is used to align data within the buffer when the data acquisition is complete. This option is ignored for all 16-bit devices, and for 12-bit devices that store the data without an offset (refer to <a href="AInScan.htm">AInScan()</a>). Note that you can also call <a href="AConvertPreTrigData.htm">AConvertPretrigData()</a> to align data within the buffer when the data acquisition is complete.<br><br>>Use of ConvertData is recommended unless one of the following two conditions exist: 1) On some devices, ConvertData may not be specified if you are using the Background option and DMA transfers. In this case, if data conversion is required, use <a href="AConvertData.htm">AConvertData()</a> to re-align the data. 2) Some 12-bit boards store the data as a 12-bit A/D value and a 4-bit channel number. Using ConvertData will strip out the channel number from the data. If you prefer to store the channel number as well as the data, call AConvertData() to retrieve the data and the channel number from the buffer after the data acquisition to the buffer is complete.<br><br>The ConvertData option is not required for software triggered types. </td></tr>
+
+<tr><td>ExtClock</td><td>This option is available only for boards that have separate inputs for external pacer and external trigger. See your hardware manual or refer to the board-specific information in the <em>UL Users Guide</em>.</td></tr>
+
+<tr><td>ExtMemory</td><td>Causes this method to send the data to a connected memory board via the DT-Connect interface rather than returning the data to the buffer. If you use this option to send the data to a MEGA-FIFO memory board, then you must use <a href="../Memory_Board_Functions_for_NET/MemReadPretrig.htm">MemReadPretrig()</a> to later read the pre-trigger data from the memory board. If you use <a href="../Memory_Board_Functions_for_NET/MemRead.htm">MemRead()</a>, the data will NOT be in the correct order.<br><br>Every time this option is used, it overwrites any data  already stored in the memory board. All data should be read from the board (with <a href="../Memory_Board_Functions_for_NET/MemReadPretrig.htm">MemReadPretrig()</a>) before collecting any new data. When this option is used, the memHandle parameter is ignored. The MEGA-FIFO memory must be fully populated in order to use the APretrig() method with the ExtMemory option.</td></tr>
+
+<tr><td>DTConnect</td><td>When the DtConnect option is used with this method the data from ALL A/D conversions is sent out the DT-Connect interface. While this method is waiting for a trigger to occur, it will send data out the DT-Connect interface continuously. If you have a Measurement Computing memory board plugged into the DT-Connect interface, then you should use the ExtMemory option rather than this option.</td></tr>
+</table>
+
+<!-- important ==========================================================-->
+<h3>Important!</h3>
+<p>For hardware trigger types, the buffer referenced by memHandle must be big enough to hold at least totalCount + 512 integers.</p>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Python examples sorted by function call</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Python examples sorted by function call</h1>
+
+<h2>User-interface-based example programs</h2>
+
+<!--(Table)=========================================================-->
+
+<table class="bordered" width="100%" align="center">
+<tr><td width="25%"><strong>Python function name</strong></td><td width="20%"><strong>Program name</strong></td><td><strong>Special features/notes</strong></td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_in.htm">a_in()</a><br><br><a href="../Function_Reference/AI-python/a_in_32.htm">a_in_32()</a></td>
+<td>ULAI01<br>ULGT01</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td>
+<td>ULAI02<br>ULAI03<br>ULAI06<br>ULAI10<br>ULAI12<br>ULAI13<br>ULAI14<br>ULAI15<br>ULAIO01</td><td><ul class="table"><li>FOREGROUND mode</li><li>BACKGROUND mode with manual data conversion</li><li>CONTINUOUS BACKGROUND mode</li><li>EXTCLOCK mode</li><li>SCALEDATA mode (ULAI15)</li><li>Various sampling mode options</li></ul></td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_load_queue.htm">a_load_queue()</a></td>
+<td>ULAI10</td><td>&nbsp;</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/AI-python/a_out.htm">a_out()</a></td>
+<td>ULAO01</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a></td>
+<td>ULAO02<br>ULAO04<br>ULAIO01</td><td><ul class="table"><li>concurrent a_in_scan() and a_out_scan()</li><li>SCALEDATA mode (ULAO04)</li></ul></td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_pretrig.htm">a_pretrig()</a></td>
+<td>ULAI08</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_trig.htm">a_trig()</a></td>
+<td>ULAI07</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/c_config_scan.htm">c_config_scan()</a></td>
+<td>CInScan02<br>CInScan03</td><td>Demonstrates how to scan a counter input channel in decrement mode, and then write the data to an array.<br>Board 0 must support counter scans. For CInScan03, board 0 must support counter scans in encoder mode.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a><br><br><a href="../Function_Reference/Ctr-python/c_in_64.htm">c_in_64()</a></td>
+<td>ULCT07</td><td>Board 0 must have an event counter.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/c_in_scan.htm">c_in_scan</a></td>
+<td>CInScan01<br>CInScan02<br>CInScan03</td><td>Demonstrates how to scan a range of counter channels and then write the data to an array.<br>The board must support counter scans.<br>For CInScan03, board 0 must support counter scans in encoder mode.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()</a><br><br><a href="../Function_Reference/Ctr-python/c_load_64.htm">c_load_64()</a></td>
+<td>ULCT07</td><td>Board 0 must have an event counter.</td></tr>
+
+<tr><td><a href="../Function_Reference/DevDiscovery-python/create_daq_device.htm">create_daq_device()</a></td>
+<td>DaqDevDiscovery01<br>DaqDevDiscovery02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a></td>
+<td>DaqInScan01<br>DaqInScan02<br>DaqInScan03<br>DaqSetTrigger01</td><td>Demonstrates how to synchronously scan analog, counter, and thermocouple input channels, and digital input ports. Board 0 must support synchronous output.</td></tr>
+
+<tr><td><a href="../Function_Reference/SyncIO-python/daq_out_scan.htm">daq_out_scan()</a></td>
+<td>DaqOutScan01</td><td>Demonstrates how to synchronously write to an analog output channel and digital output port in the background. Board 0 must support synchronous output.</td></tr>
+
+<tr><td><a href="../Function_Reference/SyncIO-python/daq_set_setpoints.htm">daq_set_setpoints()</a></td><td>DaqSetSetpoints01</td><td>Demonstrates how to configure and use setpoints, including how to add the setpoint status to the scan list and perform asynchronous reads of the setpoint status.<br><br>
+Board 0 must support daq_in_scan().</td></tr>
+
+<tr><td><a href="../Function_Reference/SyncIO-python/daq_set_trigger.htm">daq_set_trigger()</a></td>
+<td>DaqSetTrigger01</td><td>Demonstrates how to set up start and stop trigger events. Board 0 must support synchronous output.</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a></td>
+<td>ULDI02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></td>
+<td>ULDO02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a></td>
+<td>ULDI06</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></td>
+<td>ULDI01<br>ULDI02<br>ULDI03<br>ULDO01<br>ULDO02</td>
+<td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_in_scan.htm">d_in_scan()</a></td>
+<td>ULDI03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_out.htm">d_out()</a></td>
+<td>ULDO01<br>ULDO02</td><td>
+&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_out_scan.htm">d_out_scan()</a></td>
+<td>None</td><td>No example programs at this time</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></td>
+<td>ULFL01</td><td>Flashes the onboard LED for visual identification. Board 0 must have an external LED.</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/from_eng_units.htm">from_eng_units()</a></td>
+<td>ULAO01<br>ULAI07<br>ULAI14<br></td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/get_board_name.htm">get_board_name()</a></td>
+<td>ULGT03<br>ULGT04</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Config-python/get_config.htm">get_config()</a></td>
+<td>ULGT03<br>ULGT04<br>ULTI01<br>ULTI02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/DevDiscovery-python/get_daq_device_inventory.htm">get_daq_device_inventory()</a></td>
+<td>DaqDevDiscovery01</td><td>Discovers DAQ devices and assigns board numbers to the detected devices.</td></tr>
+
+<tr><td><a href="../Function_Reference/DevDiscovery-python/get_net_device_descriptor.htm">get_net_device_descriptor()</a></td>
+<td>DaqDevDiscovery02</td><td>Discovers network DAQ devices and assigns board numbers to the detected devices.</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/get_status.htm">get_status()</a></td>
+<td>ULAI03<br>ULAI06<br>ULAIO01<br>ULDI03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/get_tc_values.htm">get_tc_values()</a></td>
+<td>DaqInScan03</td><td>Demonstrates how to retrieve analog, thermocouple, and digital data from a synchronous scan operation.<br>Board 0 must support synchronous input.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/pulse_out_start.htm">pulse_out_start()</a><br><a href="../Function_Reference/Ctr-python/pulse_out_stop.htm">pulse_out_stop()</a></td>
+<td>PulseOutStart01</td><td>Demonstrates how to start and stop a timer square wave output. Board 0 must have a timer output.<br><br>You enter a frequency and a duty cycle within the timer range.</td></tr>
+
+<tr><td><a href="../Function_Reference/DevDiscovery-python/release_daq_device.htm">release_daq_device()</a></td>
+<td>DaqDevDiscovery01<br>DaqDevDiscovery02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Win-mem-mgmt-python/scaled_win_array_to_buf.htm">scaled_win_array_to_buf()</a></td><td>None</td><td>No example programs at this time.</td></tr>
+
+<tr><td><a href="../Function_Reference/Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/scaled_win_buf_to_array.htm">scaled_win_buf_to_array()</a></td>
+<td>ULAI15</td><td>Demonstrates how to store scaled data in an array.</td></tr>
+
+<tr><td><a href="../Function_Reference/Config-python/set_trigger.htm">set_trigger()</a></td>
+<td>ULAI14</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/stop_background.htm">stop_background()</a>
+</td><td>ULAI03<br>ULAI06<br>ULAIO01<br>ULDI03</td><td>concurrent a_in_scan() and a_out_scan()</td></tr>
+
+<tr><td><a href="../Function_Reference/TempIn-python/t_in.htm">t_in()</a></td>
+<td>ULTI01</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a></td>
+<td>ULTI02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/timer_out_start.htm">timer_out_start()</a><br><br><a href="../Function_Reference/Ctr-python/timer_out_stop.htm">timer_out_stop()</a></td>
+<td>TimerOutStart01</td><td>Demonstrates how to start and stop a timer square wave output. Board 0 must have a timer output.<br><br>You enter a frequency within the timer's range.</td></tr>
+
+<tr><td><a href="../Function_Reference/Misc-python/to_eng_units.htm">to_eng_units()</a>><br><br><a href="../Function_Reference/Misc-python/to_eng_units_32.htm">to_eng_units_32()</a></td>
+<td>ULAI01<br>ULAI07</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/v_in.htm">v_in()</a><br><br><a href="../Function_Reference/AI-python/v_in_32.htm">v_in_32()</a></td>
+<td>VIn01</td><td>Demonstrates how to read an A/D input channel.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/AI-python/v_out.htm">v_out()</a></td>
+<td>VOut01</td><td>Demonstrates how to write to a D/A output channel.</td></tr>
+
+<tr><td>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a><br><br>
+<a href="../Function_Reference/Win-mem-mgmt-python/win_buf_free.htm">win_buf_free()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array.htm">win_buf_to_array()</a><br><br><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a></td>
+<td>ULAI02<br>ULAI03<br>ULAI06<br>ULAI08<br>ULAI10<br>ULAI12<br>ULAI13<br>ULAI14<br>ULAI15<br>ULAIO01<br>ULAO02<br>ULDI03</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Win-mem-mgmt-python/win_array_to_buf.htm">win_array_to_buf()</a></td><td>ULAIO01<br>ULAO02</td><td>&nbsp;</td></tr>
+
+<tr><td><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a></td><td>CInScan01<br>CInScan02</td><td>Demonstrates how to allocate a Windows global memory buffer for use with 32-bit scan functions. </td></tr>
+
+<tr><td><a href="../Function_Reference/Win-mem-mgmt-python/win_buf_to_array_32.htm">win_buf_to_array_32()</a></td><td>CInScan01<br>CInScan02</td><td>Demonstrates how to copy 32-bit data from a Windows memory buffer into an array.</td></tr>
+
+</table>
+
+<!-- Console programs ====================================================================================-->
+<h2>Console-based example programs</h2>
+
+<table class="bordered" width="100%" align="center">
+<tr><td width="25%"><strong>Python function name</strong></td><td width="20%"><strong>Program name</strong></td><td><strong>Special features/notes</strong></td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_in.htm">a_in()</a></td><td>a_in.py</td>
+<td>Returns a single analog input value in counts and converts the data to voltage.</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/v_out.htm">a_in()</a></td><td>usb_2408_2416.py</td>
+<td>Sets up and configures device-specific properties to perform analog input operations on the USB-2408 and USB-2416 devices.</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/v_out.htm">v_out()</a></td><td>v_out.py</td>
+<td>Outputs a single analog output voltage value.</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td><td>a_in_scan_foreground.py</td>
+<td>Runs an analog input scan in the foreground at a slow rate and shows the last 10 samples per channel in the buffer on the console.</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td><td>a_in_scan_background.py</td>
+<td>Runs an analog input scan in the background at a slow rate and shows some of the samples in the buffer on the console.</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a></td><td>a_in_scan_file.py</td>
+<td>Runs an analog input scan using a circular buffer and writes the data to a file.</td></tr>
+
+
+<tr><td><a href="../Function_Reference/AI-python/a_out_scan.htm">a_out_scan()</a></td><td>a_out_scan.py</td>
+<td>Performs an analog output scan; a slow sine wave from two analog output channels is demonstrated.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/c_in.htm">c_in()</a></td><td>c_in.py</td>
+<td>Reads events from a counter.</td></tr>
+
+<tr><td><a href="../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a></td><td>daq_in_scan_USB-1800.py</td>
+<td>Sets up and configures device-specific properties to perform a DaqInScan operation on the USB-1808 and USB-1808X devices</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a><br><a href="../Function_Reference/DIO-python/d_in.htm">d_in()</a></td><td>digital_in.py</td>
+<td>Acquires data from a single digital bit as well as from a digital input port.</td></tr>
+
+<tr><td><a href="../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a><br><a href="../Function_Reference/DIO-python/d_out.htm">d_out()</a></td><td>digital_out.py</td>
+<td>Updates a single digital bit as well as a digital output port.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/pulse_out_start.htm">pulse_out_start()</a></td>
+<td>pulse_out.py</td><td>Performs a pulse output operation.</td></tr>
+
+<tr><td><a href="../Function_Reference/Ctr-python/timer_out_start.htm">timer_out_start()</a></td><td>timer_out.py</td>
+<td>Performs a timer output operation.</td></tr>
+
+<tr><td><a href="../Function_Reference/TempIn-python/t_in.htm">t_in()</a></td><td>thermocouple.py</td><td>Sets up and configures device-specific properties for our thermocouple products and read analog input data as temperature.</td></tr>
+
+<tr><td><a href="../Function_Reference/AI-python/v_in.htm">v_in()<br>v_in_32()</a></td><td>v_in.py</td>
+<td>Returns a single analog input value in voltage.</td></tr>
+</table>
+
+</body>
+</html>

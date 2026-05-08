@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbGetBoardName()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbGetBoardName()</h1>
+
+<p>Returns the board name of a specified board, or iterates through a list of all supported boards.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbGetBoardName(int BoardNum, char *BoardName)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbGetBoardName(ByVal BoardNum&amp;, ByVal BoardName$) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. In this case, BoardNum may be 0 to 99. It can also refer to the list of supported boards by using GETFIRST, or GETNEXT.</p>
+
+<p class="indent1"><em>BoardName</em></p>
+<p class="indent2">A null-terminated string variable that the board name will be returned to. This string variable must be pre-allocated to be at least as large as BOARDNAMELEN. This size is guaranteed to be large enough to hold the longest board name string. Refer also to the board type codes in the &quot;<a href="../../Misc/DeviceID.htm">Measurement Computing Device IDs</a>&quot; section.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>BoardName &ndash; return string containing the board name.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<p>There are ways of using this function:</p>
+
+<ul>	
+	<li>Pass a board number as the BoardNum argument. The return string describes the type of the installed board.</li>
+	
+	<li>Set BoardNum to GETFIRST or GETNEXT to get a list of all board types that are supported by the library. Set BoardNum to GETFIRST to get the first board type in the list of supported boards. Subsequent calls with Board=GETNEXT returns each of the other board types supported by the library. When you reach the end of the list, BoardName is set to an empty string. Refer to the <strong>ulgt04</strong> example program for more details.</li>
+</ul>
+
+</body>
+</html>

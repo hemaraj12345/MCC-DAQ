@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DConfigPort()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DConfigPort()</h1>
+
+<p>Configures a digital port as input or output.</p>
+<p>This method is for use with ports that may be programmed as input or output, such as those on the 82C55 chips and 8536 chips. Refer to the board's hardware <em>User Guide</em> for details of chip operation.</p>
+<p>Refer to the <a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input / Output Hardware</a> topic for additional details on using the UL digital I/O methods.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDConfigPort()">DConfigPort</a>(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal direction As <a href="javascript:void(0)" onclick="digitalportdirectionPopup()">MccDaq.DigitalPortDirection</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DConfigPort(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, <a href="javascript:void(0)" onclick="digitalportdirectionPopup()">MccDaq.DigitalPortDirection</a> direction)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalporttypePopup()"><em>portType</em></a></p>
+<p class="indent2">The specified port must be configurable. For most boards, AuxPort is not configurable; check the board-specific information in the <em>Universal Library User's Guide</em> for details.</p>
+
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalportdirectionPopup()"><em>direction</em></a></p>
+
+<p class="indent2">MccDaq.DigitalPortDirection.DigitalOut or MccDaq.DigitalPortDirection.DigitalIn configures the entire eight-bit or four-bit port for output or input, respectively.</p>
+
+<!-- Returns ========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Note</h2>
+
+<ul>	
+	<li>When used on ports within an 8255 chip, this method will reset all ports on that chip configured for output to a zero state. This means that if you set an output value on FirstPortA and then change the configuration on FirstPortB from Output to Input, the output value at FirstPortA will be all zeros. You can, however, set the configuration on SecondPortx without affecting the value at FirstPortA. For this reason, this method is usually called at the beginning of the program for each port requiring configuration.</li>
+</ul>
+
+</body>
+</html>

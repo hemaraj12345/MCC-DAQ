@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Counter Hardware</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Counter Hardware</h1>
+
+<!-- VB signed integers ==========================================================-->
+<h2><a name="signedintegers">Visual Basic signed integers</a></h2>
+
+<p>When reading or writing ports that are 16 or more bits wide, be aware of the following issue using signed integers, which is required when using Visual Basic: </p>
+
+<p>On some devices, such as the CIO-CTR10 count register or AUXPORT digital ports, the ports are 16-bits wide or more. When accessing the data at these ports, the digital values are arranged as a single 16-bit word or a 32-bit double word.<br><br>When using signed integers, values above 0111 1111 1111 1111 (32,767 decimal) can be confusing. The next increment, 1000 0000 0000  0000 has a decimal value of &ndash;32,768. When using signed integers, this is the value that is returned from a 16-bit counter at half of maximum count. The value for full count (just before the counter turns over) is &ndash;1. Keep this in mind if you are using Visual Basic, since Visual Basic does not supply unsigned integers (values from 0 to 65,535) or unsigned longs (values from 0 to 4,294,967,295). Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for  information on 16-bit values using unsigned integers.</p>
+
+<p>The Universal Library provides functions for initialization and configuration of counter chips, and can configure a counter for any of the counter operations.</p>
+
+<p>However, counter configuration does not include counter-use, such as event counting and pulse width. Counter-use is accomplished by programs which use the counter functions. The Universal Library provides the <a HREF="../../Function_Reference/Counter_Functions/cbCFreqIn.htm">cbCFreqIn()</a> function for counter use, while the Universal Library for .NET provides the <a href="../../Function_Reference/Counter_Functions_for_NET/CFreqIn.htm">CFreqIn()</a> method. Other functions and methods may be added for counter use to later revisions.</p>
+
+<!-- Chip data sheets ==========================================================-->
+<h2>Counter chip data sheets</h2>
+
+<p>To use a counter for any but the simplest counting function, you must read, understand and employ the information contained in the chip manufacturer's data sheet. Technical support of the Universal Library does not include providing, interpreting or explaining the counter chip data sheet.</p>
+
+<p>To fully understand and maximize the performance of counter/timer hardware and the related function calls, review the following related data sheet(s):</p>
+
+<table class="bordered" width="70%" align="center">
+<tr><td width="15%"><strong>Chip name</strong></td><td><strong>Data sheet location</strong></td></tr>
+<tr><td>82C54</td>
+
+<td>82C54.pdf is installed to the <em>Documents</em> subdirectory where the UL is installed (<span class="code">C:/Program files/Measurement Computing/DAQ</span> by default).</td></tr>
+
+<tr><td>AM9513</td><td>9513A.pdf is installed to the <em>Documents</em> subdirectory where the UL is installed</td></tr>
+
+<tr><td>Z8536</td><td>Z8536.pdf is included with each product designed with this chip, and is available on our website.</td></tr>
+
+<tr><td>LS7266</td><td>ls7266r1.pdf is installed to the <em>Documents</em> subdirectory where the UL is installed.</td></tr>
+</table>
+
+<!-- Chip variables ==========================================================-->
+<h2>Counter chip variables</h2>
+
+<p>Universal Library counter initialization and configuration functions include names for bit patterns, such as ALEGATE, which stands for Active Low Enabled Gate N. In any case where Universal Library has a name for a bit  pattern, it is allowed to substitute the bit pattern as a numeric. This will work, but your programs will be harder to read and debug.</p>
+
+</body>
+</html>

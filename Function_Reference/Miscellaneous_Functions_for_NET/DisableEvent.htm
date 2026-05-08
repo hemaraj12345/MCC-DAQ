@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DisableEvent()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>DisableEvent()</h1>
+<p>Disables one or more event conditions, and disconnects their user-defined handlers.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDisableEvent()">DisableEvent</a>(ByVal eventType As <a href="javascript:void(0)" onclick="eventtypePopup()">MccDaq.EventType</a> As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo DisableEvent(MccDaq.EventType eventType)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>eventType</em></p>
+<p class="indent2">Specifies one or more event conditions that will be disabled. More than one event type can be specified by bitwise OR'ing the event types. Note that specifying an event that has not been enabled is benign and will not cause any errors. Refer to <a href="EnableEvent.htm">EnableEvent()</a> for a list of valid Event Types.</p>
+<p class="indent2">To disable all events in a single call, use AllEventTypes.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>For most event types, this method cannot be called while any background operations (<a  href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, or <a href="../Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>) are active. Perform a <a href="StopBackground.htm">StopBackground()</a> before calling DisableEvent(). However, for OnExternalInterrupt events, you can call DisableEvent() while the board is actively generating events.</li>
+</ul>
+
+<h2>Important</h2>
+<p>In order to understand the methods, you must read the board-specific information contained in the <em>Universal Library User's Guide</em>. Review and run the example programs before attempting any programming of your own. Following this advice will save you hours of frustration, and possibly time wasted holding for technical support.</p>
+
+<p>This note, which appears elsewhere, is especially applicable to this method. Now is the time to read the board-specific information for your board (see the <em>Universal Library User's Guide</em>). We suggest that you make a copy of that page to refer to as you read this manual and examine the example programs.</p>
+
+</body>
+</html>

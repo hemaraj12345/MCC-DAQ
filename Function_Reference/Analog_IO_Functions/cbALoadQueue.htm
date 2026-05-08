@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+
+
+<head>
+
+<title>cbALoadQueue()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbALoadQueue()</h1>
+
+<p>Loads the A/D board's channel/gain queue. This function only works with A/D boards that have channel/gain queue hardware.</p>
+
+<p>Some products do not support channel/gain queue, and some that do support it are limited on the order of elements, number of elements, and gain values that can be included, etc. Refer to the device-specific information in the <em>Universal Library User's Guide</em> to find details for your particular product.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbALoadQueue(int BoardNum, short ChanArray[], short GainArray[], int Count)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbALoadQueue(ByVal BoardNum&amp;, ChanArray%, GainArray%, ByVal Count&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have an A/D and a channel/gain queue.</p>
+
+<p class="indent1"><em>ChanArray</em></p>
+<p class="indent2">Array containing channel values. This array should contain all of the channels that will be loaded into the channel gain queue.</p>
+
+<p class="indent1"><em>GainArray</em></p>
+<p class="indent2">Array containing A/D range values. This array should contain each of the A/D ranges that will be loaded into the channel gain queue.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Number of elements in ChanArray and GainArray or 0 to disable channel/gain queue. Specifies the total number of channel/gain pairs that will be loaded into the queue. ChanArray and GainArray should contain at least Count elements. Set Count = 0 to disable the board's channel/gain queue. The maximum value is specific to the queue size of the A/D boards channel gain queue.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+</ul>
+
+<!-- Notes ===========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Normally the <a href="cbAInScan.htm">cbAInScan()</a> function scans a fixed range of channels (from LowChan to HighChan) at a fixed A/D range. If you load the channel gain queue with this function then all subsequent calls to <a href="cbAInScan.htm">cbAInScan()</a> will cycle through the channel/range pairs that you have loaded into the queue.</li>
+</ul>
+
+</body>
+</html>
+

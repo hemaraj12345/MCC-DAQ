@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PCM-DAS08</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>PCM-DAS08</h1>
+
+<p>The PCM-DAS08 supports the following UL and UL for .NET features.</p>
+
+<h2>Analog Input</h2>
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan(),</a> <a href="../../Function_Reference\Analog_IO_Functions\cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, SINGLEIO, NOTODINTS, EXTTRIGGER, NOCALIBRATEDATA</p>
+
+<p class="indent1">For information on real time software calibration, refer to the note listed in the function <a href="../../Function_Reference/Analog_IO_Functions/cbACalibrateData.htm">cbACalibrateData()</a>/<a  href="../../Function_Reference/Analog_IO_Functions_for_NET/ACalibrateData.htm">ACalibrateData()</a>.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">7</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">25000 max. For other restrictions, refer to the <em>PCM-DAS08 User's Manual</em> and the <em>Maximizing sampling rates</em> discussion below.)</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">This board does not have programmable gain, so the Range argument to analog input functions is ignored.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 7</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 2</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware Considerations</h2>
+
+<h5>Pacing analog input</h5>
+<p>Internal or external clock</p>
+
+<h5>Maximizing sampling rates</h5>
+<p>When paced by the  onboard clock, the rate is set by an onboard oscillator running at 25 kilohertz (kHz). The oscillator output may be divided by 2, 4 or 8, resulting in rates of 12.5 kHz, 6.25 kHz, or 3.13 kHz. When pacing a single channel from the onboard clock, these are the four choices of rate available. When a rate is requested within the range of 3000 to 25000, the library selects the closest of the four available rates.</p>
+
+<p>Scanning more than one channel has the effect of dividing the rate requested among the number of channels requested. Therefore, the maximum rate when scanning eight channels is 3130 (25000 divided by eight channels).</p>
+
+</body>
+
+</html>

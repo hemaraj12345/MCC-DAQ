@@ -1,0 +1,1812 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>Error Codes</title>
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+<style type="text/css">
+/* styles for error code table */
+td.errnum{border-bottom-color:white;border-right-color:white;width:5%;}	
+td.errname{border-bottom-color:white;border-right-color:white;width:40%;}
+td.errmess{border-bottom-color:white;}	
+td.nort{/* no border on right side */border-right-color:white;}	
+td.errdesc{width:40%;}	
+</style>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Error Codes</h1>
+
+<p>Error codes that are returned when running Universal Library or Universal Library for .NET are listed below. Universal Library .NET errors can be referenced from the <a href="../Function_Reference/Error_Handling_Functions_for_NET/GetErrMsg.htm">MccDaq.ErrorInfo.Message</a> 
+ property.</p>
+
+<p>Each entry in the list has four parts:</p>
+<ul>
+	<li>Error code number</li>
+	<li>Symbolic name</li>
+	<li>Error message</li>
+	<li>Explanation of the error</li>
+</ul> 
+<p>Both the Universal Library function and its Universal Library .NET equivalent method are referred to when appropriate. Error code and error messages are identical for both programming libraries. The only difference in the error names used by each library is the case the Universal Library error names are all uppercase (for example <em>NOERRORS</em>), while the Universal Library for .NET error names are mixed case (for example <em>NoErrors</em>).</p>
+
+<table class="bordered" width="100%">
+<tr>
+<td class="errnum">0</td><td class="errname"><strong><a name="NOERRORS error">NOERRORS</a></strong></td>
+<td class="errmess">No error has occurred</td></tr>
+<tr><td class="nort">&nbsp;</td><td class="errdesc" colspan="2">The function executed successfully.</td></tr>
+
+<tr>
+<td class="errnum">1</td><td class="errname"><strong><a name="BADBOARD errro">BADBOARD</a></strong></td>
+<td class="errmess">Invalid board number</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The BoardNum argument that was specified does not match any of the boards that are listed in the configuration file. Run the configuration program to check which board numbers are configured.</td>
+</tr>
+
+<tr>
+<td class="errnum">2</td><td class="errname"><strong><a name="DEADDIGITALDEV error">DEADDIGITALDEV</a></strong></td>
+<td class="errmess">Digital device is not responding.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The digital device on the specified board is not responding. Either the board was installed incorrectly or the board is defective. Run the configuration program and make sure that the correct board was installed.</td>
+</tr>
+
+<tr>
+<td class="errnum">3</td><td class="errname"><strong><a name="DEADCOUNTERDEV error">DEADCOUNTERDEV</a></strong></td>
+<td class="errmess">Counter device is not responding.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The counter device on the specified board is not responding. Either the board was installed incorrectly or the board is defective. Run the configuration program and make sure that the correct board was installed.</td>
+</tr>
+
+<tr>
+<td class="errnum">4</td><td class="errname"><strong><a name="DEADDADEV error">DEADDADEV</a></strong></td>
+<td class="errmess">D/A is not responding.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The D/A device on the specified board is not responding. Either the board was installed incorrectly or the board is defective. Run the configuration program and make sure that the correct board was installed.</td>
+</tr>
+
+<tr>
+<td class="errnum">5</td><td class="errname"><strong><a name="DEADADDEV">DEADADDEV</a></strong></td>
+<td class="errmess">A/D is not responding.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The A/D device on the specified board is not responding. Either the board was installed incorrectly or the board is defective. Run the configuration program and make sure that the correct boards was installed.</td>
+</tr>
+
+<tr>
+<td class="errnum">6</td><td class="errname"><strong><a name="NOTDIGITALCONF">NOTDIGITALCONF</a></strong></td>
+<td class="errmess">Selected board does not have digital I/O.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A digital I/O function or method was called with a board number that referred to a board that does not support digital I/O. Run the configuration program to see which type of board that board number refers to.</td>
+</tr>
+
+<tr>
+<td class="errnum">7</td><td class="errname"><strong><a name="NOTCOUNTERCONF">NOTCOUNTERCONF</a></strong></td>
+<td class="errmess">Selected board does not have a counter.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A counter function or method was called with a board number that referred to a board that does not have a counter. Run the configuration program to see which type of board that board number refers to.</td>
+</tr>
+
+<tr>
+<td class="errnum">8</td><td class="errname"><strong><a name="NOTDACONF">NOTDACONF</a></strong></td>
+<td class="errmess">Selected board does not have a D/A.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An analog output function or method was called with a board number that referred to a board that does not have an analog output (D/A). Run the configuration program to see which type of board the board number refers to.</td>
+</tr>
+
+<tr>
+<td class="errnum">9</td><td class="errname"><strong><a name="NOTADCONF">NOTADCONF</a></strong></td>
+<td class="errmess">Selected board does not have an A/D.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An analog input function or method was called with a board number that referred to a board that does not have an analog input (A/D). Run the configuration program to see which type of board that board number refers to.</td>
+</tr>
+
+<tr>
+<td class="errnum">10</td><td class="errname"><strong><a name="NOTMUXCONF">NOTMUXCONF</a></strong></td>
+<td class="errmess">Selected board does not have thermocouple inputs.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A thermocouple input function or method was called with a board number that does not support thermocouple inputs, or is not connected to an EXP board. Run the configuration program to view/change the board configuration.</td>
+</tr>
+
+<tr>
+<td class="errnum">11</td><td class="errname"><strong><a name="BADPORTNUM">BADPORTNUM</a></strong></td>
+<td class="errmess">Invalid digital port number.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Port number that was specified for a digital I/O function does not exist on the specified board.</td>
+</tr>
+
+<tr>
+<td class="errnum">12</td><td class="errname"><strong><a name="BADCOUNTERDEVNUM">BADCOUNTERDEVNUM</a></strong></td>
+<td class="errmess">Invalid counter device.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Counter Number that was specified for a counter function does not exist on the board that was specified.</td>
+</tr>
+
+<tr>
+<td class="errnum">13</td><td class="errname"><strong><a name="BADDADEVNUM">BADDADEVNUM</a></strong></td>
+<td class="errmess">Invalid D/A device.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The D/A channel that was specified for an analog output function does not exist on the board that was specified.</td>
+</tr>
+
+<tr>
+<td class="errnum">14</td><td class="errname"><strong><a name="BADSAMPLEMODE">BADSAMPLEMODE</a></strong></td>
+<td class="errmess">Invalid sample mode.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A sample mode that is not supported on this board (SINGLEIO, DMAIO or BLOCKIO) was specified in the Options argument. Try running the function without setting any of the Sample Mode options.</td>
+</tr>
+
+<tr>
+<td class="errnum">15</td><td class="errname"><strong><a name="BADINT">BADINT</a></strong></td>
+<td class="errmess">Board configured for invalid interrupt level.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">No interrupt was selected in InstaCal and one is required, or the board is set for &quot;compatible mode&quot; and the interrupt level selected is not supported in this mode. Interrupts above 7 are not valid in compatible mode. Either change the switch setting on the board to &quot;enhanced mode&quot;, or change the interrupt level with the configuration program to something less than 8.</td>
+</tr>
+
+<tr>
+<td class="errnum">16</td><td class="errname"><strong><a name="BADADCHAN">BADADCHAN</a></strong></td>
+<td class="errmess">Invalid A/D channel number.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid channel argument was passed to an analog input function or method. The range of valid channel numbers depends on which A/D board you are using - refer to the board manual. For some boards it also depends on how the board is configured (with a switch). For those boards run the configuration program and check how many channels the board is configured for.</td>
+</tr>
+
+<tr>
+<td class="errnum">17</td><td class="errname"><strong><a name="BADCOUNT">BADCOUNT</a></strong></td>
+<td class="errmess">Invalid count.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid Count argument was specified to a function or method. If this error occurs during cbAInScan()/AInScan(), increasing the Count should correct the problem. For boards using DMAIO, adjust the data buffer and Count above (HighChan-LowChan+1)*Rate/100 for CONTINUOUS mode scans. However, those boards using BLOCKIO, require a user buffer and Count large enough to hold at least one half FIFO worth of samples (typically, 512 samples) for CONTINUOUS mode scans.</td>
+</tr>
+
+<tr>
+<td class="errnum">18</td><td class="errname"><strong><a name="BADCNTRCONFIG">BADCNTRCONFIG</a></strong></td>
+<td class="errmess">Invalid counter configuration specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid Config argument was passed to cbC8254Config/C8254Config. The only legal values are HIGHONLASTCOUNT, ONESHOT, RATEGENERATOR, SQUAREWAVE, SOFTWARESTROBE and HARDWARESTROBE.</td>
+</tr>
+
+<tr>
+<td class="errnum">19</td><td class="errname"><strong><a name="BADDAVAL">BADDAVAL</a></strong></td>
+<td class="errmess">Invalid D/A value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid D/A value was passed as an argument/parameter to an analog output function or method. The only legal values are 0 to 4,095 for 12-bit boards or 0 to 65,535 for 16-bit boards (see the &quot;<a href="../Users_Guide/Counter_Boards/CTR-hardware.htm">Visual Basic signed integers</a>&quot; discussion at the beginning of the &quot;Counter Boards&quot; section in the <em>Universal Library User's Guide</em>).</td>
+</tr>
+
+<tr>
+<td class="errnum">20</td><td class="errname"><strong><a name="BADDACHAN">BADDACHAN</a></strong></td>
+<td class="errmess">Invalid D/A channel number.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid D/A channel was passed as an argument/parameter to an analog output function or method. The legal range of values depends on which D/A board you are using. Refer to the board manual to find how many D/A channels it has.</td>
+</tr>
+
+<tr>
+<td class="errnum">22</td><td class="errname"><strong><a name="ALREADYACTIVE">ALREADYACTIVE</a></strong></td>
+<td class="errmess">Background operation already in progress.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An attempt was made to start a second background process on the same board before the first one had completed. Background processes are started whenever the BACKGROUND option is used by cbCStoreOnInt()/CStoreOnInt(). To stop a background operation, call cbStopBackground()/StopBackground(). To wait for a background process to complete. To wait for a background process to complete call cbGetStatus()/GetStatus() and wait for status=IDLE.</td>
+</tr>
+
+<tr>
+<td class="errnum">23</td><td class="errname"><strong><a name="PAGEOVERRUN">PAGEOVERRUN</a></strong></td>
+<td class="errmess">DMA transfer crossed page boundary, may have gaps in data.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When a DMA transfer crosses a 64K memory page boundary on boards without FIFO buffers, there may be a small gap (missing samples) in the data. For applications requiring high speed transfers of greater than 32K samples, please select a board with a FIFO buffer. For boards without, check the data for gaps and do not specify rates over that at which gapless data may be taken. This is system-specific, so you must determine the rate by experimentation.</td>
+</tr>
+
+<tr>
+<td class="errnum">24</td><td class="errname"><strong><a name="BADRATE">BADRATE</a></strong></td>
+<td class="errmess">Invalid sampling rate.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Invalid sampling rate argument was specified. The rate was either zero, a negative number or it was higher than the selected board supports. Refer to board-specific information for board maximum rates.</td>
+</tr>
+
+<tr>
+<td class="errnum">25</td><td class="errname"><strong><a name="COMPATMODE">COMPATMODE</a></strong></td>
+<td class="errmess">Board switches set for Compatible mode.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An operation was attempted that is not possible when the board's switch is&quot; set for 'compatible' operation. The Most likely causes are due to using the BLOCKIO option or the pre-triggering functions. Either turn off the 'compatible' mode switch on the board or don't use the BLOCKIO option or the pre-triggering functions.</td>
+</tr>
+
+<tr>
+<td class="errnum">26</td><td class="errname"><strong><a name="TRIGSTATE">TRIGSTATE</a></strong></td>
+<td class="errmess">Incorrect initial trigger state - trigger must start at TTL low.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Boards that use &quot;polled gate&quot; triggering require that the trigger be &quot;off&quot; when a pre-trigger functions is first called. It then waits for the trigger signal. Make sure that the Trigger Input line (usually D0) is held at TTL low before calling the pre-trigger function.</td>
+</tr>
+
+<tr>
+<td class="errnum">27</td><td class="errname"><strong><a name="ADSTATUSHUNG">ADSTATUSHUNG</a></strong></td>
+<td class="errmess">A/D is not responding.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The A/D board is not responding as it should. Usually indicates some kind of hardware problem - either defective hardware or more than one board at the same base address.</td>
+</tr>
+
+<tr>
+<td class="errnum">28</td><td class="errname"><strong><a name="TOOFEW">TOOFEW</a></strong></td>
+<td class="errmess">Trigger occurred before the requested number of samples were collected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A pre-trigger function or method was called and the trigger signal occurred before the requested number of samples could be collected. This is only a warning message. The function or method continued anyway. The data that 
+ was returned to the array will contain fewer than the expected number of points. The function or method will return the actual number of pre-trigger points and the total number of points. You can use these two values to 
+ find your way around the data in the array.</td>
+</tr>
+
+<tr>
+<td class="errnum">29</td><td class="errname"><strong><a name="OVERRUN">OVERRUN</a></strong></td>
+<td class="errmess">Data overrun - data was lost.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Data was lost during an analog input because the computer could not keep up with the A/D sampling rate. This typically can only happen with the file input functions or methods, or by using SINGLIO mode. Possible solutions include lowering the sampling rate, defragmenting the &quot;streamer&quot; file, switching to a RAM disk, or lowering the count.</td>
+</tr>
+
+<tr>
+<td class="errnum">30</td><td class="errname"><strong><a name="BADRANGE">BADRANGE</a></strong></td>
+<td class="errmess">Invalid voltage or current range.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Invalid Range argument was specified to an analog input or output function or method. The board does not support the gain you specified. Refer to board-specific information for a list of allowable ranges.</td>
+</tr>
+
+<tr>
+<td class="errnum">31</td><td class="errname"><strong><a name="NOPROGGAIN">NOPROGGAIN</a></strong></td>
+<td class="errmess">This A/D board does not have programmable gain.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Invalid Range argument was passed to an analog input function or method. The selected board does not support programmable gains so the only valid Range argument is 0. (This argument is ignored for these board types in later versions of the library.)</td>
+</tr>
+
+<tr>
+<td class="errnum">32</td><td class="errname"><strong><a name="BADFILENAME">BADFILENAME</a></strong></td>
+<td class="errmess">Specified file name is not valid.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The FileName argument/parameter that was passed to a file function is not valid. It is either an empty string or a NULL pointer.</td>
+</tr>
+
+<tr>
+<td class="errnum">33</td><td class="errname"><strong><a name="DISKISFULL">DISKISFULL</a></strong></td>
+<td class="errmess">Disk is full, could not complete operation.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A file operation failed before completing because the disk that it was writing to is full. Try erasing some files from the disk. If this error occurred during either cbFileAInScan()/FileAInScan() or cbFilePretrig()/FilePretrig() it indicates another problem. The disk space for these commands should have been previously allocated with the MAKESTRM.EXE program. If this error is generated when data is being collected it indicates that you did not allocate a large enough file with MAKESTRM.EXE.</td>
+</tr>
+
+<tr>
+<td class="errnum">34</td><td class="errname"><strong><a name="COMPATWARN">COMPATWARN</a></strong></td>
+<td class="errmess">Board switch set to compatible mode - sampling speed may be limited.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The board's switch is set for &quot;compatible mode.&quot; When in &quot;compatible mode,&quot; BLOCKIO transfers are not possible. BLOCKIO sampling was specified but it has automatically been changed to DMAIO transfers. The maximum sampling rate will be limited to the maximum rate for DMA transfers. Change the &quot;compatible mode&quot; switch on the board if you want to use BLOCKIO transfers.</td>
+</tr>
+
+<tr>
+<td class="errnum">35</td><td class="errname"><strong><a name="BADPOINTER">BADPOINTER</a></strong></td>
+<td class="errmess">Pointer is not valid.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid (NULL) pointer was passed as an argument/parameter to a function or method.</td>
+</tr>
+
+<tr>
+<td class="errnum">37</td><td class="errname"><strong><a name="RATEWARNING">RATEWARNING</a></strong></td>
+<td class="errmess">Sample rate may be too fast for SINGLEIO mode.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified sampling rate MAY be too high. The maximum allowable sampling rate depends very much on the computer that the program is running on. This warning is generated based on the slowest CPU speed. Your computer may be able to sustain faster rates, but, you should expect the computer to lock up (fail to respond to keyboard input) if you do exceed the sampling rate your computer can sustain.</td>
+</tr>
+
+<tr>
+<td class="errnum">38</td><td class="errname"><strong><a name="CONVERTDMA">CONVERTDMA</a></strong></td>
+<td class="errmess">CONVERTDATA cannot be used with DMAIO and BACKGROUND.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The CONVERTDATA and BACKGROUND options can not be used together when the board is transferring data via DMA. Possible solutions include: Use cbAConvertData()/AConvertData() to convert the data after it is collected. Don't use the BACKGROUND option. Use the BLOCKIO option if your A/D board supports it. Use the SINGLEIO option if your computer is fast enough to support the selected sampling rate.</td>
+</tr>
+
+<tr>
+<td class="errnum">39</td><td class="errname"><strong><a name="DTCONNECTERR">DTCONNECTERR</a></strong></td>
+<td class="errmess">Board does not support the DTCONNECT option.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The DTCONNECT option was passed to an analog input function or method. The selected board does not support that option.</td>
+</tr>
+
+<tr>
+<td class="errnum">40</td><td class="errname"><strong><a name="FORECONTINUOUS">FORECONTINUOUS</a></strong></td>
+<td class="errmess">CONTINUOUS can only be run with BACKGROUND.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The CONTINUOUS option was passed to a function or method without also setting the BACKGROUND option. This is not allowed. Any time you set the CONTINUOUS option you must also set the BACKGROUND option.</td>
+</tr>
+
+<tr>
+<td class="errnum">41</td><td class="errname"><strong><a name="BADBOARDTYPE">BADBOARDTYPE</a></strong></td>
+<td class="errmess">This function or method cannot be used with this board.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An attempt was made to call a function or method for a board that does not support that function or method.</td>
+</tr>
+
+<tr>
+<td class="errnum">42</td><td class="errname"><strong><a name="WRONGDIGCONFIG">WRONGDIGCONFIG</a></strong></td>
+<td class="errmess">Digital port not configured correctly for requested operation.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Some of the digital bits or ports (FIRSTPORTA - EIGHTHPORTCH) must be configured as inputs OR outputs but not both. An attempt was made to use a digital input function or method on a port or bit that was configured as an output or vice versa. Use cbDConfigPort()/DConfigPort() or cbDConfigBit()/DConfigBit() to switch a port's (or bits) direction. If the board you are using contains configurable port types and you do not call cbDConfigPort()/DConfigPort() or cbDConfigBit()/DConfigBit() in your program, then all of the configurable ports will be in an unknown state (input or output).</td>
+</tr>
+
+<tr>
+<td class="errnum">43</td><td class="errname"><strong><a name="NOTCONFIGURABLE">NOTCONFIGURABLE</a></strong></td>
+<td class="errmess">This digital port is not configurable (it's an In/Out port).</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">cbDConfigPort()/DConfigPort() or cbDConfigBit()/DConfigBit() was called for a port that is not configurable. Check the PortNum argument passed to cbDConfigPort() and make sure that it is in the range FIRSTPORTA - EIGHTHPORTCH. If PortNum is AUXPORT, make sure your hardware supports configuration of this port type. If not then there is no need to call 
+ this function or method.</td>
+</tr>
+
+<tr>
+<td class="errnum">44</td><td class="errname"><strong><a name="BADPORTCONFIG">BADPORTCONFIG</a></strong></td>
+<td class="errmess">Invalid digital port configuration.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Direction argument passed to cbDConfigPort()/DConfigPort() or cbDConfigBit()/DConfigBit() is invalid. It must be set to either DIGITALIN or DIGITALOUT.</td>
+</tr>
+
+<tr>
+<td class="errnum">45</td><td class="errname"><strong><a name="BADFIRSTPOINT">BADFIRSTPOINT</a></strong></td>
+<td class="errmess">First point number is not valid.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The FirstPoint argument to cbFileRead ()/FileRead() is invalid. It is either a negative number or it is larger then the number of points in the file.</td>
+</tr>
+
+<tr>
+<td class="errnum">46</td><td class="errname"><strong><a name="ENDOFFILE">ENDOFFILE</a></strong></td>
+<td class="errmess">Attempted to read past the end of the file.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">cbFileRead()/FileRead() attempted to read beyond the end of the file. Check the file length with cbFileGetInfo()/FileGetInfo() and make sure that the FirstPoint and Count arguments to cbFileRead()/FileRead() are correct for that file length.</td>
+</tr>
+
+<tr>
+<td class="errnum">47</td><td class="errname"><strong><a name="NOT8254CTR">NOT8254CTR</a></strong></td>
+<td class="errmess">This board does not have an 8254 counter.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">cbC8254Config()/C8254Config()was called for a board that has a counter but not an 8254 counter. This function or method can only be used with an 8254 counter.</td>
+</tr>
+
+<tr>
+<td class="errnum">48</td><td class="errname"><strong><a name="NOT9513CTR">NOT9513CTR</a></strong></td>
+<td class="errmess">This board does not have a 9513 counter.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">cbC9513Config()/C9513Config()was called for a board that has a counter but not a 9513 counter. This function or method can only be used with a 9513 counter.</td>
+</tr>
+
+<tr>
+<td class="errnum">49</td><td class="errname"><strong><a name="BADTRIGTYPE">BADTRIGTYPE</a></strong></td>
+<td class="errmess">Invalid TrigType.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">cbATrig()/(ATrig()) was called with an invalid TrigType argument. It must be set to either TRIGABOVE or TRIGBELOW.</td>
+</tr>
+
+<tr>
+<td class="errnum">50</td><td class="errname"><strong><a name="BADTRIGVALUE">BADTRIGVALUE</a></strong></td>
+<td class="errmess">Invalid TrigValue.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">cbATrig()/ATrig() was called with an invalid TrigValue argument/parameter. It must be in the range 0 - 4,095 for 12-bit boards or 0 to 65,535 for 16-bit boards (see the &quot;<a href="../Users_Guide/Counter_Boards/CTR-hardware.htm">Visual Basic signed integers</a>&quot; discussion at the beginning of the &quot;Counter Boards&quot; section in the <em>Universal Library User's Guide</em>.)</td>
+</tr>
+
+<tr>
+<td class="errnum">52</td><td class="errname"><strong><a name="BADOPTION">BADOPTION</a></strong></td>
+<td class="errmess">Invalid option specified for this function or method.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Option argument contains an option that is not valid for this function or method.</td>
+</tr>
+
+<tr>
+<td class="errnum">53</td><td class="errname"><strong><a name="BADPRETRIGCOUNT">BADPRETRIGCOUNT</a></strong></td>
+<td class="errmess">Invalid PreTrigCount specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Either cbAPretrig()/APretrig()or cbFilePretrig()/FilePretrig() was called with an invalid PretrigCount argument. The pre-trigger count must not be &lt;0, and must be less than TotalCount &ndash; 512. It also must be less than 32k for cbAPretrig()/APretrig(), and less than 16k for cbFilePretrig()/FilePretrig().</td>
+</tr>
+
+<tr>
+<td class="errnum">55</td><td class="errname"><strong><a name="BADDIVIDER">BADDIVIDER</a></strong></td>
+<td class="errmess">Invalid FOutDivider value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The FOutDivider argument to cbC9513Init()/C9513Init() is not valid. It must be in the range 0 to 15.</td>
+</tr>
+
+<tr>
+<td class="errnum">56</td><td class="errname"><strong><a name="BADSOURCE">BADSOURCE</a></strong></td>
+<td class="errmess">Invalid FOutSource value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The FOutSource argument to cbC9513Init() (C9513Init()) is not valid. It must be one of the following values: CTRINPUT1, CTRINPUT2, CTRINPUT3, CTRINPUT4, CTRINPUT5, GATE1, GATE2, GATE3, GATE4, GATE5, FREQ1, FREQ2, FREQ3, FREQ4, FREQ5 (for example 0 to 15).</td>
+</tr>
+
+<tr>
+<td class="errnum">57</td><td class="errname"><strong><a name="BADCOMPARE">BADCOMPARE</a></strong></td>
+<td class="errmess">Invalid compare value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">One or both of the compare arguments to cbC9513Init()/C9513Init() are not valid. They must be set to (CB)ENABLED or (CB)DISABLED (1 or 0).</td>
+</tr>
+
+<tr>
+<td class="errnum">58</td><td class="errname"><strong><a name="BADTIMEOFDAY">BADTIMEOFDAY</a></strong></td>
+<td class="errmess">Invalid TimeOfDay value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The TimeOfDay argument to cbC9513Init()/C9513Init() is not valid. It must be set to either ENABLED or DISABLED (1 or 0).</td>
+</tr>
+
+<tr>
+<td class="errnum">59</td><td class="errname"><strong><a name="BADGATEINTERVAL">BADGATEINTERVAL</a></strong></td>
+<td class="errmess">Invalid Gate Interval value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The GateInterval argument to cbCFreqIn()/CFreqIn() is not valid. It must be greater than 0.</td>
+</tr>
+
+<tr>
+<td class="errnum">60</td><td class="errname"><strong><a name="BADGATECNTRL">BADGATECNTRL</a></strong></td>
+<td class="errmess">Invalid Gate Control value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The GateControl argument to cbC9513Config()/C9513Config() is not valid. It must be in the range 0 to 7.</td>
+</tr>
+
+<tr>
+<td class="errnum">61</td><td class="errname"><strong><a name="BADCOUNTEREDGE">BADCOUNTEREDGE</a></strong></td>
+<td class="errmess">Invalid Counter Edge value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The CounterEdge argument to cbC9513Config()/C9513Config() is not valid. It must be set to either POSITIVEEDGE or NEGATIVEEDGE.</td>
+</tr>
+
+<tr>
+<td class="errnum">62</td><td class="errname"><strong><a name="BADSPCLGATE">BADSPCLGATE</a></strong></td>
+<td class="errmess">Invalid SpecialGate value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The SpecialGate argument to cbC9513Config()/C9513Config() is not valid. It must be set to either (CB)ENABLED or (CB)DISABLED (1 or 0).</td>
+</tr>
+
+<tr>
+<td class="errnum">63</td><td class="errname"><strong><a name="BADRELOAD">BADRELOAD</a></strong></td>
+<td class="errmess">Invalid Reload value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Reload argument to cbC9513Config()/C9513Config() is not valid. It must be set to either LOADREG or LOADANDHOLDREG.</td>
+</tr>
+
+<tr>
+<td class="errnum">64</td><td class="errname"><strong><a name="BADRECYCLEFLAG">BADRECYCLEFLAG</a></strong></td>
+<td class="errmess">Invalid Recycle Mode value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The RecycleMode argument to cbC9513Config()/C9513Config() is not valid. It must be set to either (CB)ENABLED or (CB)DISABLED (1 or 0).</td>
+</tr>
+
+<tr>
+<td class="errnum">65</td><td class="errname"><strong><a name="BADBCDFLAG">BADBCDFLAG</a></strong></td>
+<td class="errmess">Invalid BCD Mode value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The BCDMode argument/parameter to cbC9513Config()/C9513Config() is not valid. It must be set to either (CB)ENABLED or (CB)DISABLED (1 or 0).</td>
+</tr>
+
+<tr>
+<td class="errnum">66</td><td class="errname"><strong><a name="BADDIRECTION">BADDIRECTION</a></strong></td>
+<td class="errmess">Invalid Count Direction value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The CountDirection argument to cbC9513Config() (C9513Config()) is not valid. It must be set to either COUNTUP or COUNTDOWN.</td>
+</tr>
+
+<tr>
+<td class="errnum">67</td><td class="errname"><strong><a name="BADOUTCONTROL">BADOUTCONTROL</a></strong></td>
+<td class="errmess">Invalid Output Control value.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The OutputControl argument to cbC9513Config() (C9513Config()) is not valid. It must be set to either ALWAYSLOW, HIGHPULSEONTC, TOGGLEONTC, DISCONNECTED or LOWPULSEONTC.</td>
+</tr>
+
+<tr>
+<td class="errnum">68</td><td class="errname"><strong><a name="BADBITNUMBER">BADBITNUMBER</a></strong></td>
+<td class="errmess">Invalid BitNum specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The BitNum argument to cbDBitIn() or cbDBitOut() (DBitIn() or DBitOut()) is not valid. The valid range of bit numbers depends on the selected board. If it is a DIO24 compatible board, the maximum bit number is 23. If it's a DIO96, the maximum bit number is 95. Refer to board-specific information in the <em>Universal Library User's Guide</em> or in your hardware manual.</td>
+</tr>
+
+<tr>
+<td class="errnum">69</td><td class="errname"><strong><a name="NONEENABLED">NONEENABLED</a></strong></td>
+<td class="errmess">None of the counter channels were enabled.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">None of the counter channels were marked as (CB)ENABLED in the CntrControl array that was passed to cbCStoreOnInt()/CStoreOnInt(). At least one of the counter channels must be enabled.</td>
+</tr>
+
+<tr>
+<td class="errnum">70</td><td class="errname"><strong><a name="BADCTRCONTROL">BADCTRCONTROL</a></strong></td>
+<td class="errmess">An element of Cntr Control array not set to ENABLED or DISABLED</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">One of the elements of the CntrControl array that was passed to cbCStoreOnInt()/(CStoreOnInt()) was set to something other then (CB)ENABLED or (CB)DISABLED. The array must have at least ten elements, and the first ten elements must be set to either (CB)ENABLED or (CB)DISABLED.</td>
+</tr>
+
+<tr>
+<td class="errnum">71</td><td class="errname"><strong><a name="BADEXPCHAN">BADEXPCHAN</a></strong></td>
+<td class="errmess">Invalid EXP channel specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid channel was passed to one of the thermocouple input commands. The channel number when using an EXP board must be &ge;16. The maximum allowable channel number depends on which EXP board is being used (and how many of them). Refer to the board manual to find the number of channels.</td>
+</tr>
+
+<tr>
+<td class="errnum">72</td><td class="errname"><strong><a name="WRONGADRANGE">WRONGADRANGE</a></strong></td>
+<td class="errmess">Board set to wrong A/D range for reading thermocouples.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A thermocouple input function or method was called to read an EXP board input. The EXP board is connected to an A/D board with hardware selected gain that is set to the wrong range. When using EXP boards with thermocouples, the A/D must be set to the &ndash;5 to +5 volt range when available. When using RTD sensors, the range is 0 to 10V when available.</td>
+</tr>
+
+<tr>
+<td class="errnum">73</td><td class="errname"><strong><a name="OUTOFRANGE">OUTOFRANGE</a></strong></td>
+<td class="errmess">Temperature input is out of range.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A thermocouple input function or method returned an invalid temperature. This usually indicates an open connection in the thermocouple or its connection to the mux board.</td>
+</tr>
+
+<tr>
+<td class="errnum">74</td><td class="errname"><strong><a name="BADTEMPSCALE">BADTEMPSCALE</a></strong></td>
+<td class="errmess">Invalid temperature scale specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Scale argument to a thermocouple input function or method is not valid. It must be set to either CELSIUS, FAHRENHEIT, KELVIN, VOLTS or NOSCALE.<br><br>Set to VOLTS to read the voltage input of a thermocouple. Refer to board-specific information in the <em>Universal Library User's Guide</em> to determine if the hardware supports this option.<br><br>Set to NOSCALE to retrieve raw data from a device. Specifying NOSCALE returns calibrated data, however a cold junction compensation (CJC) correction factor is not  applied to the returned values. Refer to board-specific information in the <em>Universal Library User's Guide</em> to determine if the hardware supports this option.</td>
+</tr>
+
+<tr>
+<td class="errnum">76</td><td class="errname"><strong><a name="NOQUEUE">NOQUEUE</a></strong></td>
+<td class="errmess">Specified board does not have channel/gain queue.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The function or method that was called requires that the board has a channel/gain queue. The specified board does not have a queue.</td>
+</tr>
+
+<tr>
+<td class="errnum">77</td><td class="errname"><strong><a name="CONTINUOSCOUNT">CONTINUOSCOUNT</a></strong></td>
+<td class="errmess">Count must be &gt; the packet size to use continuous mode.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Count argument is not valid for continuous mode. Using BLOCKIO mode, the Count argument must be large enough to cause at least one interrupt. This is usually half the size of the boards FIFO (typical sizes are 256, 512, and 1,024). Refer to the board-specific information in the <em>Universal Library User's Guide</em>.</td>
+</tr>
+
+<tr>
+<td class="errnum">78</td><td class="errname"><strong><a name="UNDERRUN">UNDERRUN</a></strong></td>
+<td class="errmess">D/A FIFO went empty during output.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified D/A output rate could not be sustained. Try increasing the size of the data buffer or reducing the update rate to eliminate the error.</td>
+</tr>
+
+<tr>
+<td class="errnum">79</td><td class="errname"><strong><a name="BADMEMMODE">BADMEMMODE</a></strong></td>
+<td class="errmess">Invalid memory mode specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The memory mode that was selected with cbMemSetDTMode()/MemSetDTMode() is not one of the valid modes.</td>
+</tr>
+
+<tr>
+<td class="errnum">80</td><td class="errname"><strong><a name="FREQOVERRUN">FREQOVERRUN</a></strong></td>
+<td class="errmess">Measured frequency too high for selected gating interval.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The GateInterval argument used with cbCFreqIn()/CFreqIn() is too large to measure the frequency of the signal connected to the counter. The counter is overflowing. Decrease the gating interval to eliminate the error.</td>
+</tr>
+
+<tr>
+<td class="errnum">81</td><td class="errname"><strong><a name="NOCJCCHAN">NOCJCCHAN</a></strong></td>
+<td class="errmess">A CJC Channel must be configured to make temperature measurements.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When the board was installed with the InstaCal installation program, no Cold Junction Compression (CJC) channel was selected. To use the temperature measurement functions or methods with thermocouples, you must first select a CJC channel on the A/D board and then rerun the InstaCal installation program.</td>
+</tr>
+
+<tr>
+<td class="errnum">82</td><td class="errname"><strong><a name="BADCHIPNUM">BADCHIPNUM</a></strong></td>
+<td class="errmess">Invalid ChipNum specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid ChipNum argument was used with cbC9513Init()/C9513Init(). If the board is CTR05, set ChipNum to 0. If the board is a CTR10, set ChipNum to either 0 or 1.</td>
+</tr>
+
+<tr>
+<td class="errnum">83</td><td class="errname"><strong><a name="DIGNOTENABLED">DIGNOTENABLED</a></strong></td>
+<td class="errmess">The digital I/O on this board is not enabled.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When the board was installed with the InstaCal installation program, the expansion digital I/O was set to DISABLED. To use these digital I/O lines, you must enable the digital I/O on the board (with a jumper) and then re-run the InstaCal installation program and set the digital I/O to ENABLED.</td>
+</tr>
+
+<tr>
+<td class="errnum">84</td><td class="errname"><strong><a name="CONVERT16BITS">CONVERT16BITS</a></strong></td>
+<td class="errmess">CONVERTDATA option can not be used with 16-bit A/D converters.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When using a 16-bit A/D (DAS1600/16), if you try to use the CONVERTDATA option with cbAInScan()/AInScan() or call cbAConvertData()/AConvertData(), this error is returned. (This has been updated in later versions of the library so that it is ignored for boards for which it is inappropriate.)</td>
+</tr>
+
+<tr>
+<td class="errnum">85</td><td class="errname"><strong><a name="NOMEMBOARD">NOMEMBOARD</a></strong></td>
+<td class="errmess">The EXTMEMORY option requires that a MEGA-FIFO be attached.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Attempt to use a cbMem_() function or Mem_() method without a MEGA-FIFO board installed. Install MEGA-FIFO with InstaCal.</td>
+</tr>
+
+<tr>
+<td class="errnum">86</td><td class="errname"><strong><a name="DTACTIVE">DTACTIVE</a></strong></td>
+<td class="errmess">No memory read/write allowed while DT transfer in progress.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A read or write to a memory board was attempted while data was being transferred via DT-Connect.</td>
+</tr>
+
+<tr>
+<td class="errnum">87</td><td class="errname"><strong><a name="NOTMEMCONF">NOTMEMCONF</a></strong></td>
+<td class="errmess">Specified board is not a memory board.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified board is not a memory board. This function or method only works with memory boards.</td>
+</tr>
+
+<tr>
+<td class="errnum">88</td><td class="errname"><strong><a name="ODDCHAN">ODDCHAN</a></strong></td>
+<td class="errmess">The first channel in scan and number of channels must be even (0, 2, 4, and so on).</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Some boards use a channel/gain queue that require the first channel in the queue and the number of channels in the queue always be an even channel. This error can occur even when you are not in the process of  loading the queue. Some boards use the queue automatically with cbAInScan()/AInScan(). On those boards the low channel  must be an even number.</td>
+</tr>
+
+<tr>
+<td class="errnum">89</td><td class="errname"><strong><a name="CTRNOINIT">CTRNOINIT</a></strong></td>
+<td class="errmess">Counter was not configured or initialized.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You attempted to use cbCLoad() or cbCIn() (CLoad() or CIn()) before initializing and configuring the counter.</td>
+</tr>
+
+<tr>
+<td class="errnum">90</td><td class="errname"><strong><a name="NOT8536CTR">NOT8536CTR</a></strong></td>
+<td class="errmess">This board does not have an 8536 counter chip.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An attempt has been made to use 8536 initialization or configuration on board without an 8536 chip.</td>
+</tr>
+
+<tr>
+<td class="errnum">91</td><td class="errname"><strong><a name="FREERUNNING">FREERUNNING</a></strong></td>
+<td class="errmess">Board doesn't time A/D sampling. Collecting at fastest possible speed.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This board does not have an A/D pacer mechanism and you have called cbAInScan()/(AInScan(). The A/D will be sampled in a tight software loop as fast as the CPU can execute the instructions. The speed of sampling is dependent on the computer and the concurrent tasks.</td>
+</tr>
+
+<tr>
+<td class="errnum">92</td><td class="errname"><strong><a name="INTERRUPTED">INTERRUPTED</a></strong></td>
+<td class="errmess">Operation interrupted with &lt;Ctrl-C&gt;.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A foreground operation was stopped before completion because either &lt;Ctrl-C&gt; or &lt;Ctrl-Break&gt; was pressed.</td>
+</tr>
+
+<tr>
+<td class="errnum">93</td><td class="errname"><strong><a name="NOSELECTORS">NOSELECTORS</a></strong></td>
+<td class="errmess">No selector could be allocated.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A Windows selector required by the library could not be allocated. Close any open Windows applications that are not required to be running, and try again.</td>
+</tr>
+
+<tr>
+<td class="errnum">94</td><td class="errname"><strong><a name="NOBURSTMODE">NOBURSTMODE</a></strong></td>
+<td class="errmess">This board does not support burst mode.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An attempt was made to use the BURSTMODE option on a board which does not support that option.</td>
+</tr>
+
+<tr>
+<td class="errnum">95</td><td class="errname"><strong><a name="NOTWINDOWSFUNC">NOTWINDOWSFUNC</a></strong></td>
+<td class="errmess">This function is not available in Windows library.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The library function you called is not supported in the current revision of Universal Library for Windows Languages. It may be supported in the future. Contact technical support.</td>
+</tr>
+
+<tr>
+<td class="errnum">96</td><td class="errname"><strong><a name="NOTSIMULCONF">NOTSIMULCONF</a></strong></td>
+<td class="errmess">Board not configured for SIMULTANEOUS option.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The configuration file of the D/A board in InstaCal must be set for simultaneous update before you use the SIMULTANEOUS option of cbAOutScan()/AOutScan(). The jumpers on the D/A board must be set for simultaneous update before it will work.</td>
+</tr>
+
+<tr>
+<td class="errnum">97</td><td class="errname"><strong><a name="EVENODDMISMATCH">EVENODDMISMATCH</a></strong></td>
+<td class="errmess">An even channel is in an odd slot in the queue, or vice versa.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The channel gain queue on some A/D boards has a restriction that the channel numbers must be in even queue positions and odd channel numbers must be in odd queue positions.</td>
+</tr>
+
+<tr>
+<td class="errnum">98</td><td class="errname"><strong><a name="M1RATEWARNING">M1RATEWARNING</a></strong></td>
+<td class="errmess">Sampling speed to system memory MAY be too fast.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The A/D board sampling speed you have requested may be too fast for the computer system bus transfer to complete before the next packet is ready for transfer. If this is the case, data will overrun and sample data will be garbled. This warning is initiated whenever you request a sample rate over 625 kHz, AND the sample set is larger than the FIFO buffer on the board, AND an external memory board, such as a MEGA-FIFO is not being used. Your system may be able to handle the rate requested but only experimentation will bear this out. Your system may be capable of the full 1 MHz rate directly to system memory.</td>
+</tr>
+
+<tr>
+<td class="errnum">99</td><td class="errname"><strong><a name="NOTRS485">NOTRS485</a></strong></td>
+<td class="errmess">Selected board is not a RS-485 board.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An attempt was made to call cbRS485()/RS485() with a board that is not RS485 compatible.</td>
+</tr>
+
+<tr>
+<td class="errnum">100</td><td class="errname"><strong><a name="NOTDOSFUNCTION">NOTDOSFUNCTION</a></strong></td>
+<td class="errmess">This function is not available in DOS.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The function that was called is not available in the DOS version of the Universal Library.</td>
+</tr>
+
+<tr>
+<td class="errnum">101</td><td class="errname"><strong><a name="RANGEMISMATCH">RANGEMISMATCH</a></strong></td>
+<td class="errmess">Bipolar and unipolar ranges cannot be used together in A/D queue.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The channel/gain queue should only be loaded (via cbALoadQueue()/ALoadQueue()) with all unipolar or bipolar ranges.</td>
+</tr>
+
+<tr>
+<td class="errnum">102</td><td class="errname"><strong><a name="CLOCKTOOSLOW">CLOCKTOOSLOW</a></strong></td>
+<td class="errmess">Sampling rate is too high for clock speed; change clock jumper on the board.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The sampling rate that you requested is too fast. The A/D board pacer might be capable of running at a higher rate. Check the board for an XTAL jumper and, if it is not set for the highest rate, place the jumper in the position for the highest rate. After the jumper is set, re-run InstaCal.</td>
+</tr>
+
+<tr>
+<td class="errnum">103</td><td class="errname"><strong><a name="BADCALFACTORS">BADCALFACTORS</a></strong></td>
+<td class="errmess">Calibration factors are invalid - Disabling software calibration.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The selected board uses software calibration and the stored calibration factors are invalid. Run InstaCal and calibrate the board before using it.</td>
+</tr>
+
+<tr>
+<td class="errnum">104</td><td class="errname"><strong><a name="BADCONFIGTYPE">BADCONFIGTYPE</a></strong></td>
+<td class="errmess">Invalid configuration information type specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid ConfigType argument was passed to either cbGetConfig() or cbSetConfig().</td>
+</tr>
+
+<tr>
+<td class="errnum">105</td><td class="errname"><strong><a name="BADCONFIGITEM">BADCONFIGITEM</a></strong></td>
+<td class="errmess">Invalid configuration item specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An invalid ConfigItem argument was passed to either cbGetConfig() or cbSetConfig().</td>
+</tr>
+
+<tr>
+<td class="errnum">106</td><td class="errname"><strong><a name="NOPCMCIABOARD">NOPCMCIABOARD</a></strong></td>
+<td class="errmess">Cannot access the PCMCIA board.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Cannot access the specified PCMCIA board. Make sure that the PCMCIA Card &amp; Socket Services are installed correctly and that the board was installed in the system correctly via InstaCal.</td>
+</tr>
+
+<tr>
+<td class="errnum">107</td><td class="errname"><strong><a name="NOBACKGROUND">NOBACKGROUND</a></strong></td>
+<td class="errmess">Board does not support background operation.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The BACKGROUND option was used and the specified board does not support background operation.</td>
+</tr>
+
+<tr>
+<td class="errnum">108</td><td class="errname"><strong><a name="STRINGTOOSHORT">STRINGTOOSHORT</a></strong></td>
+<td class="errmess">The string argument is too short for the string being returned.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The string passed to a library function or method is to small to contain the string that is being returned. Increase the size of the string to the minimum size specified for the function or method that you are using.</td>
+</tr>
+
+<tr>
+<td class="errnum">109</td><td class="errname"><strong><a name="CONVERTEXTMEM">CONVERTEXTMEM</a></strong></td>
+<td class="errmess">CONVERTDATA not allowed with EXTMEMORY option.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You requested both the CONVERTDATA and EXTMEMORY option. These options cannot be used together. Collect the data without the CONVERTDATA option. After the data has been collected, read it back from the memory card (cbMemRead()/MemRead()or cbMemReadPretrig()/ MemReadPretrig()), and use cbAConvertData()/AConvertData()) to convert the data.</td>
+</tr>
+
+<tr>
+<td class="errnum">110</td><td class="errname"><strong><a name="BADEUADD">BADEUADD</a></strong></td>
+<td class="errmess">Program error bad values used in cbFromEngUnits or cbToEngUnits().</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Invalid floating point data was used in cbFromEngUnits()/FromEngUnits()or cbToEngUnits/ToEngUnits(). Check the arguments passed to the relevant function or method.</td>
+</tr>
+
+<tr>
+<td class="errnum">111</td><td class="errname"><strong><a name="DAS16JRRATEWARNING">DAS16JRRATEWARNING</a></strong></td>
+<td class="errmess">Rates greater than 125 kHz must use on board 10 MHz clock.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">If a rate greater than 125 kHz is selected and the on board jumper is set for 1 MHz when using the CIO-DAS16/Jr, this warning is generated. Place the jumper on the 10MHz position and update your InstaCal settings.</td>
+</tr>
+
+<tr>
+<td class="errnum">112</td><td class="errname"><strong><a name="DAS08TOOLOW_RATE">DAS08TOOLOW_RATE</a></strong></td>
+<td class="errmess">The desired sample rate is below hardware minimum.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Increase the value of the Rate argument in cbAInScan()/AInScan(). The lowest pacer frequency is the clock frequency (usually 8 MHz &divide; 2) &divide; by 65,535 for the CIO-, PC104 and PCM- DAS08.</td>
+</tr>
+
+<tr>
+<td class="errnum">114</td><td class="errname"><strong><a name="AMBIGSENSORONGP">AMBIGSENSORONGP</a></strong></td>
+<td class="errmess">More than one temperature sensor type defined for EXP-GP.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Thermocouple and RTD types are both defined for an EXP-GP. cbTIn()/(TIn() and cbTInScan()/TInScan()) require that only one be defined to operate. Use InstaCal to set one of the sensor types to &quot;Not Installed&quot;.</td>
+</tr>
+
+<tr>
+<td class="errnum">115</td><td class="errname"><strong><a name="NOSENSORTYPEONGP">NOSENSORTYPEONGP</a></strong></td>
+<td class="errmess">No temperature sensor type defined for EXP-GP.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Neither Thermocouple nor RTD types are defined for an EXP-GP. cbTIn()/(TIn() and cbTInScan()/TInScan()) require that one and only one be defined to operate. Use InstaCal to set one of the sensor types to a predefined type.</td>
+</tr>
+
+<tr>
+<td class="errnum">116</td><td class="errname"><strong><a name="NOCONVERSIONNEEDED">NOCONVERSIONNEEDED</a></strong></td>
+<td class="errmess">Selected 12-bit board already returns converted data.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Some 12-bit boards do not need to have their data converted after a call to cbAInScan()/AInScan() with the NOCONVERTDATA option. These boards return no channel tags and therefore return data in its proper format. Calling cbAConvertData()/AConvertData() with data generated from these boards will generate this warning.</td>
+</tr>
+
+<tr>
+<td class="errnum">117</td><td class="errname"><strong><a name="NOEXTCONTINUOUS">NOEXTCONTINUOUS</a></strong></td>
+<td class="errmess">CONTINUOUS mode cannot be used with EXTMEMORY.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">CONTINUOUS mode is ignored when used with the EXTMEMORY option.</td>
+</tr>
+
+<tr>
+<td class="errnum">118</td><td class="errname"><strong><a name="INVALIDPRETRIGCONVERT">INVALIDPRETRIGCONVERT</a></strong></td>
+<td class="errmess">cbAConvertPretrigData called after cbAPretrig failed.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The data you are attempting to convert with cbAConvertPretrigData()/ AConvertPretrigData() can not be converted because cbAPretrig()/APretrig() did not return a complete data set, probably due to an early trigger.</td>
+</tr>
+
+<tr>
+<td class="errnum">119</td><td class="errname"><strong><a name="BADCTRREG">BADCTRREG</a></strong></td>
+<td class="errmess">Bad counter argument passed to cbCLoad()</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The RegNum argument passed to cbCLoad() (CLoad()) is not a valid register.</td>
+</tr>
+
+<tr>
+<td class="errnum">120</td><td class="errname"><strong><a name="BADTRIGTHRESHOLD">BADTRIGTHRESHOLD</a></strong></td>
+<td class="errmess">Low trigger threshold is greater than high threshold.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The LowThreshold arguments to cbSetTrigger()/SetTrigger() must be &lt; the HighThreshold.</td>
+</tr>
+
+<tr>
+<td class="errnum">121</td><td class="errname"><strong><a name="BADPCMSLOT">BADPCMSLOTREF</a></strong></td>
+<td class="errmess">NO PCM Card was found in the specified slot.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This is usually caused by swapping PCMCIA cards and not re-running InstaCal. Run InstaCal.</td>
+</tr>
+
+<tr>
+<td class="errnum">122</td><td class="errname"><strong><a name="AMBIGPCMSLOTREF">AMBIGPCMSLOTREF</a></strong></td>
+<td class="errmess">Two identical PCM cards found. Please specify exact slot in InstaCal.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This error occurs in DOS mode only when InstaCal is configured for a PCMCIA card in &quot;any slot&quot;. To correct the problem, run InstaCal, go to the Install menu and pop up the board's menu. Highlight PCMCIA slot and choose either &quot;0&quot; or &quot;1&quot;.</td>
+</tr>
+
+<tr>
+<td class="errnum">123</td><td class="errname"><strong><a name="BADSENSORTYPE">BADSENSORTYPE</a></strong></td>
+<td class="errmess">Invalid sensor type selected in InstaCal.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified sensor type is not included in the allowed list of thermocouple/RTD types. Set the sensor type to a predefined type using InstaCal.</td>
+</tr>
+
+<tr>
+<td class="errnum">126</td><td class="errname"><strong><a name="CFGFILENOTFOUND">CFGFILENOTFOUND</a></strong></td>
+<td class="errmess">Cannot find CB.CFG file.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The CB.CFG file could not be found. This file should be located in the same directory in which you installed the software.</td>
+</tr>
+
+<tr>
+<td class="errnum">127</td><td class="errname"><strong><a name="NOVDDINSTALLED">NOVDDINSTALLED</a></strong></td>
+<td class="errmess">The CBUL.386 virtual device driver is not installed.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Windows device driver CBUL.386 is not installed on your system. Normally, it will be automatically installed when you run the standard installation program. The following line should be in your \windows\system.ini file in the [386Enh] section:</td>
+</tr>
+
+<tr>
+<td class="errnum">128</td><td class="errname"><strong><a name="NOWINDOWSMEMORY">NOWINDOWSMEMORY</a></strong></td>
+<td class="errmess">Requested amount of Windows page-locked memory is not available.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Windows device driver could not allocate the required amount of physical memory. This error should not normally occur unless you are collecting very large amounts of data or your system is very memory constrained. If you are collecting a very large block of memory, try collecting a smaller amount. If this is not an option, than consider using cbFileAInScan()/FileAInScan() instead of cbAInScan()/AInScan(). Also, if you are running other programs, try shutting them down.</td>
+</tr>
+
+<tr>
+<td class="errnum">129</td><td class="errname"><strong><a name="OUTOFDOSMEMORY">OUTOFDOSMEMORY</a></strong></td>
+<td class="errmess">Not enough DOS memory available.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Try closing down any unneeded programs that are running.</td>
+</tr>
+
+<tr>
+<td class="errnum">130</td><td class="errname"><strong><a name="OBSOLETEOPTION">OBSOLETEOPTION</a></strong></td>
+<td class="errmess">Obsolete option specified for cbSetConfig/cbGetConfig.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified configuration item is no longer supported in the 32 bit version of the Universal Library.</td>
+</tr>
+
+<tr>
+<td class="errnum">131</td><td class="errname"><strong><a name="NOPCMREGKEY">NOPCMREGKEY</a></strong></td>
+<td class="errmess">No registry entry for this PCMCIA card.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When running under Windows/NT, there must be an entry in the system registry for each PCMCIA card that you will be using with the system. This is ordinarily taken care of automatically by the Universal Library installation program. If this error occurs, contact technical support for assistance.</td>
+</tr>
+
+<tr>
+<td class="errnum">132</td><td class="errname"><strong><a name="NOCBUL32SYS">NOCBUL32SYS</a></strong></td>
+<td class="errmess">CBUL32.SYS device driver is not installed.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Windows device driver CBUL.SYS is not installed on your system. Normally, it will be automatically installed when you run the MCC standard installation program. Contact technical support for assistance.</td>
+</tr>
+
+<tr>
+<td class="errnum">133</td><td class="errname"><strong><a name="NODMAMEMORY">NODMAMEMORY</a></strong></td>
+<td class="errmess">No DMA memory available to device driver.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Windows device driver could not allocate the minimum required amount of memory for DMA. If you are sampling at slower speeds, you can specify SINGLEIO in the Options argument to cbAInScan()/(AInScan(). This will prevent the library from attempting to use DMA. In general though, this error should not ordinarily occur. Contact technical support for assistance.</td>
+</tr>
+
+<tr>
+<td class="errnum">134</td><td class="errname"><strong><a name="IRQNOTAVAILABLE">IRQNOTAVAILABLE</a></strong></td>
+<td class="errmess">IRQ not available.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Interrupt Level that was specified for the board (in InstaCal) conflicts with another board in your computer. Try switching to a different interrupt level.</td>
+</tr>
+
+<tr>
+<td class="errnum">135</td><td class="errname"><strong><a name="NOT7266CTR">NOT7266CTR</a></strong></td>
+<td class="errmess">This board does not have an LS7266 counter.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This function or method can only be used with a board that contains an LS7266 chip. These chips are used on various quadrature encoder input boards.</td>
+</tr>
+
+<tr>
+<td class="errnum">136</td><td class="errname"><strong><a name="BADQUADRATURE">BADQUADRATURE</a></strong></td>
+<td class="errmess">Invalid Quadrature argument passed to cbC7266Config().</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The Quadrature argument must be set to either NO_QUAD, X1_QUAD, X2_QUAD, or X4_QUAD.</td>
+</tr>
+
+<tr>
+<td class="errnum">137</td><td class="errname"><strong><a name="BADCOUNTMODE">BADCOUNTMODE</a></strong></td>
+<td class="errmess">Invalid counting mode specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">138</td><td class="errname"><strong><a name="BADENCODING">BADENCODING</a></strong></td>
+<td class="errmess">Invalid DataEncoding argument passed to cbC7266Config().</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The DataEncoding argument must be set to either BCD_ENCODING or BINARY_ENCODING.</td>
+</tr>
+
+<tr>
+<td class="errnum">139</td><td class="errname"><strong><a name="BADINDEXMODE">BADINDEXMODE</a></strong></td>
+<td class="errmess">Invalid IndexMode argument passed to cbC7266Config()</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The IndexMode argument must be set to either INDEX_DISABLED, LOAD_CTR, LOAD_OUT_LATCH, or RESET_CTR.</td>
+</tr>
+
+<tr>
+<td class="errnum">140</td><td class="errname"><strong><a name="BADINVERTINDEX">BADINVERTINDEX</a></strong></td>
+<td class="errmess">Invalid InvertIndex argument passed to cbC7266Config()</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The InvertIndex argument must be set to either (CB)ENABLED or (CB)DISABLED.</td>
+</tr>
+
+<tr>
+<td class="errnum">141</td><td class="errname"><strong><a name="BADFLAGPINS">BADFLAGPINS</a></strong></td>
+<td class="errmess">Invalid FlagPins argument passed to cbC7266Config()</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The FlagPins argument must be set to either CARRY_BORROW, COMPARE_BORROW, CARRYBORROW_UPDOWN, or INDEX_ERROR.</td>
+</tr>
+
+<tr>
+<td class="errnum">142</td><td class="errname"><strong><a name="NOCTRSTATUS">NOCTRSTATUS</a></strong></td>
+<td class="errmess">This board does not support cbCStatus()</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This board does not return any status information.</td>
+</tr>
+
+<tr>
+<td class="errnum">143</td><td class="errname"><strong><a name="NOGATEALLOWED">NOGATEALLOWED</a></strong></td>
+<td class="errmess">Gating cannot be used when indexing is enabled.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Gating and indexing can not be used simultaneously. If Gating is set to (CB)ENABLED, then IndexMode must be set to INDEX_DISABLED.</td>
+</tr>
+
+<tr>
+<td class="errnum">144</td><td class="errname"><strong><a name="NOINDEXALLOWED">NOINDEXALLOWED</a></strong></td>
+<td class="errmess">Indexing not allowed in non-quadrature mode</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Indexing is not supported when the Quadrature argument is set to NO_QUAD.</td>
+</tr>
+
+<tr>
+<td class="errnum">145</td><td class="errname"><strong><a name="OPENCONNECTION">OPENCONNECTION</a></strong></td>
+<td class="errmess">Temperature input has open connection</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">146</td><td class="errname"><strong><a name="BMCONTINUOUSCOUNT">BMCONTINUOUSCOUNT</a></strong></td>
+<td class="errmess">Count must be integer multiple of packet size for Continuous mode.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">147</td><td class="errname"><strong><a name="BADCALLBACKFUNC">BADCALLBACKFUNC</a></strong></td>
+<td class="errmess">Invalid pointer to callback function or delegate passed as argument.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">148</td><td class="errname"><strong><a name="MBUSINUSE">MBUSINUSE</a></strong></td>
+<td class="errmess">Metrabus in use</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">149</td><td class="errname"><strong><a name="MBUSNOCTLR">MBUSNOCTLR</a></strong></td>
+<td class="errmess">Metrabus I/O card has no configured controller card</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">150</td><td class="errname"><strong><a name="BADEVENTTYPE">BADEVENTTYPE</a></strong></td>
+<td class="errmess">Invalid event type specified for this board.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Although this board does support cbEnableEvent()/EnableEvent(), it does not support one or more of the event types specified.</td>
+</tr>
+
+<tr>
+<td class="errnum">151</td><td class="errname"><strong><a name="ALREADYENABLED">ALREADYENABLED</a></strong></td>
+<td class="errmess">Event handler is already enabled for this event type.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">There is already an event handler bound to one or more of the events specified. To attach the new handler to the event type, first disable and disconnect the current handler using cbDisableEvent()/DisableEvent().</td>
+</tr>
+
+<tr>
+<td class="errnum">152</td><td class="errname"><strong><a name="BADEVENTSIZE">BADEVENTSIZE</a></strong></td>
+<td class="errmess">Invalid event count has been specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The ON_DATA_AVAILABLE event requires an event count greater than (0).</td>
+</tr>
+
+<tr>
+<td class="errnum">153</td><td class="errname"><strong><a name="CANTINSTALLEVENT">CANTINSTALLEVENT</a></strong></td>
+<td class="errmess">Unable to install event handler</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">An internal error occurred while trying to setup the event handling.</td>
+</tr>
+
+<tr>
+<td class="errnum">154</td><td class="errname"><strong><a name="BADBUFFERSIZE">BADBUFFERSIZE</a></strong></td>
+<td class="errmess">Buffer is too small for operation</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The memory allocated by cbWinBufAlloc()/WinBufAlloc() is too small to hold all the data specified in the operation.</td>
+</tr>
+
+<tr>
+<td class="errnum">155</td><td class="errname"><strong><a name="BADAIMODE">BADAIMODE</a></strong></td>
+<td class="errmess">Invalid analog input mode</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Invalid analog input mode (RSE, NRSE, DIFF).</td>
+</tr>
+
+<tr>
+<td class="errnum">156</td><td class="errname"><strong><a name="BADSIGNAL">BADSIGNAL</a></strong></td>
+<td class="errmess">Invalid signal type specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified signal type does not exist, or is not valid for signal direction specified.</td>
+</tr>
+
+<tr>
+<td class="errnum">157</td><td class="errname"><strong><a name="BADCONNECTION">BADCONNECTION</a></strong></td>
+<td class="errmess">message</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified connection does not exist, or is not valid for the signal type and direction specified.</td>
+</tr>
+
+<tr>
+<td class="errnum">158</td><td class="errname"><strong><a name="BADINDEX">BADINDEX</a></strong></td>
+<td class="errmess">Invalid index specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">For Index &gt;0, indicates that the specified index is beyond the end of the internal list of output connections assigned to the specified signal type.</td>
+</tr>
+
+<tr>
+<td class="errnum">159</td><td class="errname"><strong><a name="NOCONNECTION">NOCONNECTION</a></strong></td>
+<td class="errmess">Invalid connection</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">No connection is assigned to the specified signal.</td>
+</tr>
+
+<tr>
+<td class="errnum">160</td><td class="errname"><strong><a name="BADBURSTIOCOUNT">BADBURSTIOCOUNT</a></strong></td>
+<td class="errmess">Count cannot be greater than the FIFO size for BURSTIO mode. Furthermore, Count must be integer multiple of number of channels in scan.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When using BURSTIO mode, the count entered cannot be larger than the FIFO size.</td>
+</tr>
+
+<tr>
+<td class="errnum">161</td><td class="errname"><strong><a name="DEADDEV">DEADDEV</a></strong></td>
+<td class="errmess">Device has stopped responding.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Check cable connections to USB device and to your computer's USB port.</td>
+</tr>
+
+<tr>
+<td class="errnum">163</td><td class="errname"><strong><a name="INVALIDACCESS">INVALIDACCESS</a></strong></td>
+<td class="errmess">Required access or privilege not acquired for specified operation. Please check for other users of device and restart application.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You are currently not the device owner and therefore cannot change the state or configuration of the Ethernet device with functions such as cbAOut()/AOut(), cbDBitOut/DBitOut(), cbAInScan()/AInScan(), cbFlashLED()/FlashLED(), and others. However, you can still read the state or configuration of the Ethernet device with functions such as cbAIn()/AIn(), cbDBitIn()/DBitIn(), and so on.</td>
+</tr>
+
+<tr>
+<td class="errnum">164</td><td class="errname"><strong><a name="UNAVAILABLE">UNAVAILABLE</a></strong></td>
+<td class="errmess">Device unavailable at time of request. Please repeat operation.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You requested an operation that conflicts with an operation in progress on the device. This error usually occurs in multithreaded applications or if you are running multiple applications that access the device. Both types of operations are not supported.</td>
+</tr>
+
+<tr>
+<td class="errnum">165</td><td class="errname"><strong><a name="NOTREADY">NOTREADY</a></strong></td>
+<td class="errmess">Device is not ready to send data. Please repeat operation.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You requested an operation that conflicts with an operation in progress on the device. This error can occur during device initialization.</td>
+</tr>
+
+<tr>
+<td class="errnum">169</td><td class="errname"><strong><a name="BITUSEDFORALARM">BITUSEDFORALARM</a></strong></td>
+<td class="errmess">The specified bit is used for alarm.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You attempted to set the state of a digital output bit that is configured as an alarm input.</td>
+</tr>
+
+<tr>
+<td class="errnum">170</td><td class="errname"><strong><a name="PORTUSEDFORALARM">PORTUSEDFORALARM</a></strong></td>
+<td class="errmess">One or more bits on the specified port are used for alarm.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You attempted to write to a digital output port that contains a bit configured as an alarm input.</td>
+</tr>
+
+<tr>
+<td class="errnum">171</td><td class="errname"><strong><a name="PACEROVERRUN">PACEROVERRUN</a></strong></td>
+<td class="errmess">Pacer overrun; external clock rate too fast.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the external clock rate to a value that is higher than the rate supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">172</td><td class="errname"><strong><a name="BADCHANTYPE">BADCHANTYPE</a></strong></td>
+<td class="errmess">Invalid channel type specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the channel type to a type that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">173</td><td class="errname"><strong><a name="BADTRIGSENSE">BADTRIGSENSE</a></strong></td>
+<td class="errmess">Invalid trigger sensitivity specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the trigger sensitivity to a value that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">174</td><td class="errname"><strong><a name="BADTRIGCHAN">BADTRIGCHAN</a></strong></td>
+<td class="errmess">Invalid trigger channel specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the trigger channel to a value that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">175</td><td class="errname"><strong><a name="BADTRIGLEVEL">BADTRIGLEVEL</a></strong></td>
+<td class="errmess">Invalid trigger level specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the trigger level to a value that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">176</td><td class="errname"><strong><a name="NOPRETRIGMODE">NOPRETRIGMODE</a></strong></td>
+<td class="errmess">Pretrigger mode is not supported for the specified trigger type.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You selected a trigger source that does not support pre-trigger data acquisitions.</td>
+</tr>
+
+<tr>
+<td class="errnum">177</td><td class="errname"><strong><a name="BADDEBOUNCETIME">BADDEBOUNCETIME</a></strong></td>
+<td class="errmess">Invalid debounce timing specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the debounce time to a value that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">178</td><td class="errname"><strong><a name="BADDEBOUNCETRIGMODE">BADDEBOUNCETRIGMODE</a></strong></td>
+<td class="errmess">Invalid debounce trigger mode specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You set the debounce trigger mode to a value that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">179</td><td class="errname"><strong><a name="BADMAPPEDCOUNTER">BADMAPPEDCOUNTER</a></strong></td>
+<td class="errmess">Invalid mapped channel specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You mapped to a counter input channel that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">180</td><td class="errname"><strong><a name="BADCOUNTERMODE">BADCOUNTERMODE</a></strong></td>
+<td class="errmess">Invalid counter mode specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This function cannot be used with the current mode of the specified counter.</td>
+</tr>
+
+<tr>
+<td class="errnum">181</td><td class="errname"><strong><a name="BADTCCHANMODE">BADTCCHANMODE</a></strong></td>
+<td class="errmess">Single-ended mode cannot be used for temperature input.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You specified single-ended mode for use with a temperature input.</td>
+</tr>
+
+<tr>
+<td class="errnum">182</td><td class="errname"><strong><a name="BADFREQUENCY">BADFREQUENCY</a></strong></td>
+<td class="errmess">Invalid frequency specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You specified a frequency value that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">183</td><td class="errname"><strong><a name="BADEVENTPARAM">BADEVENTPARAM</a></strong></td>
+<td class="errmess">Invalid event parameter specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You specified an event parameter that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">184</td><td class="errname"><strong><a name="NONETIFC">NONETIFC</a></strong></td>
+<td class="errmess">No interface devices were found with the required PAN and channel.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">No interface devices were detected whose PAN ID and RF channel number match those of a remote device.</td>
+</tr>
+
+<tr>
+<td class="errnum">185</td><td class="errname"><strong><a name="DEADNETIFC">DEADNETIFC</a></strong></td>
+<td class="errmess">The interface device(s) with the required PAN and channel has failed. Please check the connection.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The interface device whose PAN ID and RF channel number match a remote device is not responding. Check the USB connection to the computer.</td>
+</tr>
+
+<tr>
+<td class="errnum">186</td><td class="errname"><strong><a name="NOREMOTEACK">NOREMOTEACK</a></strong></td>
+<td class="errmess">The remote device is not responding to commands and queries. Please check the device.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The wireless remote device is not responding. Check that the device is powered, that its PAN ID and RF channel match the interface device, and that the LEDs are functioning.</td>
+</tr>
+
+<tr>
+<td class="errnum">187</td><td class="errname"><strong><a name="INPUTTIMEOUT">INPUTTIMEOUT</a></strong></td>
+<td class="errmess">The device acknowledged the operation, but has not completed before the timeout.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The operation was acknowledged but has timed out before it was completed.</td>
+</tr>
+
+<tr>
+<td class="errnum">188</td><td class="errname"><strong><a name="MISMATCHSETPOINTCOUNT">MISMATCHSETPOINTCOUNT</a></strong></td>
+<td class="errmess">Number of setpoints is not equal to number of channels with a setpoint flag set.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Set the number of setpoints equal to the number of channels with a setpoint flag set.</td>
+</tr>
+
+<tr>
+<td class="errnum">189</td><td class="errname"><strong><a name="INVALIDSETPOINTLEVEL">INVALIDSETPOINTLEVEL</a></strong></td>
+<td class="errmess">Setpoint level is outside channel range.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You specified a setpoint level that is outside of the range supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">190</td><td class="errname"><strong><a name="INVALIDSETPOINTOUTPUTTYPE">INVALIDSETPOINTOUTPUTTYPE</a></strong></td>
+<td class="errmess">Setpoint Output Type is invalid.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You specified a setpoint output type that is not supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">191</td><td class="errname"><strong><a name="INVALIDSETPOINTOUTPUTVALUE">INVALIDSETPOINTOUTPUTVALUE</a></strong></td>
+<td class="errmess">Setpoint Output Value is outside channel range.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You specified a setpoint output value that is outside of the range supported by the board.</td>
+</tr>
+
+<tr>
+<td class="errnum">192</td><td class="errname"><strong><a name="INVALIDSETPOINTLIMITS">INVALIDSETPOINTLIMITS</a></strong></td>
+<td class="errmess">Setpoint Comparison Limit B greater than Limit A.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Set the setpoint comparison value for limit A to be larger than the value set for limit B.</td>
+</tr>
+
+<tr>
+<td class="errnum">193</td><td class="errname"><strong><a name="STRINGTOOLONG">STRINGTOOLONG</a></strong></td>
+<td class="errmess">The string length entered is too long for this operation.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Enter a string up to the maximum number of characters specified for the function or method that you are using.</td>
+</tr>
+
+<tr>
+<td class="errnum">194</td><td class="errname"><strong><a name="INVALIDLOGIN">INVALIDLOGIN</a></strong></td>
+<td class="errmess">An invalid user name or password has been entered.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Check that the password and user name entered were correct. If either has been lost, use the device reset button to reset the device to default values.</td>
+</tr>
+
+<tr>
+<td class="errnum">195</td><td class="errname"><strong><a name="SESSIONINUSE">SESSIONINUSE</a></strong></td>
+<td class="errmess">Device session is already in use.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Another user is currently logged in to a device session. Only one device session can be opened at a time.</td>
+</tr>
+
+<tr>
+<td class="errnum">196</td><td class="errname"><strong><a name="NOEXTPOWER">NOEXTPOWER</a></strong></td>
+<td class="errmess">External power is not connected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">External power is required. Connect the device to an external power supply.</td>
+</tr>
+
+<tr>
+<td class="errnum">197</td><td class="errname"><strong><a name="BADDUTYCYCLE">BADDUTYCYCLE</a></strong></td>
+<td class="errmess">Invalid duty cycle specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">You attempted to set the duty cycle to a value not supported by the hardware.</td>
+</tr>
+
+<tr>
+<td class="errnum">200-299</td><td class="errname"><strong><a name="200-299">200-299</a></strong></td>
+<td class="errmess">Internal 16-bit error</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Internal error occurred in the library. Refer to the specific errors below:</td>
+</tr>
+
+<tr>
+<td class="errnum">201</td><td class="errname"><strong><a name="CANT_LOCK_DMA_BUF">CANT_LOCK_DMA_BUF</a></strong></td>
+<td class="errmess">DMA buffer could not be locked.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">There is not enough physical memory to lock down enough DMA memory for this operation. Try closing out other applications, or installing additional RAM.</td>
+</tr>
+
+<tr>
+<td class="errnum">202</td><td class="errname"><strong><a name="DMA_IN_USE">DMA_IN_USE</a></strong></td>
+<td class="errmess">DMA already controlled by another driver.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The DMA controller is currently being used by another device, such as another DMA board or the floppy drive.</td>
+</tr>
+
+<tr>
+<td class="errnum">203</td><td class="errname"><strong><a name="BAD_MEM_HANDLE">BAD_MEM_HANDLE</a></strong></td>
+<td class="errmess">Invalid Windows memory handle.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The memory handle supplied is invalid. Memory handles supplied to library functions and methods should be allocated using cbWinBufAlloc()/WinBufAlloc(), and should not be de-allocated until BACKGROUND operations using this buffer are complete or cancelled with cbStopBackground()/StopBackground().</td>
+</tr>
+
+<tr>
+<td class="errnum">300-399</td><td class="errname"><strong><a name="300-399">300-399</a></strong></td>
+<td class="errmess">Internal 32-bit error. See specific errors below.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">304</td><td class="errname"><strong><a name="CFG_FILE_READ_FAILURE">CFG_FILE_READ_FAILURE</a></strong></td>
+<td class="errmess">Error reading from configuration file.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The program was unable to read the configuration file CB.CFG. Confirm that CB.CFG was not deleted, moved, or renamed since the software installation.</td>
+</tr>
+
+<tr>
+<td class="errnum">305</td><td class="errname"><strong><a name="CFG_FILE_WRITE_FAILURE">CFG_FILE_WRITE_FAILURE</a></strong></td>
+<td class="errmess">Error writing to configuration file.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The program was unable to write to the configuration file CB.CFG. Confirm that CB.CFG is present and that its attributes are not set for Read-only. Also, check that not more than one application is trying to access this 
+ file.</td>
+</tr>
+
+<tr>
+<td class="errnum">308</td><td class="errname"><strong><a name="CFGFILE_CANT_OPEN">CFGFILE_CANT_OPEN</a></strong></td>
+<td class="errmess">Cannot open configuration file.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The program was unable to open the configuration file CB.CFG. Confirm that CB.CFG was not deleted, moved, or renamed since the software installation.</td>
+</tr>
+
+<tr>
+<td class="errnum">325</td><td class="errname"><strong><a name="BAD_RTD_CONVERSION">BAD_RTD_CONVERSION</a></strong></td>
+<td class="errmess">Overflow of RTD conversion.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Either cbTIn()/TIn() or cbTInScan()/TInScan() returned an invalid temperature conversion. Confirm that the configuration matches the RTD type, and physical EXP board settings; pay particular attention to gain settings and RTD base resistance. Also, check that the RTD leads are securely attached to the EXP terminals. Finally, confirm that the board is measuring reasonable voltages via cbAIn()/AIn().</td>
+</tr>
+
+<tr>
+<td class="errnum">326</td><td class="errname"><strong><a name="NO_PCI_BIOS">NO_PCI_BIOS</a></strong></td>
+<td class="errmess">PCI BIOS not present on the PC.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Could not locate the BIOS for the PCI bus. Consult PC supplier for proper installation of the PCI BIOS.</td>
+</tr>
+
+<tr>
+<td class="errnum">327</td><td class="errname"><strong><a name="BAD_PCI_INDEX">BAD_PCI_INDEX</a></strong></td>
+<td class="errmess">Specified PCI board not detected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified PCI board was not detected. Check that the PCI board is securely installed into the PCI slot. Also, run InstaCal to locate/set valid base address and configuration.</td>
+</tr>
+
+<tr>
+<td class="errnum">328</td><td class="errname"><strong><a name="NO_PCI_BOARD">NO_PCI_BOARD</a></strong></td>
+<td class="errmess">Specified PCI board not detected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified PCI board was not detected. Check that the PCI board is securely installed into the PCI slot. Also, run InstaCal to locate/set valid base address and configuration.</td>
+</tr>
+
+
+<tr>
+<td class="errnum">334</td><td class="errname"><strong><a name="CANT_INSTALL_INT">CANT_INSTALL_INT</a></strong></td>
+<td class="errmess">Cannot install interrupt handler. IRQ already in use.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The device driver could not enable requested interrupt. Check that the selected IRQ is not already in use by another device. This error can also occur if a FOREGROUND scan was aborted; in such cases, rebooting the PC will correct the problem.</td>
+</tr>
+
+<tr>
+<td class="errnum">339</td><td class="errname"><strong><a name="CANT_MAP_PCM_CIS">CANT_MAP_PCM_CIS</a></strong></td>
+<td class="errmess">Unable to access Card Information Structure.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">A resource conflict between the specified PCMCIA or PC-Card device and another device prevents the system from allocating sufficient resources to map the onboard CIS.</td>
+</tr>
+
+<tr>
+<td class="errnum">343</td><td class="errname"><strong><a name="NOUSBBOARD">NO_USB_BOARD</a></strong></td>
+<td class="errmess">Specified USB board not detected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">344</td><td class="errname"><strong><a name="NOMOREFILES">NOMOREFILES</a></strong></td>
+<td class="errmess">No more files in the directory.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The end of the log file was reached before the file header was read.</td>
+</tr>
+
+<tr>
+<td class="errnum">345</td><td class="errname"><strong><a name="BADFILENUMBER">BADFILENUMBER</a></strong></td>
+<td class="errmess">No file exists for the specified file number.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified binary file number does not exist.</td>
+</tr>
+
+<tr>
+<td class="errnum">347</td><td class="errname"><strong><a name="LOSSOFDATA">LOSSOFDATA</a></strong></td>
+<td class="errmess">The file may not contain all of the data from the logging session because the logging session was not terminated properly.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The log file may be incomplete if the logging session is not properly terminated. Always end a logging session by pressing the data logging button until the LED turns off. Possible data loss may occur if the end of the log file is reached before the file header is read.</td>
+</tr>
+
+<tr>
+<td class="errnum">348</td><td class="errname"><strong><a name="INVALIDBINARYFILE">INVALIDBINARYFILE</a></strong></td>
+<td class="errmess">The file is not a valid MCC binary file.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The binary file was not logged from an MCC USB device with data logging capability, or the binary file was logged during a data logging session that was not properly terminated and is missing information.</td>
+</tr>
+
+<tr>
+<td class="errnum">349</td><td class="errname"><strong><a name="INVALIDDELIMITER">INVALIDDELIMITER</a></strong></td>
+<td class="errmess">Invalid delimiter specified for CSV file extension.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">When converting a binary log file to a comma-separated values text file (.CSV), the delimiter character must be set to a comma.</td>
+</tr>
+
+<tr>
+<td class="errnum">350</td><td class="errname"><strong><a name="NOBTHBOARD">NO_BTH_BOARD</a></strong></td>
+<td class="errmess">Specified Bluetooth board not detected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">351</td><td class="errname"><strong><a name="NONETBOARD">NO_NET_BOARD</a></strong></td>
+<td class="errmess">Specified Network board not detected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum"><a name="400-499">400-499</a></td><td class="errname"><strong><a name="PCMCIA">PCMCIA error</a></strong></td>
+<td class="errmess">Card &amp; Socket Service error. Contact the manufacturer.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum"><a name="500-599">500-599</a></td><td class="errname"><strong><a name="IntDos">Internal DOS error</a></strong></td>
+<td class="errmess">Contact the manufacturer.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum"><a name="600-699">600-699</a></td><td class="errname"><strong><a name="name">Internal Windows error</a></strong></td>
+<td class="errmess">Refer to specific errors below.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">603</td><td class="errname"><strong><a name="WIN_CANNOT_ENABLE_INT">WIN_CANNOT_ENABLE_INT</a></strong></td>
+<td class="errmess">Cannot enable interrupt. IRQ already in use.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The device driver could not enable requested interrupt. Check that the selected IRQ is not already in use by another device. This error can also occur if a FOREGROUND scan was aborted; in such cases, rebooting the PC will correct the problem.</td>
+</tr>
+
+<tr>
+<td class="errnum">605</td><td class="errname"><strong><a name="WIN_CANNOT_DISABLE_INT">WIN_CANNOT_DISABLE_INT</a></strong></td>
+<td class="errmess">Cannot disable interrupts.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The device driver was unable to disable the IRQ. This can occur when interrupts are generated too fast for the PC to complete servicing. For example, sampling at high frequencies (above ~2 kHz) with scan mode set for SINGLEIO can lead to this error. Frequently, an OVERRUN error accompanies this condition.</td>
+</tr>
+
+<tr>
+<td class="errnum">606</td><td class="errname"><strong><a name="WIN_CANT_PAGE_LOCK_BUFFER">WIN_CANT_PAGE_LOCK_BUFFER</a></strong></td>
+<td class="errmess">Insufficient memory to page lock data buffer.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">There is not enough physical memory to lock down the entire data buffer. Try closing out other applications, selecting smaller data buffers, or installing additional RAM.</td>
+</tr>
+
+<tr>
+<td class="errnum">630</td><td class="errname"><strong><a name="NO_PCM_CARD">NO_PCM_CARD</a></strong></td>
+<td class="errmess">PCM card not detected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified PCMCIA card was not detected. Confirm that the PCM card is securely plugged into PCMCIA slot. If the board continues to return this error, run InstaCal to reset the configuration.</td>
+</tr>
+
+<tr>
+<td class="errnum">801</td><td class="errname"><strong><a name="INVALIDGAINARRAYLENGTH">INVALIDGAINARRAYLENGTH</a></strong></td>
+<td class="errmess">The number of elements in the gain array must equal the number of channels in the scan.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This error is generated when WinBufToEngArray() is called with the number of elements in gainArray is not equal to the number of channels specified.  Make sure that the number of elements in the array is the same as the number of channels in the scan.</td>
+</tr>
+
+<tr>
+<td class="errnum">802</td><td class="errname"><strong><a name="INVALIDDIMENSION0LENGTH">INVALIDDIMENSION0LENGTH</a></strong></td>
+<td class="errmess">The length of dimension 0 in the data array must equal the number of channels in the scan.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">This error is generated when WinBufToEngArray() is called with the length of dimension 0 of EngUnits not equal to the number of channels specified. Make sure that the length of dimension 0 in the array is the same as the number of channels in the scan.</td>
+</tr>
+
+<tr>
+<td class="errnum">1000</td><td class="errname"><strong><a name="NOTEDSSENSOR">NOTEDSSENSOR</a></strong></td>
+<td class="errmess">No TEDS sensor was detected on the specified channel.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Connect a TEDS sensor to the specified channel.</td>
+</tr>
+
+<tr>
+<td class="errnum">1001</td><td class="errname"><strong><a name="INVALIDTEDSSENSOR">INVALIDTEDSSENSOR</a></strong></td>
+<td class="errmess">Connected TEDS sensor to the specified channel is not supported.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Connect a TEDS sensor that is supported by the hardware to the specified channel.</td>
+</tr>
+
+<tr>
+<td class="errnum">1002</td><td class="errname"><strong><a name="CALIBRATIONFAILED">CALIBRATIONFAILED</a></strong></td>
+<td class="errmess">Calibration failed.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The attempt to calibrate the device has failed.</td>
+</tr>
+
+
+<tr>
+<td class="errnum">1003</td><td class="errname"><strong><a name="BITUSEDFORTERMINALCOUNTSTATUS">BITUSEDFORTERMINALCOUNTSTATUS</a></strong></td>
+<td class="errmess">The specified bit is used for terminal count status.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The terminal count status must be disabled for a digital bit before it can be used for timer output or DIO operations.</td>
+</tr>
+
+<tr>
+<td class="errnum">1004</td><td class="errname"><strong><a name="PORTUSEDFORTERMINALCOUNTSTATUS">PORTUSEDFORTERMINALCOUNTSTATUS</a></strong></td>
+<td class="errmess">One or more bits on the specified port are used for terminal count status.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The terminal count status must be disabled for all digital bits before the port can be used for digital operations.</td>
+</tr>
+
+<tr>
+<td class="errnum">1005</td><td class="errname"><strong><a name="BADEXCITATION">BADEXCITATION</a></strong></td>
+<td class="errmess">Invalid excitation specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1006</td><td class="errname"><strong><a name="BADBRIDGETYPE">BADBRIDGETYPE</a></strong></td>
+<td class="errmess">Invalid bridge type specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1007</td><td class="errname"><strong><a name="BADLOADVAL">BADLOADVAL</a></strong></td>
+<td class="errmess">Invalid load value specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1008</td><td class="errname"><strong><a name="BADTICKSIZE">BADTICKSIZE</a></strong></td>
+<td class="errmess">Invalid tick size specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1009</td><td class="errname"><strong><a name="MINSLOPEVALREACHED">MINSLOPEVALREACHED</a></strong></td>
+<td class="errmess">Minimum slope value reached</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1010</td><td class="errname"><strong><a name="MAXSLOPEVALREACHED">MAXSLOPEVALREACHED</a></strong></td>
+<td class="errmess">Maximum slope value reached</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1011</td><td class="errname"><strong><a name="MINOFFSETVALREACHED">MINOFFSETVALREACHED</a></strong></td>
+<td class="errmess">Minimum offset value value reached</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1012</td><td class="errname"><strong><a name="MAXOFFSETVALREACHED">MAXOFFSETVALREACHED</a></strong></td>
+<td class="errmess">Maximum offset value value reached</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1013</td><td class="errname"><strong><a name="BTHCONNECTIONFAILED">BTHCONNECTIONFAILED</a></strong></td>
+<td class="errmess">Bluetooth connection failed</td></tr>
+<tr><td class="nort">&nbsp;</td><td class="errdesc" colspan="2">Verify the Bluetooth connection.</td>
+</tr>
+
+<tr>
+<td class="errnum">1014</td><td class="errname"><strong><a name="INVALIDBTHFRAME">INVALIDBTHFRAME</a></strong></td>
+<td class="errmess">Invalid Bluetooth frame</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">The specified Bluetooth frame is invalid.</td>
+</tr>
+
+<tr>
+<td class="errnum">1015</td><td class="errname"><strong><a name="BADTRIGEVENT">BADTRIGEVENT</a></strong></td>
+<td class="errmess">Invalid trigger event specified</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">Refer to board-specific information for valid values.</td>
+</tr>
+
+<tr>
+<td class="errnum">1016</td><td class="errname"><strong><a name="NETCONNECTIONFAILED">NETCONNECTIONFAILED</a></strong></td>
+<td class="errmess">Network connection failed</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1017</td><td class="errname"><strong><a name="DATASOCKETCONNECTIONFAILED">DATASOCKETCONNECTIONFAILED</a></strong></td>
+<td class="errmess">Data socket connection failed.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1019</td><td class="errname"><strong><a name="NETTIMEOUT">NETTIMEOUT</a></strong></td>
+<td class="errmess">Network device did not respond within expected time.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1020</td><td class="errname"><strong><a name="NETDEVNOTFOUND">NETDEVNOTFOUND</a></strong></td>
+<td class="errmess">Network device not found.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1021</td><td class="errname"><strong><a name="INVALIDCONNECTIONCODE">INVALIDCONNECTIONCODE</a></strong></td>
+<td class="errmess">Invalid connection code.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1022</td><td class="errname"><strong><a name="CONNECTIONCODEIGNORED">CONNECTIONCODEIGNORED</a></strong></td>
+<td class="errmess">Connection code ignored.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1023</td><td class="errname"><strong><a name="NETDEVINUSE">NETDEVINUSE</a></strong></td>
+<td class="errmess">Network device already in use.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1024</td><td class="errname"><strong><a name="NETDEVINUSEBYANOTHERPROC">NETDEVINUSEBYANOTHERPROC</a></strong></td>
+<td class="errmess">Network device already in use by another process.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1025</td><td class="errname"><strong><a name="SOCKETDISCONNECTED">SOCKETDISCONNECTED</a></strong></td>
+<td class="errmess">Socket disconnected.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1026</td><td class="errname"><strong><a name="BOARDNUMINUSE">BOARDNUMINUSE</a></strong></td>
+<td class="errmess">Board Number already in use.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1027</td><td class="errname"><strong><a name="DEVALREADYCREATED">DEVALREADYCREATED</a></strong></td>
+<td class="errmess">Specified DAQ device already created.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1028</td><td class="errname"><strong><a name="BOARDNOTEXIST">BOARDNOTEXIST</a></strong></td>
+<td class="errmess">Tried to release a board which doesn't exist.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1029</td><td class="errname"><strong><a name="INVALIDNETHOST">INVALIDNETHOST</a></strong></td>
+<td class="errmess">Invalid host specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1030</td><td class="errname"><strong><a name="INVALIDNETPORT">INVALIDNETPORT</a></strong></td>
+<td class="errmess">Invalid port specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1031</td><td class="errname"><strong><a name="INVALIDNETIFC">INVALIDNETIFC</a></strong></td>
+<td class="errmess">Invalid interface specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1032</td><td class="errname"><strong><a name="INVALIDAIINPUTMODE">INVALIDAIINPUTMODE</a></strong></td>
+<td class="errmess">Invalid input mode specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1033</td><td class="errname"><strong><a name="AIINPUTMODENOTCONFIGURABLE">AIINPUTMODENOTCONFIGURABLE</a></strong></td>
+<td class="errmess">Input mode not configurable.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1034</td><td class="errname"><strong><a name="INVALIDEXTPACEREDGE">INVALIDEXTPACEREDGE </a></strong></td>
+<td class="errmess">Invalid external pacer edge specified.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+<tr>
+<td class="errnum">1035</td><td class="errname"><strong><a name="CMREXCEEDED ">CMREXCEEDED  </a></strong></td>
+<td class="errmess">Common-mode voltage range exceeded.</td></tr>
+<tr><td class="nort">&nbsp;</td>
+<td class="errdesc" colspan="2">&nbsp;</td>
+</tr>
+
+</table>
+
+<br><br>
+<table class="bordered" width="80%" align="center">
+<tr><td><strong>INVALIDGAINARRAYLENGTH and INVALIDDIMENSION0LENGTH errors only occur in the .NET class library</strong>. The Universal Library will not print or stop if these errors occur, regardless of the error handling configuration specified by the call to MccService.ErrHandling. These errors must be checked by examining the ErrorInfo object returned from MccBoard.WinBufToEngArray.</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>ACalibrateData()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>ACalibrateData()</h1>
+
+<p>Calibrates the raw data collected by <a href="AInScan.htm">AInScan()</a> from boards with real time software calibration when the real time calibration has been turned off. The AInScan() method can return either raw A/D data or calibrated data, depending on whether or not the NoCalibrateData option was used.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbACalibrateData()">ACalibrateData</a>(ByVal numPoints As Integer, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal adData As Short()) As <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function ACalibrateData(ByVal numPoints As Integer, ByVal range As MccDaq.Range, ByVal adData As System.UInt16()) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo ACalibrateData(int numPoints, MccDaq.Range range, short[] adData)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo ACalibrateData(int numPoints, MccDaq.Range range, ushort[] adData)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function >ACalibrateData(ByVal numPoints As Integer, ByVal range As MccDaq.Range, ByRef adData As Short) As MccDaq.ErrorInfo</p>
+<br><br>
+<p class="code">Public Function ACalibrateData(ByVal numPoints As Integer, ByVal range As MccDaq.Range, ByRef adData As System.UInt16) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+
+<p class="code">public MccDaq.ErrorInfo ACalibrateData(int numPoints, MccDaq.Range, ref ushort adData)</p>
+
+<br><br><br>
+<p class="code">public MccDaq.ErrorInfo ACalibrateData(int numPoints, MccDaq.Range range, ref short adData)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">The number of samples to convert.</p>
+
+<p class="indent1">range</p>
+<p class="indent2">The programmable gain/range used when the data was collected. Refer to board specific information for a list of the <a href="javascript:void(0)" onclick="rangePopup()">supported A/D ranges</a> of each board.</p>
+
+<p class="indent1"><em>adData</em></p>
+<p class="indent2">Reference to data array.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	
+	<li>adData - Converted data</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>When collecting data using <a href="AInScan.htm">AInScan()</a> with the NoCalibrateData option, use this method to calibrate the data after it is collected.</li>
+	<li class="none">The name of the array must match that used in <a href="AInScan.htm">AInScan()</a> or <a href="../Windows_Memory_Management_Functions_for_NET/WinBufToArray.htm">WinBufToArray()</a>.</li>
+		<li class="none">Applying software calibration factors in real time on a per-sample basis eats up machine cycles. If your CPU is slow, or if processing time is at a premium, withhold calibration until after the acquisition run is complete. Turning off real-time software calibration saves CPU time during a high-speed acquisition run.</li>
+
+<li>Processor speed is a factor for DMA transfers and for real-time software calibration. Processors of less than 150&nbsp;MHz Pentium class may impose speed limits below the capability of the board (refer to board-specific information.) If your processor is less than a 150&nbsp;MHz Pentium, and you need an acquisition speed in excess of 200&nbsp;kHz, use the NoCalibrateData option to a turn off real-time software calibration and save CPU time. After the acquisition is run, calibrate the data with ACalibrateData().</li>
+</ul>
+
+</body>
+</html>

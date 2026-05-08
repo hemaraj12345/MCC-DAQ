@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DaqSetTrigger()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)=======================================================-->
+<body>
+
+<h1>DaqSetTrigger()</h1>
+<p>Selects the trigger source and sets up its parameters. This trigger is used to initiate or terminate an acquisition using the <a href="DaqInScan.htm">DaqInScan()</a> function if the ExtTrigger option is selected. This method only works with boards that support synchronous output.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDaqSetTrigger()">DaqSetTrigger</a>(ByVal  trigSource As <a href="javascript:void(0)" onclick="triggersourcePopup()">MccDaq.TriggerSource</a>, ByVal trigSense <a href="javascript:void(0)" onclick="triggersensitivityPopup()">MccDaq.TriggerSensitivity</a>, ByVal trigChan As Integer, ByVal chanType As <a href="javascript:void(0)" onclick="channeltypePopup()">MccDaq.ChannelType</a>, ByVal gain As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal level As Single, ByVal variance As Single, ByVal trigEvent As <a href="javascript:void(0)" onclick="triggereventPopup()">MccDaq.TriggerEvent</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C#.NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DaqSetTrigger(<a href="javascript:void(0)" onclick="triggersourcePopup()">MccDaq.TriggerSource</a> trigSource, <a href="javascript:void(0)" onclick="triggersensitivityPopup()">MccDaq.TriggerSensitivity</a> trigSense, int trigChan, <a href="javascript:void(0)" onclick="channeltypePopup()">MccDaq.ChannelType</a> chanType, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a> gain, float level, float variance, <a href="javascript:void(0)" onclick="triggereventPopup()">MccDaq.TriggerEvent</a> trigEvent)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>trigSource</em></p>
+<p class="indent2">Specifies the type of triggering based on the external trigger source.</p>
+<p class="indent2">All of the trigSource settings are <a href="javascript:void(0)" onclick="triggersourcePopup()">MccDaq.TriggerSource</a> enumerated constants. Set it to one of the constants in the <a href="#trigSource">trigSource parameter values</a> section below.</p>
+
+<p class="indent1"><em>trigSense</em></p>
+<p class="indent2">Specifies the trigger sensitivity. The trigger sensitivity normally defines the way in which a trigger event is detected based upon the characteristics of the trigger input signal. Often, it defines the way in which the trigger input signal(s) should be compared to the trigger level parameter value.</p>
+<p class="indent2">All of the trigSense settings are <a href="javascript:void(0)" onclick="triggersensitivityPopup()">MccDaq.TriggerSensitivity</a> enumerated constants. Set it to one of the constants in the <a href="#trigSense">trigSense parameter values</a> section below.</p>
+
+<p class="indent1"><em>trigChan</em></p>
+<p class="indent2">The trigger channel. This channel must be a configured channel in the channel array (refer to <a href="DaqInScan.htm">DaqInScan()</a>).</p>
+
+<p class="indent1"><em>chanType</em></p>
+<p class="indent2">The channel type. All of the chanType settings are MccDaq.ChannelType enumerated constants. chanType should match the channel type setting for the trigger channel configured using the <a href="DaqInScan.htm">DaqInScan()</a> method.</p>
+
+<p class="indent1"><em>gain</em></p>
+<p class="indent2">The trigger channel gain code. If the device has programmable gain, this parameter should match the gain code setting when the channel is configured using the <a href="DaqInScan.htm">DaqInScan()</a> method. The gain parameter is ignored if trigChan is not an analog channel.</p>
+
+<p class="indent1"><em>level</em></p>
+<p class="indent2">A single precision floating point value which represents, in engineering units, the level at or around which the trigger event should be detected.</p>
+<p class="indent2">This option is used for trigger types that depend on an input channel comparison to detect the start trigger or stop trigger event.</p>
+<p class="indent2">The actual level at which the trigger event is detected depends upon trigger sensing and variability. Refer to the <a href="#TriggerLevels">Trigger levels</a> section below for more information.</p>
+
+<p class="indent1"><em>variance</em></p>
+<p class="indent2">A single-precision floating point value which represents, in engineering units, the amount that the trigger event can vary from the level parameter.</p>
+<p class="indent2">While the TrigSense parameter indicates the direction of the input signal relative to the level parameter, the variance parameter specifies the degree to which the input signal can vary relative to the level parameter.</p>
+
+<p class="indent1"><em>trigEvent</em></p>
+<p class="indent2">Specifies the trigger event type. Valid values indicate either a start trigger event (MccDaq.TriggerEvent.Start) or a stop trigger event (MccDaq.TriggerEvent.Stop).</p>
+<p class="indent2">Start: The start trigger event defines the conditions under which post-trigger acquisition data collection should be initiated or triggered. The start trigger event can vary in complexity from starting immediately, to starting on complex channel value definitions.</p>
+<p class="indent2">Stop: The stop trigger event signals the current data acquisition process to terminate. The stop event can be as simple as that of a scan count, or as complex as involving a channel value level condition.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- trigSource parameter values ==========================================-->
+<h3><a name="trigSource" href="javascript:void(0)" onclick="triggersourcePopup()">trigSource</a> parameter values</h3>
+ 
+<table class="bordered" width="90%" align="center" summary="trigSource parameter values">
+<tr><td width="25%">TrigImmediate</td><td>Start trigger event only. Acquisition begins immediately upon invocation the <a href="DaqInScan.htm">DaqInScan()</a> method. No 
+ pre-trigger data acquisition is possible with this trigger type.</td></tr>
+<tr><td>TrigExtTTL</td><td>Start trigger event only. Acquisition begins on the selectable edge of an external TTL signal. No pre-trigger data acquisition is possible with this trigger type.</td></tr>
+
+<tr><td>TrigAnalogHW</td><td>Start trigger event only. Acquisition begins upon a selectable criteria of the input signal (above level, below level, rising edge, etc.) trigChan must be defined as the first channel in the channel scan group. No pre-trigger data acquisition is possible with this trigger type.</td></tr>
+
+<tr><td>TrigAnalogSW</td><td>Post-trigger data acquisition begins upon a selectable criteria of the input signal (above level, below level, rising edge, etc.)</td></tr>
+<tr><td>TrigDigPattern</td><td>Post-trigger data acquisition beings upon receiving a specified digital pattern on the specified digital port.</td></tr>
+
+<tr><td>TrigCounter</td><td>Post-trigger data acquisition begins upon detection of specified counter criteria.</td></tr>
+
+<tr><td>TrigScanCount</td><td>Stop trigger event only. Stops collecting post-trigger data when the specified number of post-trigger scans are completed.</td></tr>
+
+</table>
+
+<!-- trigSense parameter values ============================================-->
+<h3><a name="trigSense" href="javascript:void(0)" onclick="triggersensitivityPopup()">trigSense</a> parameter values</h3>
+
+<table class="bordered" width="90%" align="center" summary="trigSense parameter values">
+<tr><td width="25%">RisingEdge</td><td>Triggers when the signal goes from low to high (TTL trigger), or rises through a specified level (hardware analog, software analog, and counter).</td></tr>
+
+<tr><td>FallingEdge</td><td>Triggers when the signal goes from high to low (TTL trigger), or falls through a specified level (hardware analog, software analog, and counter).</td></tr>
+
+<tr><td>AboveLevel</td><td>Triggers when the signal is above a specified level (hardware analog, software analog, counter, and digital pattern).</td></tr>
+
+<tr><td>BelowLevel</td><td>Triggers when the signal is below a specified level (hardware analog, software analog, counter, and digital pattern).</td></tr>
+
+<tr><td>EqLevel</td><td>Triggers when the signal equals a specified level (hardware analog, software analog, counter, and digital pattern).</td></tr>
+
+<tr><td>NeLevel</td><td>Triggers when the signal does not equal a specified level (hardware analog, software analog, counter, and digital pattern).</td></tr>
+
+<tr><td>HighLevel</td><td>Triggers when the signal is 5V (logic HIGH or &quot;1&quot;).</td></tr>
+
+<tr><td>LowLevel</td><td>Triggers when the signal is 0V (logic LOW or &quot;0&quot;).</td></tr>
+</table>
+
+<!--  trigger levels ==========================================================-->
+<h3><a name="TriggerLevels">Trigger levels</a></h3>
+
+<p>The actual level at which the trigger event is detected depends upon trigger sensing and variability. The various ranges of possible values for the level parameter based on the trigger source are:</p>
+
+<ul>	
+	<li>TrigAnalogHW: The voltage used to define the trigger level. Trigger detection is performed in hardware.</li>	
+	<li>TrigAnalogSW: The voltage used to define the trigger level. Trigger detection is performed in software.</li>	
+	<li>TrigDigPattern: Sets the bit pattern for the digital channel trigger. Choices are:</li>
+	<li class="none">0.0 (no bits set): 255.0 (all bits set) for 8-bit digital ports.</li>
+	<li class="none">0.0 (no bits set): 65,535.0 (all bits set) for 16-bit digital ports.</li>
+	<li>TrigCounter: Selects either Pulse or Totalize counter values (0.0 &ndash; 65,535).</li>
+	<li>TrigImmediate: Ignored</li>
+	<li>TrigScanCount: Ignored</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- Trigger start and stop criteria =========================================-->
+<h3>Trigger start and stop criteria</h3>
+
+<p>The table below lists the trigger start and stop criteria based on the selected trigger type and sensitivity.</p>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="25%"><strong>Trigger Start/Stop Source (trigSource)</strong></td><td width="20%"><strong>Trigger Sensitivity (trigSense)</strong></td><td><strong>Trigger Start/Stop Criteria</strong></td></tr>
+
+<tr><td rowspan="4">TrigAnalogHW<br>(Start trigger event only)</td>
+<td>RisingEdge</td><td>Triggers when the signal value &lt; (level &ndash; variance). Then, the signal value &gt; level.</td></tr>
+
+<tr><td>FallingEdge</td><td>Triggers when the signal value &gt; (level + variance). Then, the signal value &lt; level.</td></tr>
+<tr><td>AboveLevel</td><td>Triggers when the signal value &gt; (level).</td></tr>
+<tr><td>BelowLevel</td><td>Triggers when the signal value &lt; (level).</td></tr>
+
+<tr><td rowspan="6">TrigAnalogSW</td><td>RisingEdge</td><td>Triggers/stops when the signal value &lt; (level &ndash; variance). Then, the signal value &gt; level.</td></tr>
+<tr><td>FallingEdge</td><td>Triggers/stops when the signal value &gt; (level + variance). Then, the signal value &lt; level.</td></tr>
+<tr><td>AboveLevel</td><td>Triggers/stops when the signal value &gt; (level).</td></tr>
+<tr><td>BelowLevel</td><td>Triggers/stops when the signal value &lt; (level).</td></tr>
+<tr><td>EqLevel</td><td>Triggers/stops when (level &ndash; variance) &lt; signal value &lt; (level + variance).</td></tr>
+<tr><td>NeLevel</td><td>Triggers/stops when the signal value &lt; (level &ndash; variance) OR when the signal value &gt; (level + variance).</td></tr>
+
+<tr><td rowspan="4">TrigDigPattern</td><td>AboveLevel</td><td>Triggers/stops when the (digital port value AND (bitwise) variance) &gt; (level AND (bitwise) variance).</td></tr>
+<tr><td>BelowLevel</td><td>Triggers/stops when the (digital port value AND (bitwise) variance) &lt; (level AND (bitwise) variance).</td></tr>
+<tr><td>EqLevel</td><td>Triggers/stops when the (digital port value AND (bitwise) variance) = (level AND (bitwise) variance).</td></tr>
+<tr><td>NeLevel</td><td>Triggers/stops when the (digital port value AND (bitwise) variance) != (level AND (bitwise) variance).</td></tr>
+
+<tr><td rowspan="6">TrigCounter</td><td>RisingEdge</td><td>Triggers/stops when the counter channel &lt; (level &ndash; variance). Then, the counter channel &gt; level.</td></tr>
+<tr><td>FallingEdge</td><td>Triggers/stops when counter channel &gt; (level + variance). Then, the counter channel &lt; level.</td></tr>
+<tr><td>AboveLevel</td><td>Triggers/stops when the counter channel &gt; (level &ndash; variance).</td></tr>
+<tr><td>BelowLevel</td><td>Triggers/stops when the counter channel &lt; (level + variance).</td></tr>
+<tr><td>EqLevel</td><td>Triggers/stops when (level &ndash; variance) &lt; counter channel &lt; (level + variance).</td></tr>
+<tr><td>NeLevel</td><td>Triggers/stops when the counter channel &lt; (level &ndash; variance) OR when the counter channel &gt; (level + variance).</td></tr>
+</table>
+
+</body>
+</html>

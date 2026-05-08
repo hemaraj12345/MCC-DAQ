@@ -1,0 +1,71 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>C8254Config()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>C8254Config()</h1>
+<p>Configures 8254 counter for desired operation. This method can only be used with 8254 counters.</p>
+
+<p>For more information, refer to the 82C54 data sheet (82C54.pdf) in the <em>Documents</em> subdirectory where the UL is installed (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbC8254Config()">C8254Config</a>(ByVal counterNum As Integer, ByVal config As <a href="javascript:void(0)" onclick="c8254modePopup()">MccDaq.C8254Mode</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> C8254Config(int counterNum, <a href="javascript:void(0)" onclick="c8254modePopup()">MccDaq.C8254Mode</a> config)</p>
+
+<!-- Parameters ====================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>counterNum</em></p>
+<p class="indent2">Selects one of the counter channels. An 8254 has three counters. The value may be 1 &ndash; n, where n is the number of 8254 counters on the board (refer to the board-specific information in the <em>UL Users Guide</em>).</p>
+
+<p class="indent1"><em>config</em></p>
+<p class="indent2">Refer to the 8254 data sheet for a detailed description of each of the configurations. Set it to one of the constants in the <a href="#config">config parameter values</a> section below.</p>
+
+<!-- Returns ======================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- config parameter values ======================================-->
+<h3><a name="config">config parameter values</a></h3>
+
+<p>All of the config settings are MccDaq.C8254Mode enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the C8254Mode enumeration (for example, variable = MccDaq.C8254Mode.HighOnLastCount, variable = MccDaq.C8254Mode.LastShot, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="config parameter values">
+<tr><td width="20%">HardwareStrobe</td><td>Output of counter (OUT N) pulses low for one clock cycle on terminal count. Count starts on rising edge at GATE N input. See Mode 5 in the 8254 data sheet (82C54.pdf) in the <em>Documents</em> subdirectory where the UL is installed (C:/Program files/Measurement Computing/DAQby default).</td></tr>
+
+<tr><td>HighOnLastCount</td><td>Output of counter (OUT N) transitions from low to high on terminal count and remains high until reset. See Mode 0 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>OneShot</td><td>Output of counter (OUT N) transitions from high to low on rising edge of GATE N, then back to high on terminal count. See Mode 1 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>RateGenerator</td><td>Output of counter (OUT N) pulses low for one clock cycle on terminal count, reloads counter and recycles. See Mode 2 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>SoftwareStrobe</td><td>Output of counter (OUT N) pulses low for one clock cycle on terminal count. Count starts after counter is loaded. See Mode 4 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>SquareWave</td><td>Output of counter (OUT N) is high for count &lt; 1/2 terminal count then low until terminal count, whereupon it recycles. This mode generates a square wave. See Mode 3 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+</table>
+
+</body>
+
+</html>

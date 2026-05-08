@@ -1,0 +1,53 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogGetAIInfo()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogGetAIInfo()</h1>
+
+<p>Returns the channel number and unit value of each analog input channel logged in a binary file.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogGetAIInfo(char* Filename, int* ChannelNumbers, int* Units)</p>
+ 
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogGetAIInfo(ByVal Filename$, ByRef ChannelNumbers&, ByRef Units&) As Long</p>
+
+<!-- Arguments ==========================================================--> 
+<h2>Arguments</h2>
+
+<p class="indent1"><em>Filename</em></p>
+<p class="indent2">The name of the file to retrieve the information.</p>
+
+<p class="indent1"><em>ChannelNumbers</em></p>
+<p class="indent2">An array that contains the analog input channel numbers logged in the file.</p>
+
+<p class="indent1"><em>Units</em></p>
+<p class="indent2">An array that contains the unit values set for the device in InstaCal for each analog input channel logged in the file. </p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>ChannelNumbers &ndash; Returns the analog input channel numbers logged in the binary file.</li>
+	<li>Units &ndash; Returns the unit values set for the device in InstaCal for each analog input channel logged in the binary file. Returned values include:</li>
+	<li class="none">0 = Units_Temperature</li>
+	<li class="none">1 = Units_Raw</li>
+</ul>
+
+</body>
+</html>

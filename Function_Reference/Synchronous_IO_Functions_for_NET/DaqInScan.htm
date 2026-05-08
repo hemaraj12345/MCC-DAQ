@@ -1,0 +1,164 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DaqInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DaqInScan()</h1>
+<p>Scans analog, digital, counter, and temperature input channels synchronously, and stores the samples in an array. This method only works with boards that support synchronous input.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+ 
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDaqInScan()">DaqInScan</a>(ByVal chanArray As Short(), ByVal chanTypeArray As <a href="javascript:void(0)" onclick="channeltypePopup()">MccDaq.ChannelType</a>,ByVal gainArray as <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal chanCount As Integer, ByRef rate As Integer, ByRef pretrigCount As Integer, ByRef totalCount As Integer, ByVal memHandle As IntPtr, ByVal options <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DaqInScan(short[] chanArray, <a href="javascript:void(0)" onclick="channeltypePopup()">MccDaq.ChannelType[]</a> chanTypeArray, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>[] gainArray, int chanCount, ref int rate, ref int pretrigCount, ref int totalCount, IntPtr memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function DaqInScan(ByVal chanArray As Short( ), ByVal chanTypeArray As <a href="javascript:void(0)" onclick="channeltypePopup()">MccDaq.ChannelType</a>,ByVal gainArray as <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal chanCount As Integer, ByRef rate As Integer, ByRef pretrigCount As Integer, ByRef totalCount As Integer, ByVal memHandle As Integer, ByVal  options <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DaqInScan(short[] chanArray, <a href="javascript:void(0)" onclick="channeltypePopup()">MccDaq.ChannelType</a>[] chanTypeArray, <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>[] gainArray, int chanCount, ref int rate, ref int pretrigCount, ref int totalCount, int memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>chanArray</em></p>
+<p class="indent2">Array containing channel values. Valid channel values are analog input channels, digital ports, counter input channels, and temperature input channels on the device.</p>
+
+<p class="indent1"><em>chanTypeArray</em></p>
+<p class="indent2">Array containing channel types. Each element of this array defines the type of the corresponding element in the chanArray. </p>
+
+<p class="indent2">All of the chanTypeArray settings are MccDaq.ChannelType enumerated constants. Set it to one of the constants in the <a href="#chanTypeArray">chanTypeArray parameter values</a> section below.</p>
+
+<p class="indent1"><em>gainArray</em></p>
+<p class="indent2">Array containing A/D range codes. If the corresponding element in the chanArray is not an analog input channel, the range code for this channel is ignored.</p>
+
+<p class="indent2">All of the gainArray settings are <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a> enumerated constants. Set to any range that is supported by the selected A/D board. Refer to the board-specific information in the <em>Universal Library User's Guide</em> for a list of the supported A/D ranges of each device.</p>
+
+<p class="indent1"><em>chanCount</em></p>
+<p class="indent2">Number of elements in each of the three arrays - chanArray, chanTypeArray, and gainArray.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">The sample rate at which samples are acquired, in samples per second per channel. rate also returns the value of the actual rate set, which may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>pretrigCount</em></p>
+<p class="indent2">Sets the number of pre-trigger samples to collect. Specifies the number of samples to collect before the trigger occurs. This method won't run in pre-trigger mode if preTrigCount is set to zero. preTrigCount is ignored if the ExtTrigger option is not specified.</p>
+<p class="indent2">pretrigCount also returns the value of the actual pre-trigger count set, which may be different from the set pre-trigger count because pre-trigger count must be a multiple of the channel count (chanCount).</p>
+<p class="indent2">pretrigCount must be evenly divisible by the number of channels being scanned (chanCount). If it is not, this method adjusts the number (down) to the next valid value, and returns that value to the pretrigCount parameter.</p>
+
+<p class="indent1"><em>totalCount</em></p>
+<p class="indent2">Total number of samples to collect. Specifies the total number of samples to collect and store in the buffer. totalCount must be greater than pretrigCount.</p>
+<p class="indent2">totalCount also returns the value of the actual total count set, which may be different from the requested total count, because total count must be a multiple of the channel count (chanCount).</p>
+<p class="indent2">totalCount must be evenly divisible by the number of channels being scanned (chanCount). If it is not, this method adjusts the number (down) to the next valid value, and returns that value to the totalCount parameter.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated. For 16-bit data, create the buffer with <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAllocEx.htm">WinBufAllocEx()</a>. For data that is &gt;16-bit and &#8804;32-bit, use <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>. For data that is &gt;32-bit and &#8804;64-bit, use <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc64Ex.htm">WinBufAlloc64Ex()</a>. When using scaled data, use  <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a>.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. All of the options settings are <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> enumerated constants. This field may contain any combination of non-contradictory choices in the <a href="#options">options parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>rate &ndash; Actual sampling rate used.</li>	
+	<li>preTrigCount &ndash; Actual pre-trigger count used.</li>	
+	<li>totalCount &ndash; Actual total count used.</li>	
+	<li>memHandle - Collected data returned via the Windows buffer.</li>
+</ul>
+
+<!--  parameter values ==========================================================-->
+<h3><a name="chanTypeArray" href="javascript:void(0)" onclick="channeltypePopup()">chanTypeArray</a> parameter values</h3>
+ 
+<table class="bordered" width="90%" align="center" summary="chanTypeArray parameter values">
+<tr><td width="20%">Analog</td><td>Analog input channel.</td></tr>
+<tr><td width="18%">AnalogSE</td><td>Analog input channel, single-ended mode.</td></tr>
+<tr><td width="18%">ANALOGDiff</td><td>Analog input channel, differential mode.</td></tr>
+
+<tr><td width="18%">Digital</td><td>Digital port; not programmable.</td></tr>
+<tr><td>Digital8</td><td>8-bit digital input port.</td></tr>
+<tr><td>Digital16</td><td>16-bit digital input port. (FirstPortA only)</td></tr>
+<tr><td>PadZero</td><td>Placeholder channel; fills the corresponding data elements with zero.</td></tr>
+
+<tr><td>CJC</td><td>CJC channel.</td></tr>
+
+<tr><td>Ctr</td><td>Counter channel.</td></tr>
+<tr><td>Ctr16</td><td>16-bit counter.</td></tr>
+<tr><td>Ctr32Low</td><td>Lower 16-bits of a 32-bit counter.</td></tr>
+<tr><td>Ctr32High</td><td>Upper 16-bits of a 32-bit counter.</td></tr>
+
+<tr><td>CtrBank0</td><td>Bank 0 of a counter.</td></tr>
+<tr><td>CtrBank1</td><td>Bank 1 of a counter.</td></tr>
+<tr><td>CtrBank2</td><td>Bank 2 of a counter.</td></tr>
+<tr><td>CtrBank3</td><td>Bank 3 of a counter.</td></tr>
+
+
+<tr><td>SetpointStatus</td><td>The setpoint status register. This is a bit field indicating the state of each of the setpoints. A &quot;1&quot; indicates that the setpoint criteria has been met.</td></tr>
+
+<tr><td>TC</td><td>Thermocouple channel.<br><br>The <a href="../Miscellaneous_Functions_for_NET/GetTCValues.htm">GetTCValues()</a> method can be used to convert raw thermocouple data to data on a temperature scale (MccDaq.TempScale.Celsius, MccDaq.TempScale.Fahrenheit or MccDaq.TempScale.Kelvin). <br><br><strong>Note</strong>: If at least one TC channel is listed in the channel array, and averaging is enabled for that channel, the averaging will be applied to all of the channels listed in the channel array.</td></tr>
+</table>
+
+<!--  flag values ==========================================================-->
+<h3>chanTypeArray flag values</h3>
+
+<table class="bordered" width="90%" align="center" summary="chanTypeArray flag values">
+<tr><td width="20%">SetpointEnable</td><td>Enables a setpoint. When this option is specified, it must be OR'ed with the ChanTypeArray parameter values.<br><br>You set the setpoint criteria with the <a href="DaqSetSetpoints.htm">DaqSetSetpoints()</a> method. The number of channels set with the SetpointEnable flag must match the number of setpoints set by the DaqSetSetpoints() method's setpointCount parameter.</td></tr>
+</table>
+
+<!--  parameter values ==========================================================-->
+<h3><a name="options" href="javascript:void(0)" onclick="scanoptionsPopup()">options</a> parameter values</h3>
+
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+<tr><td width="20%">Background</td><td>When the Background option is used, control returns immediately to the next line in your program, and the data collection from the counters into the buffer continues in the background. If the Background option is not used, the DaqInScan() method does not return to your program until all of the requested data has been collected and returned to the buffer.<br><br>Use <a href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> with <a href="../../Enumerations/MccDaq.FunctionType.htm">DaqiFunction</a> to check on the status of the background operation. Use <a  href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with DaqiFunction to terminate the background process before it has completed. Execute StopBackground() after normal termination of all background functions in order to clear variables and flags.</td></tr>
+
+<tr><td>BlockIo</td><td>A/D transfers are handled in blocks (by REP-INSW for example). <strong>BlockIo is not recommended for slow acquisition rates.</strong> If the rate of acquisition is very slow (for example less than 200 Hz) BlockIo is probably not the best choice for transfer mode. The reason for this is that status for the operation is not available until one packet of data has been collected (typically 512 samples). The implication is that if acquiring 100 samples at 100 Hz using BlockIo, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>Continuous</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is to use StopBackground() with DaqiFunction. Normally, this option should be used in combination with Background so that your program will regain control.</td></tr>
+
+<tr><td>ExtClock</td><td>If this option is used, conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal. When this option is used the rate argument is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>ExtTrigger</td><td>If this option is specified, the sampling will not begin until the trigger condition is met (refer to the <a href="DaqSetTrigger.htm">DaqSetTrigger()</a> method).</td></tr>
+
+<tr><td>HighResRate</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>NoCalibrateData</td><td>Turns off real-time software calibration for boards which are software calibrated, by applying calibration factors to the data on a sample by sample basis as it is acquired.
+<br><br>Turning off software calibration saves CPU time during a high speed acquisition run, which may be required if your processor is less than a 150 MHz Pentium and you require an acquisition speed faster than 200 kHz. These numbers may not apply to your system. Only trial will tell for sure. DO NOT use this option if you do not have to. If this option is used, the data must be calibrated after the acquisition run with the ACalibrateData() method.</td></tr>
+
+<tr><td>NoClear</td><td>Disables the clearing of counters when the scan starts.</td></tr>
+
+<tr><td>RetrigMode</td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch 
+ of data. You can specify the number of samples in the scan for each trigger event (described below). The RetrigMode option can be used with the Continuous option to continue arming the trigger until StopBackground() is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count (retrigCount). Use <a href="../Configuration_Functions_for_NET/SetAdRetrigCount.htm">SetAdRetrigCount()</a> to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the AInScan() numPoints parameter, the trigger count is set to the value of numPoints.
+<br><br>Specify the Continuous option with the trigger count set to zero to fill the buffer with numPoints samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td><a name="scaledata">ScaleData</a></td><td>Converts raw scan data  &mdash; to voltage, temperature, and so on, depending upon the selected channel sensor category &mdash; during the analog input scan, and puts the scaled data directly into the user buffer. The user buffer should have been allocated with <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a>. <br>
+Results using ScaleData may be slightly different from results using <a href="../Miscellaneous_Functions_for_NET/ToEngUnits.htm">ToEngUnits()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use ToEngUnits().</td></tr>
+
+<tr><td>SingleIo</td><td>A/D transfers to memory are initiated by an interrupt. One interrupt per conversion. Rates attainable using SingleIo are PC-dependent and generally less than 10 kHz.</td></tr>
+
+</table>
+
+</body>
+</html>

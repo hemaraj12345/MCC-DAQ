@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbPulseOutStart()</title>	
+	
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!-- Body ==========================================================-->
+<body>
+<h1>cbPulseOutStart()</h1>
+
+<p>Starts a timer to generate digital pulses at a specified frequency and duty cycle. Use <a href="cbPulseOutStop.htm">cbPulseOutStop()</a> to stop the output.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbPulseOutStart (int BoardNum, int TimerNum, double *Frequency, double *DutyCycle, unsigned int PulseCount, double *InitialDelay, int IdleState, int Options);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbPulseOutStart(ByVal BoardNum&, ByVal TimerNum&, Frequency#, DutyCycle#, ByVal PulseCount&, InitialDelay#, ByVal IdleState&, ByVal Options&) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have a pulse-type counter.</p>
+ 
+<p class="indent1"><em>TimerNum</em></p>
+<p class="indent2">The timer to start output pulses. Valid values are zero (0) up to the number of timers on the board &ndash; 1.</p>
+
+<p class="indent1"><em>Frequency</em></p>
+<p class="indent2">The desired square wave frequency in Hz. The timer clock will be divided down by integer values to calculate the frequency. The actual frequency output will be returned. Valid values are dependent on the timer clock and  timer resolution.</p>
+
+<p class="indent1"><em>DutyCycle</em></p>
+<p class="indent2">The width of the pulse divided by the pulse period. This ratio is used with the frequency value to determine the pulse width and the interval between pulses.</p>
+
+<p class="indent1"><em>PulseCount</em></p>
+<p class="indent2">The number of pulses to generate. Setting the pulse count to zero will result in pulses being generated until the <a href="cbPulseOutStop.htm">cbPulseOutStop()</a> function is called.</p>
+
+<p class="indent1"><em>InitialDelay</em></p>
+<p class="indent2">The amount of time in seconds to delay before starting the timer output after enabling the output.</p>
+
+<p class="indent1"><em>IdleState</em></p>
+<p class="indent2">The resting state of the output. Set it to one of the IdleState constants. Choices are:</p>
+<p class="indent2">0 = IDLE_LOW<br>1 = IDLE_HIGH</p>
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. This field may contain any combination of non-contradictory choices from the values listed in the <a href="#OptionsArgumentValues">Options argument values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>Frequency &ndash; the actual frequency set.</li>
+</ul>
+
+
+<h3><a name="OptionsArgumentValues"></a>Options argument values</h3>
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+<tr><td width="20%">Exttrigger</td><td>If this option is specified, output pulses are not generated until the trigger condition is met. You can set the trigger condition to rising edge, falling edge, or the level of the digital trigger input (TTL) with the <a href="../Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function. Refer to board-specific information.</td></tr>
+</table>
+
+</body>
+</html>

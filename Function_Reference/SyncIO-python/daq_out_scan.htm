@@ -1,0 +1,92 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>daq_out_scan()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>daq_out_scan()</h1>
+
+<p>Outputs values synchronously to analog output channels and digital output ports. This function only works with boards that support synchronous output.</p>
+
+<!-- Prototype ======================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1 code1">daq_out_scan(board_num, chan_list, chan_type_list, gain_list, chan_count, rate, count, memhandle, options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>chan_list (list of int or <a href="../../Enumerations/py.DigitalPortType.htm">DigitalPortType</a>)</em></p>
+<p class="indent2">List containing channel values. Valid channel values are analog output channels and digital ports.</p>
+
+<p class="indent1"><em>chan_type_list (list of<a href="../../Enumerations/py.ChannelType.htm">ChannelType</a>) </em></p>
+<p class="indent2">Array containing channel types. Each element of this array defines the type of the corresponding element in the chan_list. Set to one of the constants in the <a href="#chan_type_list">chan_type_list parameter value</a> section below.</p>
+
+<p class="indent1"><em>gain_list (list of <a href="../../Enumerations/py.ULRange.htm">ULRange</a>) </em></p>
+<p class="indent2">List containing A/D range codes. If the corresponding element in the chan_list is not an analog input channel, the range code for this channel is ignored.</p>
+
+<p class="indent1"><em>chan_count (int)</em></p>
+<p class="indent2">Number of elements in each of the three lists - chan_list, chan_type_list, and gain_list.</p>
+
+<p class="indent1"><em>rate (int) </em></p>
+<p class="indent2">Sample rate in scans per second. The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">Sets the total number of values to output.</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated. For 16-bit data, create the buffer with <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a>. For data that is &gt; 16-bit and &#8804; 32-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a>. For data that is &gt; 32-bit and &#8804; 64-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a>. When using scaled data, use <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>  You can load the data values with <a href="../Win-mem-mgmt-python/win_array_to_buf.htm">win_array_to_buf()</a> or <a href="../Win-mem-mgmt-python/scaled_win_array_to_buf.htm">scaled_win_array_to_buf()</a> (for scaled data).</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Flags that control various options. May contain any combination of non-contradictory choices in the <a href="#options">options parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>actual_rate (int) &ndash; The actual rate set, which may be different from the user specified rate due to pacer limitations.</li>
+</ul>
+
+<!-- ChanTypeArray parameter values ====================================-->
+<h3><a name="chan_type_list"></a>chan_type_list parameter values</h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">ANALOG</td><td>Analog output channel.</td></tr>
+<tr><td>DIGITAL16</td><td>16-bit digital output port. (FIRSTPORTA only)</td></tr>
+</table>
+
+<!-- Options parameter values ==========================================-->
+<h3><a name="options"></a>options parameter values</h3>
+
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="20%">ADCCLOCK</td><td>When this option is used, the data output operation will be paced by the ADC clock.</td></tr>
+
+<tr><td>ADCCLOCKTRIG</td><td>If this option is used, the data output operation will be triggered upon the start of the ADC clock.</td></tr>
+
+<tr><td>BACKGROUND</td><td>When this option is used, the output operations will begin running in the background and control will immediately return to the next line of your program. Use <a href="../Misc-python/get_status.htm">get_status()</a> with the DAQOFUNCTION option to check the status of background operation. Use <a href="../Misc-python/stop_background.htm">stop_background()</a> with the DAQOFUNCTION option to terminate background operations before they are completed. Execute stop_background() with DAQOFUNCTION after normal termination of all background functions in order to clear variables and flags.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it outputs the specified number (count) of output values, it resets to the start of the buffer and begins again. The only way to stop this operation is by calling <a href="../Misc-python/stop_background.htm">stop_background()</a> with DAQOFUNCTION. This option should only be used in combination with BACKGROUND so that your program can regain control.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is used, conversions will be paced by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal.<br><br> When this option is used, the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to transfer types that allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>NONSTREAMEDIO</td><td>This option allows non-streamed data output to be generated to a specified output channel. <br><br>In this mode, the aggregate size of data output buffer must be less than or equal to the size of the internal data output FIFO on the device. This allows the data output buffer to be loaded into the device's internal output FIFO.<br><br>Once the sample updates are transferred (or downloaded) to the device, the device is responsible for outputting the data. While the size is limited, and the output buffer cannot be changed once the output is started, this mode has the advantage being able to continue data output without having to periodically feed output data through the program to the device.</td></tr>
+</table>
+
+</body>
+</html>

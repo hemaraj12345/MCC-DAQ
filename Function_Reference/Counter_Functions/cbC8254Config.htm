@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbC8254Config()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbC8254Config()</h1>
+<p>Configures 8254 counter for desired operation. This method can only be used with 8254 counters.</p>
+
+<p>For more information, refer to the 82C54 data sheet (82C54.pdf) in the <em>Documents</em> subdirectory where the UL is installed (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbC8254Config(int BoardNum, int CounterNum, int Config)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbC8254Config(ByVal BoardNum&amp;, ByVal CounterNum&amp;, ByVal Config&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have an 82C54 counter.</p>
+
+<p class="indent1"><em>CounterNum</em></p>
+<p class="indent2">Selects one of the counter channels. An 8254 has 3 counters. The value may be 1 - n, where n is the number of 8254 counters on the board (see board-specific information in the <em>Universal Library User's Guide</em>).</p>
+
+<p class="indent1"><em>Config</em></p>
+<p class="indent2">Refer to the 8254 data sheet for a detailed description of each of the configurations. Set it to one of the constants in the &quot;<a href="#Config">Config argument values</a>&quot; below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="Config">Config argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="Config argument values">
+
+<tr><td width="20%">HARDWARESTROBE</td><td>Output of counter (OUT N) pulses low for one clock cycle on terminal count. Count starts on rising edge at GATE N input. See Mode 5 in the 82C54 data sheet (82C54.pdf) in the <em>Documents</em> subdirectory where you installed the UL.</td></tr>
+
+<tr><td>HIGHONLASTCOUNT</td><td>Output of counter (OUT N) transitions from low to high on terminal count and remains high until reset. See Mode 0 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>ONESHOT</td><td>Output of counter (OUT N) transitions from high to low on rising edge of GATE N, then back to high on terminal count. See Mode 1 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>RATEGENERATOR</td><td>Output of counter (OUT N) pulses low for one clock cycle on terminal count, reloads counter and recycles. See Mode 2 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>SOFTWARESTROBE</td><td>Output of counter (OUT N) pulses low for one clock cycle on terminal count. Count starts after counter is loaded. See Mode 4 in the 8254 data sheet (82C54.pdf).</td></tr>
+
+<tr><td>SQUAREWAVE</td><td>Output of counter (OUT N) is high for count &lt; 1/2 terminal count then low until terminal count, whereupon it recycles. This mode generates a square wave. See Mode 3 in the 8254 data sheet (82C54.pdf).</td></tr>
+</table>
+
+</body>
+</html>

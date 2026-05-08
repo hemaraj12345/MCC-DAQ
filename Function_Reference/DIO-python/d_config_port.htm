@@ -1,0 +1,40 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>d_config_port()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>d_config_port()</h1>
+
+<p>Configures a digital port as input or output.</p>
+<p>This function is for use with ports that may be programmed as input or output, such as those on the 82C55 chips and 8536 chips. Refer to the 82C55A data sheet (82C55A.pdf) for details of chip operation. This document is installed in the Documents subdirectory where the UL is installed. Refer to the Zilog 8536 manual for details of 8536 chip operation.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">d_config_port(board_num, port_type, direction)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>port_type (<a href="../../Enumerations/py.DigitalPortType.htm">DigitalPortType</a>)</em></p>
+<p class="indent2">The port to configure. The port must be configurable. For most boards, AUXPORT is not configurable. Refer to board-specific information to see if your hardware has configurable ports.</p>
+
+<p class="indent1"><em>direction (<a href="../../Enumerations/py.DigitalIODirection.htm">DigitalIODirection</a>) </em></p>
+<p class="indent2">DigitalIODirection.OUT or DigitalIODirection.IN configures the entire eight or four bit port for output or input.</p>
+
+<h2>Notes</h2>
+<p>When used on ports within an 8255 chip, this function will reset all ports on that chip configured for output to a zero state. This means that if you set an output value on FIRSTPORTA and then change the configuration on FIRSTPORTB from OUTPUT to INPUT, the output value at FIRSTPORTA will be all zeros. You can, however, set the configuration on SECONDPORTx without affecting the value at FIRSTPORTA. For this reason, this function is usually called at the beginning of the program for each port requiring configuration.</p>
+
+</body>
+</html>

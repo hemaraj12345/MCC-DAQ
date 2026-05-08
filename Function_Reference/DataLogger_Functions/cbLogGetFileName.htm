@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogGetFileName()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogGetFileName()</h1>
+
+<p>Returns the name of the n<sup>th</sup> file in the directory containing binary log files.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogGetFileName(int FileNumber, char* Path, char* Filename)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogGetFileName(ByVal FileNum&, ByVal Path$, ByVal Filename$) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>FileNumber</em></p>
+<p class="indent2">Index of the file whose name you want to return. Specify one of the following:</p>
+
+<ul class="sub" style="margin-left:5em">
+	<li>The number (<em>n</em>) that represents the location of the file in the directory (where <em>n</em> = 0, 1, 2, and so on)</li>
+	<li>GETFIRST - get the first file in the directory</li>
+	<li>GETNEXT - get the next file in the directory, based on the current index.</li>
+</ul>
+
+<p class="indent2">This parameter is the index of the file in the directory, and is not part of the filename.</p>
+
+<p class="indent1"><em>Path</em></p>
+<p class="indent2">The full path to the directory containing the binary file. The path must be NULL terminated, and cannot be longer than 256 characters.</p>
+
+<p class="indent1"><em>Filename</em></p>
+<p class="indent2">A NULL terminated string containing the full path to the file.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>Filename &ndash; Returns a NULL terminated string containing the full path to the file. </li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>
+	
+	<li>Set FileNumber to GETFIRST to access the first binary file in a directory. Subsequent calls with FileNumber = GETNEXT returns each successive file in the directory. When you call the function after accessing the last file in the directory, the function returns the error code <a href="../../Misc/Error_Codes.htm#NOMOREFILES">NOMOREFILES</a>.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DIn()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DIn()</h1>
+
+<p>Reads a digital input port.</p>
+<p>Note that for some port types, such as 8255 ports, if the port is configured for DigtalOut, this method will provide readback of the last output value.</p>
+<p>Refer to the &quot;<a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional details on using the UL digital I/O methods.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p> 
+
+<!-- prototype =====================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDIn()">DIn</a>(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByRef dataValue As Short) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function DIn(ByVal portType As MccDaq.DigitalPortType, ByRef dataValue As System.UInt16) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DIn(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, out ushort dataValue)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo DIn(MccDaq.DigitalPortType portType, out short dataValue)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalporttypePopup()"><em>portType</em></a></p>
+<p class="indent2">Specifies which digital I/O port to read. Some hardware does allow readback of the state of the output using this method; refer to board-specific information in the <em>Universal Library User's Guide</em>.</p>
+
+<p class="indent1"><em>dataValue</em></p>
+<p class="indent2">The digital input value.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that 
+ indicates the status of the operation.</li>	
+	<li>dataValue &ndash; the digital input value.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Port size can vary. The return value is 0 to 2<sup>32</sup> &ndash;1 for a 32-bit port, 0 to 2<sup>24</sup> &ndash;1 for a 24-bit port, 0 to 65,535 for a 16-bit port, 0 to 255 for an 8-bit port, and 0 to 15 for a 4-bit port. To read a 32-bit port, use <a href="DIn32.htm">DIn32()</a>.</li>
+	<li>Refer to the board-specific information in the <em>Universal Library User's Guide</em> for clarification of valid portType values.</li>
+</ul>
+
+</body>
+</html>

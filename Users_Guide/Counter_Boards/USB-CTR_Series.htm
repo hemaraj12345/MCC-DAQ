@@ -1,0 +1,329 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-CTR Series</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+<link href="../../expandable_section.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="../../expandable_section.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body onload="InitExpandableObjects();">
+
+<h1>USB-CTR Series</h1>
+
+<p>The USB-CTR Series includes the following hardware:</p>
+
+<ul>
+	<li>USB-CTR04</li>
+	<li>USB-CTR08</li>	
+</ul>
+
+<p>The USB-CTR Series support the following features.</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter Input</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a>,
+<a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, 
+<a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, 
+<a href="../../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a>, 
+<a href="../../Function_Reference/Counter_Functions/cbCInScan.htm">cbCInScan()</a>,
+<a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>, 
+<a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a>, 
+<a href="../../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a>, 
+<a href="../../Function_Reference/Counter_Functions/cbCConfigScan.htm">cbCConfigScan()</a>
+</p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a>, 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, 
+<a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CIn64.htm">CIn64()</a>,
+<a href="../../Function_Reference/Counter_Functions_for_NET/CInScan.htm">CInScan()</a>,
+<a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>, 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a>, 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CLoad64.htm">CLoad64()</a>, 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CConfigScan.htm">CConfigScan</a>
+</p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/c_clear.htm">c_clear()</a>, 
+<a href="../../Function_Reference/Ctr-python/c_in.htm">c_in()</a>, 
+<a href="../../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a>,
+<a href="../../Function_Reference/Ctr-python/c_in_64.htm">c_in_64()</a>, 
+<a href="../../Function_Reference/Ctr-python/c_in_scan.htm">c_in_scan</a>
+<a href="../../Function_Reference/Ctr-python/c_load.htm">c_load()</a>, 
+<a href="../../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()</a>, 
+<a href="../../Function_Reference/Ctr-python/c_load_64.htm">c_load_64()</a>, <a href="../../Function_Reference/Ctr-python/c_config_scan.htm">c_config_scan()</a>
+</p>
+
+<p>Note: Counters on these devices are zero-based (the first counter number is &quot;0&quot;).</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Up to 8 MB/s. The sample rate is dependent on the sample size:</p>
+<ul><li>16-bit (2 bytes): 4 MS/s</li><li>32-bit (4 bytes): 2 MS/s</li><li>64-bit (8 bytes): 1 MS/s</li></ul>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">USB-CTR04: 0 to 3</p>
+<p class="indent1">USB-CTR08: 0 to 7</p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, BLOCKIO, CONTINUOUS, CTR16BIT, CTR32BIT, CTR64BIT, EXTCLOCK, EXTTRIGGER, HIGHRESRATE, NOCLEAR, RETRIGMODE, SINGLEIO</p>
+
+<p class="indent1">Use <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a>/<a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a>/<a href="../../Function_Reference/Config-python/set_trigger.htm">set_trigger()</a> to program the trigger for rising edge, falling edge, or the level of the digital trigger input (TTL).</p>
+
+<p><strong>Mode</strong></p>
+<ul>
+	<li>TOTALIZE: CLEAR_ON_READ, COUNT_DOWN_ON, GATE_CLEARS_CTR, GATE_CONTROLS_DIR, GATE_TRIG_SRC, GATING_ON, INVERT_GATE, NO_RECYCLE_ON, OUTPUT_INITIAL_STATE_HIGH, OUTPUT_ON, RANGE_LIMIT_ON</li>
+	
+	<li>PERIOD: PERIOD_MODE_GATING_ON, PERIOD_MODE_INVERT_GATE, PERIOD_MODE_X1, PERIOD_MODE_X10, PERIOD_MODE_X100, PERIOD_MODE_X1000</li>
+	
+	<li>PULSEWIDTH: PULSEWIDTH_MODE_GATING_ON, PULSEWIDTH_MODE_INVERT_GATE</li>
+	
+	<li>TIMING: TIMING_MODE_INVERT_GATE</li>
+</ul>
+<p class="indent1">When using PERIOD, PULSEWIDTH, and TIMING modes, note that the initial period is dependent upon the frequency of the signal being measured, a signal is required in order to latch data into the register, and the first sample in a scan is always zero, since it is not data that has been latched by the measured signal.</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">USB-CTR08: LOADREG0 to LOADREG7, MINLIMITREG0 to MINLIMITREG7, MAXLIMITREG0 to MAXLIMITREG7, OUTPUTVAL0REG0 to OUTPUTVAL0REG7, OUTPUTVAL1REG0 to OUTPUTVAL1REG7</p>
+<p class="indent1">USB-CTR04: LOADREG0 to LOADREG3, MINLIMITREG0 to MINLIMITREG3, MAXLIMITREG0 to MAXLIMITREG3, OUTPUTVAL0REG0 to OUTPUTVAL0REG3, OUTPUTVAL1REG0 to OUTPUTVAL1REG3</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 2<sup>64</sup>&nbsp;&ndash;&nbsp;1</p>
+
+<p class="indent1">The <a href="../Counter_Boards/CTR-hardware.htm#signedintegers">Visual Basic signed integers</a> guidelines apply when using cbCIn() or CIn() for values greater than 32,767 and when using cbCIn32() or CIn32() for values greater than 2,147,483,647.</p>
+
+<p class="indent1">Visual Basic does not handle values larger than 32-bit. Try to avoid using larger values, or use Visual Basic .NET.</p>
+ 
+<!-- Timer Output ==================================================-->
+<h2>Timer Output</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbPulseOutStart.htm">cbPulseOutStart()</a>, <a href="../../Function_Reference/Counter_Functions/cbPulseOutStop.htm">cbPulseOutStop()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/PulseOutStart.htm">PulseOutStart()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/PulseOutStop.htm">PulseOutStop()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/pulse_out_start.htm">pulse_out_start()</a>, <a href="../../Function_Reference/Ctr-python/pulse_out_stop.htm">pulse_out_stop()</a></p>
+
+<p><strong>TimerNum</strong></p>
+<p class="indent1">0 to 3</p>
+
+<p><strong>Frequency</strong></p>
+<p class="indent1">0.023 Hz to 48 MHz</p>
+
+<p><strong>DutyCycle</strong></p>
+<p class="indent1">0 to 1, non-inclusive</p>
+
+<p><strong>InitialDelay</strong></p>
+<p class="indent1">0 to 44.73 sec</p>
+
+<p><strong>IdleState</strong></p>
+<p class="indent1">IDLE_LOW, IDLE_HIGH</p>
+
+<p><strong>PulseCount</strong></p>
+<p class="indent1">0 to 2<sup>32</sup> &ndash; 1. Refer to the <a href="../Overview/UL_Interface.htm#32bit_signed integers">32-bit values using a signed long data type</a> discussion for additional information on using signed long data types.</p>
+<p class="indent1">Set to 0 to continuously generate pulses until PulseOutStop() is called.</p> 
+
+<p><strong>Options</strong></p>
+<p class="indent1">Reserved for future use</p>
+
+<!-- Triggering ==========================================================-->
+<h2>Triggering</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/set_trigger.htm">set_trigger()</a></p>
+
+<p class="indent1">This function applies to theEXTTRIGGER scan option.</p>
+<p class="indent1">Note: For gate counter triggering, refer to the cbConfigScan() Mode arguments GATE_CONTROLS_DIR, GATE_CLEARS_CTR, and GATE_TRIG_SRC.</p>
+
+<p><strong>TrigType</strong></p>
+<p class="indent1">Digital triggering: TRIGHIGH, TRIGLOW, TRIGPOSEDGE, TRIGNEGEDGE</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+<h5>Configuration</h5>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AuxPort</p>
+<p>PortType</p>
+<p class="indent1">AuxPort</p>
+ 
+<h5>Port I/O</h5>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AuxPort (eight bits, bit-configurable)</p>
+ 
+<p>DataValue</p>
+<p class="indent1">0 to 255</p>
+
+<p>Options</p>
+<p class="indent1">BACKGROUND, BLOCKIO, CONTINUOUS, EXTCLOCK, EXTTRIGGER, HIGHRESRATE, RETRIGMODE, SINGLEIO</p>
+ 
+<h5>Bit I/O</h5> 
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AuxPort</p>
+ 
+<p>BitNum</p>
+<p class="indent1">0 to 7 on AuxPort</p> 
+
+<!-- DAQ input ==========================================================-->
+<h2>DAQ Input</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a>, <a href="../../Function_Reference/Synchronous_IO_Functions/cbDaqSetTrigger.htm">cbDaqSetTrigger()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>, <a href="../../Function_Reference/Synchronous_IO_Functions_for_NET/DaqSetTrigger.htm">DaqSetTrigger()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/SyncIO-python/daq_in_scan.htm">daq_in_scan()</a>, <a href="../../Function_Reference/SyncIO-python/daq_set_trigger.htm">daq_set_trigger()</a></p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Digital: Up to 4 MS/s</p>
+<p class="indent1">Counter: Up to 4 MS/s</p>
+
+<p><strong>Options</strong></p>
+<p class="Indent1">BACKGROUND, BLOCKIO, CONTINUOUS, EXTCLOCK, EXTTRIGGER, HIGHRESRATE, NOCLEAR, RETRIGMODE, SINGLEIO</p>
+
+<p><strong>ChanTypeArray</strong></p>
+<p class="Indent1">DIGITAL8, PADZERO, CTRBANK0 to CTRBANK3 (0 to 3 for the USB-CTR04, 0 to 7 for the USB-CTR08)</p>
+
+<p><strong>ChanArray</strong></p>
+<p class="indent1">AuxPort, when ChanTypeArray is set to DIGITAL8</p>
+<p class="indent1">0, when ChanTypeArray is set to PADZERO.</p>
+<p class="indent1">0 to 3 (USB-CTR04) or 0 to 7 (USB-CTR08), when ChanTypeArray is set to CTRBANKx</p>
+
+<p><strong>TrigEvent</strong></p>
+<p class="indent1">START_EVENT</p>
+
+<p><strong>TrigSource</strong></p>
+<p class="indent1">TRIG_EXTTL</p>
+
+<p><strong>TrigSense</strong></p>
+<p class="indent1">RISING_EDGE, FALLING_EDGE, ABOVE_LEVEL, BELOW_LEVEL, HIGH_LEVEL, LOW_LEVEL</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>
+<a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>
+<a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/enable_event.htm">enable_event()</a>, <a href="../../Function_Reference/Misc-python/disable_event.htm">disable_event()</a></p>
+
+<p><strong>Event types</strong></p>
+<p class="indent1">UL, Python for Windows: ON_END_OF_INPUT_SCAN, ON_END_OF_OUTPUT_SCAN</p>
+
+<p class="indent1">UL for .NET: OnEndOfInputScan, OnEndOfOutputScan</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><em>Identifier</em> text box</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <em>Firmware Version</em> (read only)</p>
+<p class="indent1">Listed as <em>FPGA Version</em> (read only)</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIUSERDEVID</p>
+	<p class="indent2">maxConfigLen = up to 64 characters</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceId.htm">GetUserDeviceId()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetUserDeviceId.htm">SetUserDeviceId()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a>, <a href="../../Function_Reference/Config-python/set_config_string.htm">set_config_string()</a></p>
+	<p class="indent2">config_item = USERDEVID</p>
+	<p class="indent2">max_config_len = up to 64 characters</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN</p>
+	<p class="indent2">DevNum = VER_FPGA</p>	
+		
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN</p>
+	<p class="indent2">Type = VersionType.FPGA</p>
+	
+	
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVVERSION</p>
+	<p class="indent2">dev_num = MAIN</p>
+	<p class="indent2">dev_num = FPGA</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2><a name="hwconsid">Hardware considerations</a></h2>
+
+<h5>Channel count</h5>
+<p>For input scans, the count must be set to an integer multiple of the number of channels or a <a href="../../Misc/Error_Codes.htm#BADCOUNT">BADCOUNT</a> error is returned.</p>
+
+<h5>Sampling and update rates</h5>
+<p>Sampling and update rates are system-dependent. A data overrun/underrun may occur with higher sampling rates when using BACKGROUND and CONTINUOUS modes. To avoid this use a larger buffer/count.</p>
+
+<h5>HIGHRESRATE</h5>
+<p>Specify the HIGHRESRATE scan option to acquire data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1,000 seconds per channel&quot;.</p>
+
+<h5>Channel array details when using cbDaqInScan()/DaqInScan()</h5>
+<p>When using this function, each counter bank (CTRBANK0-3) of the USB-CTR Series counters are treated as individual 16-bit channels by default. When read, the first bank will count up to 2<sup>16</sup>, then roll over to 0, and the following bank will increment by 1.</p>
+
+<p>If data is to be presented as the total count of a 32-bit counter, the value from the second bank should be shifted by 16 (or 1 * 2<sup>16</sup> using the previous example) and added to the result of the first bank. If the other two banks are to be used in the same way, they should be shifted by 32 and 48, respectively.</p>
+
+<p>To avoid shifting the data, you can use the optional method of storing the data in buffers created using WinBufAlloc32() for up to 32-bit data, or WinBufAlloc64() for up to 64-bit data, rather than using the standard WinBufAlloc(). Then, when the data is transferred using WinBufToArray32() or WinBufToArray64(), the result will be a single value comprised of the value of each channel shifted appropriately. This optional method eliminates the need to shift data, but you need to compensate for each sample being returned, as the result of combining each channel with the previous channel is affected as follows:</p>
+<ul>
+	<li>For 32-bit data, the number of samples returned will be 1/2 the number of samples requested.</li>
+	<li>For 64-bit data, the number of samples returned will be 1/4 the number of samples requested.</li>
+</ul>
+
+<h5>PERIOD, PULSEWIDTH, and TIMING counter modes</h5>
+<p>When using Period, PulseWidth, and Timing modes, note that the initial period is dependent upon the frequency of the signal being measured, a signal is required in order to latch data into the register, and the first sample in a scan is always zero, since it is not data that has been latched by the measured signal.</p>
+
+</body>
+</html>

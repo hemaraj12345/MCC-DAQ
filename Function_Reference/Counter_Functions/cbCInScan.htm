@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbCInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbCInScan()</h1>
+<p>Scans a range of counter channels, and stores the samples in an array.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbCInScan(int BoardNum, int FirstCtr, int LastCtr, long Count, long *Rate, int MemHandle, int Options)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbCInScan(ByVal BoardNum&amp;, ByVal FirstCtr&amp;, ByVal LastCtr&amp;, ByVal Count&amp;, Rate&amp;, ByVal MemHandle&amp;, ByVal Options&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The specified board must have a counter with scan capability.</p>
+
+<p class="indent1"><em>FirstCtr</em></p>
+<p class="indent2">First counter channel of the scan. This argument is zero-based, 
+ so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent1"><em>LastCtr</em></p>
+<p class="indent2">Last counter channel of the scan. This argument is zero-based, 
+ so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent2">The maximum allowable channel for both FirstCtr and LastCtr depends on how many scan counters are available on the Measurement Computing device in use.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">The total number of counter samples to collect. If more than one channel is being sampled then the number of samples collected per channel is equal to Count / (LastCtr &ndash; FirstCtr + 1).</p>
+
+<p class="indent1"><em>Rate</em></p>
+<p class="indent2">The rate at which samples are taken in samples per second.</p>
+
+<p class="indent2">Rate also returns the value of the actual rate set, which may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">The handle for the Windows buffer to store data. This buffer must have been previously allocated with the <a href="../Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufAlloc32()</a> function.</p>
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. This field may contain any combination of non-contradictory choices in the &quot;<a href="#Options">Options argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>Rate &ndash; the actual sampling rate used.</li>	
+	<li>MemHandle &ndash; the collected counter data returned via the Windows buffer.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- Options argument values =========================================================-->
+<h3><a name="Options">Options argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+
+<tr><td width="20%">BACKGROUND</td><td>When the BACKGROUND option is used, control returns immediately to the next line in your program and the data collection from the counters into the buffer continues in the background. If the BACKGROUND option is not used, the cbCInScan() function does not return to your program until all of the requested data has been collected and returned to the  buffer.<br><br>Use <a href="../Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> with CTRFUNCTION to check on the status of the background operation. Use <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with CTRFUNCTION to terminate the background process before it has completed. Execute cbStopBackground() after normal termination of all background functions in order to clear variables and flags.</td></tr>
+
+<tr><td>BLOCKIO</td><td>A/D transfers are handled in blocks (by REP-INSW for example). BLOCKIO is not recommended for slow acquisition rates. If the rate of acquisition is very slow (for example less than 200 Hz) BLOCKIO may not be the best transfer mode, as the operation status is not available until one packet of data is collected (typically 512 samples). For example, when acquiring 100 samples at 100 Hz using BLOCKIO, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is by using <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with CTRFUNCTION. Normally, you should use this option with BACKGROUND so that your program regains control.</td></tr>
+
+<tr><td>CTR16BIT</td><td>Sets the counter resolution to 16-bits. When using devices that return data in a 16-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a>.</td></tr>
+
+<tr><td>CTR32BIT</td><td>Sets the counter resolution to 32-bits. When using devices that return data in a 32-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a>.</td></tr>
+
+<tr><td>CTR48BIT</td><td>Sets the counter resolution to 48-bits. When using devices that return data in a 64-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a>.</td></tr>
+
+<tr><td>CTR64BIT</td><td>Sets the counter resolution to 64-bits. When using devices that return data in a 64-bit format, create the buffer using <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a>. <br>Note: this option is not available when using Visual Basic.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is specified, conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal (refer to board-specific information in the <em>UL User's Guide</em>). When this option is used the Rate argument is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>If this option is specified, sampling does not begin until the trigger condition is met. You can set the trigger condition to rising edge, falling edge, or the level of the digital trigger input with the <a href="../Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function. Refer to board-specific information in the <em>UL User's Guide</em>.</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>Rate</em> argument above).</td></tr>
+
+<tr><td>NOCLEAR</td><td>Disables the clearing of counters when the scan starts.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event (described below). The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until cbStopBackground() is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count (retrigCount). Use the <a href="../Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> ConfigItem option BICTRTRIGCOUNT to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the cbCInScan() Count argument, the trigger count is set to the value of Count.
+<br><br>Specify the CONTINUOUS option with the trigger count set to zero to fill the buffer with numPoints samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>SINGLEIO</td><td>A/D data is transferred to memory one sample at a time. Rates attainable using SINGLEIO are PC-dependent and generally less than 4 kHz.</td></tr>
+
+</table>
+
+</body>
+</html>

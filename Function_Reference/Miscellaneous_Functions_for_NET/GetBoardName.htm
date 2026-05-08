@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>GetBoardName()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>GetBoardName()</h1>
+<p>Returns the name of a specified board.</p>
+
+<p>Member of the <a href="../../Classes/MccService_Class.htm">MccService class</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+
+<p class="code">Public Shared Function <a class="tooltip" title="Calls the UL function cbGetBoardName()">GetBoardName</a>(ByVal boardNumber As Integer, ByRef boardName As String) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo GetBoardName(int boardNumber, ref string boardName)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>boardNumber</em></p>
+<p class="indent2">Refers either to the board number associated with a board 
+ when it was installed, or GETFIRST or GETNEXT.</p>
+
+<p class="indent1"><em>boardName</em></p>
+<p class="indent2">A string variable that contains the board name. Refer to the &quot;<a href="../../Misc/DeviceID.htm">Measurement Computing Device IDs</a>&quot; section.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	
+	<li>boardName &ndash; return string containing the board name.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<p>There are two ways to use this method:</p>
+
+<ul>	
+	<li>Pass a board number as the boardNumber argument. The string that is returned describes the board type of the installed board.</li>
+<li>Set boardNumber to GETFIRST or GETNEXT to get a list of all board types that are supported by the library.</li>
+	<li class="none">Set boardNumber to GETFIRST to get the first board type in the list of supported boards. Subsequent calls with  Board=GETNEXT returns each of the other board types supported by the library. When you reach the end of the list, boardName is set to an empty string. The <strong>ulgt04</strong> example program in the installation directory demonstrates how to use this method.</li>
+</ul>
+
+</body>
+</html>

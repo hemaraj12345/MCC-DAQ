@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DBitOut()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DBitOut()</h1>
+<p>Sets the state of a single digital output bit.</p>
+<p>This method treats all of the DIO chips of a particular type on a board as a single large port. It lets you set the state of any individual bit within this large port.</p>
+<p>Most configurable ports require configuration before writing. Check board-specific information to determine if the port should be configured for your hardware. When configurable, use <a href="DConfigPort.htm">DConfigPort()</a> to configure a port for output, and <a href="DConfigBit.htm">DConfigBit()</a> to configure a bit for output.</p>
+<p>Refer to the &quot;<a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional details on using the UL digital I/O methods.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDBitOut()">DBitOut</a>(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal bitNum As Integer, ByVal bitValue As <a href="javascript:void(0)" onclick="digitallogicstatePopup()">MccDaq.DigitalLogicState</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DBitOut(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, int bitNum, <a href="javascript:void(0)" onclick="digitallogicstatePopup()">MccDaq.DigitalLogicState</a> bitValue)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalporttypePopup()"><em>portType</em></a></p>
+
+<p class="indent2">There are three general types of digital ports &mdash; ports that are programmable as input or output, ports that are fixed input or output, and ports for which each bit may be programmed as input or output. For the first of these types, set PortType to FIRSTPORTA. For the latter two types, set PortType to AUXPORT. For devices with both types of digital ports, set PortType to either FIRSTPORTA or AUXPORT, depending on which digital port you want to set.</p>
+
+<p class="indent1"><em>bitNum</em></p>
+<p class="indent2">The bit number within the single large port. The specified bit must be in a port that is  configured for output.</p>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitallogicstatePopup()"><em>bitValue</em></a></p>
+<p class="indent2">Value will be 0 (logic low) or 1 (logic high). Logic high does not necessarily mean 5 V &ndash; refer to the device hardware user guide for chip input specifications.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+</body>
+</html>

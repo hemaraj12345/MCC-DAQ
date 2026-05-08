@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+
+<head>
+
+<title>Supported A/D Ranges for UL</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Supported A/D Ranges for UL</h1>
+
+<p>The table below lists the constants you can use in the Range argument and the <a href="../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a> method's gainArray parameter. Valid ranges for your hardware are listed in the <em>Universal Library User’s Guide</em>.</p>
+<table class="bordered" width="35%">
+<tr class="enum"><td><strong>Constant name</strong></td><td><strong>Range</strong></td><td><strong>Value</strong></td></tr>
+
+<tr><td>BIP60VOLTS</td><td>&plusmn;60 volts</td><td>20</td></tr>
+<tr><td>BIP20VOLTS</td><td>&plusmn;20 volts</td><td>15</td></tr>
+<tr><td>BIP15VOLTS</td><td>&plusmn;15 volts</td><td>21</td></tr>
+<tr><td>BIP10VOLTS</td><td>&plusmn;10 volts</td><td>1</td></tr>
+<tr><td>BIP5VOLTS</td><td>&plusmn;5 volts</td><td>0</td></tr>
+<tr><td>BIP4VOLTS</td><td>&plusmn;4 volts</td><td>16</td></tr>
+<tr><td>BIP2Pt5VOLTS</td><td>&plusmn;2.5 volts</td><td>2</td></tr>
+<tr><td>BIP2VOLTS</td><td>&plusmn;2 volts</td><td>14</td></tr>
+<tr><td>BIP1Pt67VOLTS</td><td>&plusmn;1.67 volts</td><td>11</td></tr>
+<tr><td>BIP1Pt25VOLTS</td><td>&plusmn;1.25 volts</td><td>3</td></tr>
+<tr><td>BIP1VOLTS</td><td>&plusmn;1 volts</td><td>4</td></tr>
+<tr><td>BIPPT625VOLTS</td><td>&plusmn;0.625 volts</td><td>5</td></tr>
+<tr><td>BIPPT5VOLTS</td><td>&plusmn;0.5 volts</td><td>6</td></tr>
+<tr><td>BIPPT312VOLTS</td><td>&plusmn;0.3125 volts</td><td>17</td></tr>
+<tr><td>BIPPT25VOLTS</td><td>&plusmn;0.25 volts</td><td>12</td></tr>
+<tr><td>BIPPT2VOLTS</td><td>&plusmn;0.2 volts</td><td>13</td></tr>
+<tr><td>BIPPT156VOLTS</td><td>&plusmn;0.15625 volts</td><td>18</td></tr>
+<tr><td>BIPPT125VOLTS</td><td>&plusmn;0.125 volts</td><td>22</td></tr>
+<tr><td>BIPPT1VOLTS</td><td>&plusmn;0.1 volts</td><td>7</td></tr>
+<tr><td>BIPPT078VOLTS</td><td>&plusmn;0.078125 volts</td><td>19</td></tr>
+<tr><td>BIPPT05VOLTS</td><td>&plusmn;0.05 volts</td><td>8</td></tr>
+<tr><td>BIPPT01VOLTS</td><td>&plusmn;0.01 volts</td><td>9</td></tr>
+<tr><td>BIPPT005VOLTS</td><td>&plusmn;0.005 volts</td><td>10</td></tr>
+
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr><td>UNI10VOLTS</td><td>0 - 10 volts</td><td>100</td></tr>
+<tr><td>UNI5VOLTS</td><td>0 - 5 volts</td><td>101</td></tr>
+<tr><td>UNI4VOLTS</td><td>0 - 4 volts</td><td>114</td></tr>
+<tr><td>UNI2Pt5VOLTS</td><td>0 - 2.5 volts</td><td>102</td></tr>
+<tr><td>UNI2VOLTS</td><td>0 - 2 volts</td><td>103</td></tr>
+<tr><td>UNI1Pt67VOLTS</td><td>0 - 1.67 volts</td><td>109</td></tr>
+<tr><td>UNI1Pt25VOLTS</td><td>0 - 1.25 volts</td><td>104</td></tr>
+<tr><td>UNI1VOLTS</td><td>0 - 1 volts</td><td>105</td></tr>
+<tr><td>UNIPt5VOLTS</td><td>0 - 0.5 volts</td><td>110</td></tr>
+<tr><td>UNIPt25VOLTS</td><td>0 - 0.25 volts</td><td>111</td></tr>
+<tr><td>UNIPt2VOLTS</td><td>0 - 0.2 volts</td><td>112</td></tr>
+<tr><td>UNIPt1VOLTS</td><td>0 - 0.1 volts</td><td>106</td></tr>
+<tr><td>UNIPt01VOLTS</td><td>0 - 0.01 volts</td><td>107</td></tr>
+<tr><td>UNIPt02VOLTS</td><td>0 - 0.02 volts</td><td>108</td></tr>
+<tr><td>UNIPt05VOLTS</td><td>0 - 0.05 volts</td><td>113</td></tr>
+
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr><td>MA4TO20</td><td>4 - 20 mA</td><td>200</td></tr>
+<tr><td>MA2TO10</td><td>2 - 10 mA</td><td>201</td></tr>
+<tr><td>MA1TO5</td><td>1 - 5 mA</td><td>202</td></tr>
+<tr><td>MAPt5TO2pt5</td><td>0.5 - 2.5 mA</td><td>203</td></tr>
+<tr><td>MA0TO20</td><td>0 - 20 mA</td><td>204</td></tr>
+<tr><td>BIPPT025AMPS</td><td>&plusmn;0.025 amps</td><td>205</td></tr>
+
+<tr><td>Not Used</td><td>&nbsp;</td><td>&ndash;1</td></tr>
+</table>
+
+</body>
+
+</html>

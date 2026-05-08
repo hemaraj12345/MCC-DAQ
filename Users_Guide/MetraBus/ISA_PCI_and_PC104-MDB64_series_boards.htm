@@ -1,0 +1,37 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>MDB64 Series</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>MDB64 Series</h1>
+
+<p>The MDB64 Series includes the following hardware:</p>
+
+<ul>	
+	<li>ISA-MDB64</li>	
+	<li>PCI-MDB64</li>	
+	<li>PC104-MDB64</li>
+</ul>
+
+<p>This series makes up the controller portion of the MetraBus system. The Universal Library contains no functions to communicate specifically with this board. The functions in the library are directed to the devices on the bus instead. </p>
+
+<p>For example, if this board was installed in InstaCal as board 0, and an MII-32 was installed as board 1, the communication would be directed to board 1. To read digital bits from this configuration, the function would be <a HREF="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>/<a  href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, and the value of the BoardNum argument would be 1. </p>
+
+</body>
+
+</html>

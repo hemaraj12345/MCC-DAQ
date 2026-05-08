@@ -1,0 +1,301 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PCI-DAS6402/16, CIO-DAS6402 Series, and PCI-DAS3202/16</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+<link href="../../expandable_section.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="../../expandable_section.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body onload="InitExpandableObjects();">
+
+<h1>PCI-DAS6402/16, CIO-DAS6402 Series, and PCI-DAS3202/16</h1>
+<p>The CIO-DAS6402 Series includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DAS6402/12, CIO-DAS6402/16</li>
+</ul>
+
+<p>This topic also includes the PCI-DAS6402/16 and PCI-DAS3202/16.</p>
+
+<p>The PCI-DAS6402/16, CIO-DAS6402 Series, and PCI-DAS3202/16 support the following UL and UL for .NET features.</p>
+
+
+<!-- Analog input ==========================================================-->
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFilePretrig.htm">cbFilePretrig()</a></p>
+
+<p class="indent1">For PCI-Versions, the following function also applies:</p>
+<p class="indent2"><a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a></p>
+
+<p class="indent1">For PCI-Versions, the following method also applies:</p>
+<p class="indent2"><a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, SINGLEIO, BLOCKIO*, BURSTMODE, EXTTRIGGER</p>
+<p class="indent1">*Packet size: 512 for both CIO- and PCI- boards.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">PCI-DAS6402 and CIO-DAS6402: </p>
+<p class="indent2"><span style="margin-bottom: 0;">0 to 63 in single-ended 
+ mode, 0 to 31 in differential mode</span></p>
+
+<p class="indent1">PCI-DAS3202/16:</p>
+<p class="indent2">0 to <span style="margin-bottom: 0;">31</span></p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">CIO-DAS6402/12:</p>
+<p class="indent2">Up t0 33000&nbsp;kHz</p>
+
+<p class="indent1">PCI-DAS3202/16 and PCI-DAS6402/16:</p>
+<p class="indent2">Up to 200000</p>
+
+<p class="indent1">CIO-DAS6402/16:</p>
+<p class="indent2">Up to 100000</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">PCI versions, CIO-DAS6402/12:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volt)</td><td>UNI1PT25VOLTS (0 to 1.25 volt)</td></tr>
+</table>
+</div>
+
+<p class="indent1">CIO-DAS6402/16:</p>
+<p class="indent2">Ignored - not programmable; fixed at one of six switch-selectable ranges:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+</table>
+</div>
+<!-- Analog output ==========================================================-->
+<h2>Analog Output</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="Indent1">UL: 
+ <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="Indent1">UL for .NET: 
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p class="page-break-before"></p>
+<p><strong>Options</strong></p>
+<p class="indent1">SIMULTANEOUS</p>
+<p class="indent1">For PCI versions, the following argument values are also valid:</p>
+<p class="indent2">BACKGROUND, EXTCLOCK, CONTINUOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 max</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">CIO versions: Ignored</p>
+<p class="indent1">PCI versions: Up to 100000</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">PCI versions, CIO-DAS6402/12:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">CIO-DAS6402/16:</p>
+<p class="indent2">Ignored - not programmable; fixed at one of six switch-selectable ranges:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+</table>
+</div>
+
+<p><strong>Data Value</strong></p>
+<p class="indent1">0 to 4,095</p>
+<p class="indent1">For PCI-DAS6402/16, PCI-DAS3202/16, CIO-DAS6402/16, the 
+ following additional argument values are also valid:</p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>,  <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>.</p>
+
+<p class="indent1">For PCI- Versions, the following additional function is also valid:</p>
+<p class="indent2"><a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">For PCI- Versions, the following additional method is also valid:</p>
+<p class="indent2"><a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT*</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 15</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 3</p>
+
+<p>*AUXPORT is not configurable for these boards.</p>
+<p><strong>PCI versions:</strong></p>
+<div id="DIOTable">
+<p class="expandable-head-close">For PCI-versions, the following additional argument values are also valid. Click here to display a table of the port numbers and corresponding bit numbers that are set by the digital I/O functions for hardware designed with the 82C55 chip or 82C55 emulation.</p>
+
+<!-- Start Expandable text =========================================-->
+<span class="expandable-section-close">
+<object name="DIOTable">
+<table class="bordered" align="center" style="width:90%">
+<tr>
+<td style="border-right:thick solid;"><strong>cbDConfigPort() port reference</strong></td>
+<td style=""><strong>cbDIn(), cbDOut() port reference</strong></td>
+<td style="border-right:thick solid;"><strong>Values</strong></td>
+<td style=""><strong>cbDBitIn(), cbDBitOut() port reference</strong></td>
+<td style=""><strong>Bit Number</strong></td>
+</tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTA</td><td>FIRSTPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>0 to 7</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTB</td><td>FIRSTPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>8 to 15</td>
+</tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTCL</td><td>FIRSTPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>16 to 19</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">FIRSTPORTCH</td><td>FIRSTPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>20 to 23</td>
+</tr>
+</table>
+</object>
+</span>
+</div>
+<!-- End Expandable text ==========================================================-->
+
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0-15 for FIRSTPORTCL or FIRSTPORTCH</p>
+<p class="indent1">0 -255 for FIRSTPORTA or FIRSTPORTB</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0-23 for FIRSTPORTA</p>
+
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC8254Config.htm">cbC8254Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C8254Config.htm">C8254Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1</p>
+
+<p><strong>Config</strong></p>
+<p class="indent1">HIGHONLASTCOUNT, ONESHOT, RATEGENERATOR, SQUAREWAVE, SOFTWARESTROBE,  HARDWARESTROBE</p>
+
+<p><strong>Loadvalue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<!-- Triggering ==========================================================-->
+<h2>Triggering</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></p>
+
+<p><strong>TrigType</strong></p>
+<p class="indent1">TRIGPOSEDGE, TRIGNEGEDGE, GATEHIGH, GATELOW</p>
+
+<p class="indent1">For PCI- versions, the following additional argument values are also valid:</p>
+<p class="indent2">TRIGABOVE, TRIGBELOW, GATENEGHYS, GATEPOSHYS, GATEABOVE, GATEBELOW, GATEINWINDOW, GATEOUTWINDOW</p>
+
+<p><strong>Threshold</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<p class="indent1">For /16 versions the following argument values are also valid:</p>
+<p class="indent2">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification (PCI- version only)</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p><strong>Event Types</strong></p>
+<p class="indent1">ON_SCAN_ERROR, ON_PRETRIGGER*, ON_DATA_AVAILABLE, ON_END_OF_INPUT_SCAN, ON_END_OF_OUTPUT_SCAN</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Pacing Analog input</h5>
+<p>Hardware pacing, external or internal clock supported.</p>
+
+<h5>Triggering and gating</h5>
+<p>Digital (TTL) hardware triggering supported. The PCI version also supports analog hardware triggering. Analog thresholds are set relative to the &plusmn;10V range. For example, a threshold of 0 equates to &ndash;10 volts (V), and a threshold of 65,535 equates to +9.999695 volts.</p>
+
+<p>When using the <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>  or <a href="../../Function_Reference/Streamer_File_Functions/cbFilePretrig.htm">cbFilePretrig()</a>  functions or the <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a> or <a href="../../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a> methods on the PCI-DAS6402/16 or PCI DAS3202/16, use the A/D Stop Trigger In (pin 47) input to supply the trigger.</p>
+
+<p>When using both EXTCLOCK and BURSTMODE on the PCI-DAS6402/16 or PCI-DAS3202/16, use the A/D Start Trigger In (pin 45) input to supply the clock and not the A/D External Pacer (pin 42). Since BURSTMODE is actually paced by the internal burst clock, specifying EXTCLOCK when using BURSTMODE is equivalent to specifying EXTTRIGGER.</p>
+
+<p>When using analog trigger feature, one or both of the DACs are used to set the threshold and are unavailable for other functions. If the trigger function requires a single reference (GATEABOVE, GATEBELOW, TRIGABOVE, TRIGBELOW) then DAC0 is available. If the trigger function requires two references (GATEINWINDOW, GATE OUTWINDOW, GATENEGHYS, GATEPOSHYS), then neither DAC is available for other functions.</p>
+
+<p><strong>Caution!</strong> Gating should NOT be used with BURSTMODE scans.</p>
+
+<h5>Gain queue</h5>
+<p>When using <a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a>  or <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a> with the PCI version, up to 8k elements may be loaded into the queue.</p>
+
+<h5>Pacing analog output</h5>
+<ul>	
+	<li>CIO Version: Software only</li>	
+	<li>PCI Version: Hardware pacing, external or internal clock supported.</li>
+</ul>
+
+<h5>Output pin 49 configuration</h5>
+<p>On the PCI version, pin 49 may be configured as the DAC Pacer Output, SSH Output with hold configured as high level or SSH Output with hold configured as low level. These options are selected via InstaCal.</p>
+
+<h5>Event Notification</h5>
+<p>The <strong>PCI- version</strong> of these boards support concurrent analog input and output scans. That is, these boards allow for operations of analog input functions <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> and <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a> or methods <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> and <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">APretrig()</a>, and the analog output function <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a> or method <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a> to overlap without having to call <a href="../../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground</a> or <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a>  between the start of input and output scans.</p>
+
+</body>
+
+</html>

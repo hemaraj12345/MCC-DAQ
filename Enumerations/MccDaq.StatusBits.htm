@@ -1,0 +1,42 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>MccDaq.StatusBits</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<p>Lists all status bits available when reading counter status.</p>
+
+<p><span style="color: #000080;">public</span> enum MccDaq.StatusBits</p>
+
+<table class="bordered">
+<tr class="enum">
+<td><strong>Member</strong></td><td><strong>Value</strong></td></tr>
+
+<tr><td>UnderFlow</td><td>0x1</td></tr>
+<tr><td>OverFlow</td><td>0x2</td></tr>
+<tr><td>Compare</td><td>0x4</td></tr>
+<tr><td>Sign</td><td>0x8</td></tr>
+<tr><td>Error</td><td>0x10</td></tr>
+<tr><td>Updown</td><td>0x20</td></tr>
+<tr><td>Index</td><td>0x40</td></tr>
+</table>
+
+
+<p><strong>Remark</strong>: The above values may be combined using a bitwise OR operation.</p>
+
+</body>
+
+</html>

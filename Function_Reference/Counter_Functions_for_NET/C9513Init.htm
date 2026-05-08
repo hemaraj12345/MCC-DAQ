@@ -1,0 +1,117 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>C9513Init()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>C9513Init()</h1>
+<p>Initializes all of the chip level features of a 9513 counter chip. This method can only be used with 9513 counters.</p>
+<p>For more information, refer to the AM9513A data sheet (9513A.pdf) in the <em>Documents</em> subdirectory where you installed the UL (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbC9513Init()">C9513Init</a>(ByVal chipNum As Integer, ByVal foutDivider As Integer, ByVal foutSource As <a href="javascript:void(0)" onclick="countersourcePopup()">MccDaq.CounterSource</a>, ByVal compare1 As <a href="javascript:void(0)" onclick="comparevaluePopup()">MccDaq.CompareValue</a>, ByVal compare2 As <a href="javascript:void(0)" onclick="comparevaluePopup()">MccDaq.CompareValue</a>, ByVal timeOfDay As <a href="javascript:void(0)" onclick="timeofdayPopup()">MccDaq.TimeOfDay</a> As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> C9513Init(int chipNum, int foutDivider, <a href="javascript:void(0)" onclick="countersourcePopup()">MccDaq.CounterSource</a> foutSource, <a href="javascript:void(0)" onclick="comparevaluePopup()">MccDaq.CompareValue</a> compare1, <a href="javascript:void(0)" onclick="comparevaluePopup()">MccDaq.CompareValue</a> compare2, <a href="javascript:void(0)" onclick="timeofdayPopup()">MccDaq.TimeOfDay</a> timeOfDay)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>chipNum</em></p>
+<p class="indent2">Specifies which 9513 chip is to be initialized. For a CTR05 board, set to 1. For a CTR10 board, set to either 1 or 2, and for a CTR20 set to 1&ndash;4</p>
+
+<p class="indent1"><em>foutDivider</em></p>
+<p class="indent2">F-Out divider (0-15). If set to 0, foutDivider is the rate of foutSource divided by 16. If set to a number between 1 ands 15, foutDivider is the rate of foutSource divided by foutDivider</p>
+
+<p class="indent1"><em>foutSource</em></p>
+<p class="indent2">Specifies source of the signal for F&ndash;Out signal. Set it to one of the constants in the &quot;<a href="#foutSource">foutSource parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>compare1</em></p>
+<p class="indent2">MccDaq.CompareValue.Enabled or MccDaq.CompareValue.Disabled</p>
+
+<p class="indent1"><em>compare2</em></p>
+<p class="indent2">MccDaq.CompareValue.Enabled or MccDaq.CompareValue.Disabled</p>
+
+<p class="indent1"><em>timeOfDay</em></p>
+<p class="indent2">MccDaq.TimeOfDay.Disabled, or three different enabled settings. Set it to one of the constants in the &quot;<a href="#timeOfDay">timeOfDay parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- foutSource parameter values ========================================-->
+<h3><a name="foutSource">foutSource parameter values</a></h3>
+
+<p>All of the foutSource settings are MccDaq.CounterSource enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the CounterSource enumeration (for example, variable = MccDaq.CounterSource.CtrInout1, variable = MccDaq.CounterSource.CtrInput2, etc.).</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="foutSource parameter values">
+<tr><td width="20%"><strong>foutSource</strong></td><td><strong>9513 Data Sheet Equivalent</strong></td></tr>
+<tr><td>CtrInput1</td><td>SRC 1 (Counter Input 1)</td></tr>
+<tr><td>CtrInput2</td><td>SRC 2 (Counter Input 2)</td></tr>
+<tr><td>CtrInput3</td><td>SRC 3 (Counter Input 3)</td></tr>
+<tr><td>CtrInput4</td><td>SRC 4 (Counter Input 4)</td></tr>
+<tr><td>CtrInput5</td><td>SRC 5 (Counter Input 5)</td></tr>
+<tr><td>Gate1</td><td>GATE1</td></tr>
+<tr><td>Gate2</td><td>GATE2</td></tr>
+<tr><td>Gate3</td><td>GATE3</td></tr>
+<tr><td>Gate4</td><td>GATE4</td></tr>
+<tr><td>Gate5</td><td>GATE5</td></tr>
+<tr><td>Freq1</td><td>F1</td></tr>
+<tr><td>Freq2</td><td>F2</td></tr>
+<tr><td>Freq3</td><td>F3</td></tr>
+<tr><td>Freq4</td><td>F4</td></tr>
+<tr><td>Freq5</td><td>F5</td></tr>
+</table>
+
+<!----------------------------- timeOfDay parameter values ------------------------------------>
+<h3><a name="timeOfDay">timeOfDay parameter values</a></h3>
+
+<p>All of the timeOfDay settings are MccDaq.TimeOfDay enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the TimeOfDay enumeration (for example, variable = MccDaq.TimeOfDay.Disable, variable = MccDaq.TimeOfDay.One, etc.).</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="timeOfDay parameter values">
+<tr><td width="20%"><strong>timeOfDay</strong></td><td><strong>9513 Data Sheet Equivalent</strong></td></tr>
+
+<tr><td>Disabled</td><td>TOD Disabled</td></tr>
+<tr><td>One</td><td>TOD Enabled/5 Input</td></tr>
+<tr><td>Two</td><td>TOD Enabled/6 Input</td></tr>
+<tr><td>Three</td><td>TOD Enabled/10 Input</td></tr>
+
+<tr><td><strong>No parameters for:</strong></td>
+<td><strong>9513 Data Sheet Equivalent</strong></td></tr>
+<tr><td>0 (FOUT on)</td><td>FOUT Gate</td></tr>
+<tr><td>0 (Data bus matches board)</td><td>Data Bus Width</td></tr>
+<tr><td>1 (Disable Increment)</td><td>Data Pointer Control</td></tr>
+<tr><td>1 (BCD Scaling)</td><td>Scalar Control</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>The information provided here and in <a href="C9513Config.htm">C9513Config()</a> will only help you understand how Universal Library for .NET syntax corresponds to the 9513 data sheet (9513A.pdf). It is not a substitute for the data sheet. You cannot program and use a 9513 without it.</li>
+</ul>
+
+</body>
+
+</html>

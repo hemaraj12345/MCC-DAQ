@@ -1,0 +1,74 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>CStoreOnInt()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CStoreOnInt()</h1>
+
+<p>Installs an interrupt handler that will store the current count whenever an interrupt occurs. This method can only be used with 9513 counters. This method will continue to operate in the background until either intCount is satisfied or <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with CtrFunction is called.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCStoreOnInt()">CStoreOnInt</a>(ByVal intCount As Integer, cntrControl As <a href="javascript:void(0)" onclick="countercontrolPopup()">MccDaq.CounterControl</a>, ByVal memHandle As IntPtr) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CStoreOnInt(int intCount, <a href="javascript:void(0)" onclick="countercontrolPopup()">MccDaq.CounterControl</a> cntrControl, IntPtr memHandle)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function CStoreOnInt(ByVal intCount As Integer, ByRef cntrControl As <a href="javascript:void(0)" onclick="countercontrolPopup()">MccDaq.CounterControl</a>, ByVal memHandle As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CStoreOnInt(int intCount, ref <a href="javascript:void(0)" onclick="countercontrolPopup()">MccDaq.CounterControl</a> cntrControl, int memHandle)</p>
+
+<!-- Parameters ========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>intCount</em></p>
+<p class="indent2">The counters will be read every time an interrupt occurs, until IntCount number of interrupts have occurred. If IntCount = 0, the method will run until <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> is called. (Refer below to <em>memHandle</em>).</p>
+
+<p class="indent1"><em>cntrControl</em></p>
+<p class="indent2">The array should have an element for each counter on the board. (5 elements for a CTR05 device, 10 elements for a CTR10 device, and so on). Each element corresponds to a counter channel. Each element should be set to either MccDaq.CounterControl.Disabled or MccDaq.CounterControl.Enabled</p>
+
+<p class="indent2">All channels that are set to MccDaq.CounterControl.Enabled will be read when an interrupt occurs.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for Windows buffer. If intCount is non-zero, the buffer referenced by memHandle must be of sufficient size to hold (intCount &times; Number of Counters) points.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<p>If the Library Revision is set to 4.0 or greater, the following code changes are required:</p>
+<ul>	
+	<li>If intCount is non-zero, the buffer referenced by memHandle must be able to hold (intCount &times; Number of Counters) points. For example, if you set <em>intCount</em> to 100 for a CTR05 device, you must allocate the size of the buffer to be (100 &times; 5) = 500. This new functionality keeps the user application from having to move the data out of the buffer for every interrupt, before it is overwritten. Now, for each interrupt, the counter values will be stored in adjacent memory locations in the buffer.</li>
+
+	<li><strong>Important</strong>: Allocate the proper buffer size for non-zero intCount settings. Specifying intCount as a non-zero value and failing to allocate the proper sized buffer results in a runtime error. There is no way for the Universal Library to determine if the buffer has been allocated with the proper size.</li>
+	<li class="none">If intCount = 0, the functionality is unchanged.</li>
+</ul>
+
+</body>
+
+</html>

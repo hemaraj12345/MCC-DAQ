@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>v_out()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>v_out()</h1>
+<p>Sets the voltage value of a D/A channel. This function cannot be used for current output.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">v_out(board_num, channel, ul_range, data_value, options=0)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>channel (int)</em></p>
+<p class="indent2">The D/A channel number. The maximum allowable channel depends on which type of D/A board is being used</p>
+
+<p class="indent1"><em>ul_range (<a href="../../Enumerations/py.ULRange.htm">ULRange</a>)</em></p>
+<p class="indent2">D/A range. The D/A range code. If the device has a programmable gain, it is set according to this parameter value.<br><br>
+If the gain is fixed or manually selectable, make sure that this parameter matches the gain configured for the device. If it doesn’t, the output voltage will not match the voltage specified in the data_value parameter.</p>
+
+<p class="indent1"><em>data_value (int)</em></p>
+<p class="indent2">The voltage value to be written.</p>
+
+<p class="indent1"><em>Options (int, optional)</em></p>
+<p class="indent2">Reserved for future use.</p>
+
+</body>
+</html>

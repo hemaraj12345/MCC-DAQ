@@ -1,0 +1,108 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DInScan()</h1>
+
+<p>Performs multiple reads of a digital input port on a device with a pacer clock.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDInScan()">DInScan</a>(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal numPoints As Integer, ByRef rate As Integer, ByVal memHandle As IntPtr, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DInScan(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, int numPoints, ref int rate, IntPtr memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function DInScan(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal numPoints As Integer, ByRef rate As Integer, ByVal memHandle As Integer, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DInScan(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, int numPoints,ref int rate, int memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalporttypePopup()"><em>portType</em></a></p>
+<p class="indent2">Specifies which digital I/O port to read (usually FirstPortA or FirstPortB). The specified port must be configured as an input.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">The number of times to read the digital input.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Number of times per second (Hz) to read the port. The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated with  <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAllocEx.htm">WinBufAllocEx()</a> or <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Set it to one of the constants in the &quot;<a href="#options">options parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>rate &ndash; actual sampling rate.</li>	
+	<li>memHandle &ndash; digital input value returned via allocated Windows buffer.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- options parameter values ======================================-->
+<h3><a name="options" href="javascript:void(0)" onclick="scanoptionsPopup()">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (for example, variable = MccDaq.ScanOptions.Background, variable = MccDaq.ScanOptions.Continuous, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="">
+<tr><td width="20%">Background</td><td>If the Background option is not used, the <a href="DInScan.htm">DInScan()</a> method will not return to your program until all of the requested data has been collected and returned to memHandle.<br><br>When the Background option is used, control will return immediately to the next line in your program and the transfer from the digital input port to memHandle will continue in the background. Use <a  href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> with DiFunction to check on the status of the background operation. Use <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with DiFunction to terminate the background process before it has completed.</td></tr>
+
+<tr><td>BlockIo</td><td>Data transfers are handled in blocks (by REP-INSW for example). BlockIo is not recommended for slow acquisition rates. If the rate of acquisition is very slow (for example less than 200 Hz) BlockIo may not be the best transfer mode, as the operation status is not available until one packet of data is collected (typically 512 samples). For example, when acquiring 100 samples at 100 Hz using BlockIo, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>Continuous</td><td>This option puts the method in an endless loop. Once it transfers the required number of bytes it resets to the start of the buffer and begins again. The only way to stop this operation is by calling <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with DiFunction. Normally this option should be used in combination with Background so that your program will regain control.</td></tr>
+
+<tr><td>DwordXfer</td><td>Normally this function reads a single (byte) 16-bit port. When DwordXfer is specified, this function reads two adjacent 16-bit ports at a time, and stores the value of both ports together as the low and high byte of a single array element in the buffer. It is usually required to set portType to AuxPort0.
+</td></tr>
+
+<tr><td>ExtClock</td><td>If this option is used then transfers will be controlled by the signal on the trigger input line rather than by the internal pacer clock. Each transfer will be triggered on the appropriate edge of the trigger input signal (refer to board-specific information in the <em>Universal Library User's Guide</em>). When this option is used, the rate parameter is ignored. The transfer rate is dependent on the trigger signal.</td></tr>
+
+<tr><td>ExtTrigger</td><td>If this option is used then the scan will not begin until the signal on the trigger input line meets the trigger criteria.</td></tr>
+
+<tr><td>HighResRate</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>RetrigMode</td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event - this is the trigger count (retrigCount). The RetrigMode option can be used with the Continuous option to continue arming the trigger until StopBackground() is called.
+<br><br>You specify the trigger count with <a href="../Configuration_Functions_for_NET/SetDiRetrigCount.htm">SetDiRetrigCount()</a>. If you specify a trigger count that is either zero or greater than the value of the DInScan() numPoints parameter, the trigger count is set to the value of the numPoints parameter.
+<br><br>Specify the Continuous option with the trigger count set to zero to fill the buffer with numPoints samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>SingleIo</td><td>Data is transferred to memory one sample at a time. Rates attainable using SingleIo are PC-dependent, and generally less than 4 kHz.</td></tr>
+
+<tr><td>WordXfer</td><td>Normally this function reads a single (byte) 8-bit port. When WORDXFER is specified, this function reads two adjacent 8-bit ports at a time, and stores the value of both ports together as the low and high byte of a single array element in the buffer. It is usually required to set portType to FIRSTPORTA.</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Transfer Method may not be specified. DMA is used.</li>
+</ul>
+
+</body>
+</html>

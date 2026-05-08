@@ -1,0 +1,114 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogReadTimeTags()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogReadTimeTags()</h1>
+
+<p>Reads the date and time values logged in a binary file. This function stores the date values in a dateTags array, and the time values in a timeTags array.</p>
+
+<!-- Prototype =====================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogReadTimeTags(char* Filename, int StartSample, int Count, int* DateTags, int* TimeTags)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogReadTimeTags(ByVal Filename$, ByVal StartSample&, ByVal SampleCount&, ByRef Dates&, ByRef Times&) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>Filename</em></p>
+<p class="indent2">The name of the file to retrieve the information from.</p>
+
+<p class="indent1"><em>StartSample</em></p>
+<p class="indent2">The first sample to read from the binary file.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">The number of samples to read from the binary file</p>
+
+<p class="indent1"><em>DateTags</em></p>
+<p class="indent2">Receives the date value for each sample logged in the file. The dates are packed in the following format:</p>
+<p class="Indent2">Byte 0: day</p>
+<p class="Indent2">Byte 1: month</p>
+<p class="Indent2">Byte 2-3: year</p>
+
+<p class="indent1"><em>TimeTags</em></p>
+<p class="indent2">Receives the time value for each sample logged in the file. The times are packed in the following format:</p>
+
+<p class="Indent2">Byte 0: seconds</p>
+<p class="Indent2">Byte 1: minutes</p>
+<p class="Indent2">Byte 2: hours</p>
+<p class="Indent2">Byte 3: 0xff = 24hour format; 0x0 = AM; 0x1 = PM</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>DateTags &ndash; Returns the date values for each sample logged in the file</li>
+	<li>TimeTags &ndash; Returns the time values for each sample logged in the file.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Time stamped data is returned according to the timeZone preference value and the timeFormat 
+ preference value. Refer to <a href="cbLogSetPreferences.htm">cbLogSetPreferences()</a>.</li>
+	<li>Time stamped data are logged in the file if InstaCal is configured to do so. If time stamps are not logged, the TimeTags and DateTags arrays are filled with values calculated from the file header information.</li>
+</ul>
+
+<!-- Array size ======================================================-->
+<h3>Array size</h3>
+
+<p>The user is responsible for allocating the size of the DateTags and TimeTags arrays, and ensuring that they are large enough to hold the data that is returned. You can calculate the array allocation using the SampleCount value from <a href="cbLogGetSampleInfo.htm">cbGetSampleInfo()</a>.</p>
+
+<p class="Code1">int* dates = new int[SampleCount];</p>
+<p class="Code1">int* times = new int[SampleCount];</p>
+
+<p class="page-break-before"></p>
+
+<h5>DateTags array</h5>
+<p>The figure below shows the layout of the DateTags array, and how the elements should be indexed.</p>
+
+<!-- center an image ==========================================================-->
+<div align="center"><img src="Array_datestamp.gif" alt="analog array" style="border:0" width="209" height="37"></div>
+
+<p>where: <em>n</em> is (SampleCount> &ndash; 1)</p>
+
+<p>Each sample has only one date. Use the following code fragment to access the elements of the DateTags array:</p>
+
+<p class="Code1">for (i=0; i&lt;numberOfSamples; i++)</p>
+<p class="Code1">{</p>
+<p class="Code2">d = DateTagsArray[i];</p>
+<p class="Code1">}</p>
+
+<h5>TimeTags array</h5>
+<p>The figure below shows the layout of the TimeTags array, and how the elements should be indexed.</p>
+
+<!-- center an image ==========================================================-->
+<div align="center"><img src="Array_timestamp.gif" alt="analog array" style="border:0" width="210" height="38"></div>
+
+<p>where: <em>n</em> is (SampleCount &ndash; 1)</p>
+
+<p>Each sample has only one time stamp. Use the following code fragment to access the elements of the TimeTags array:</p>
+
+<p class="Code1">for (i=0; i&lt;numberOfSamples; i++)</p>
+<p class="Code1">{</p>
+<p class="Code2">t = TimeTagsArray[i];</p>
+<p class="Code1">}</p>
+
+</body>
+</html>

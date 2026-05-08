@@ -1,0 +1,98 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DEMO-BOARD</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DEMO-BOARD</h1>
+
+<p>The DEMO-BOARD is a software simulation of a data acquisition device that simulates analog input and digital I/O operations. The DEMO-BOARD supports the following features.</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p class="indent1">Python: <a href="../../Function_Reference/AI-python/a_in.htm">a_in()</a>, <a href="../../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a>, <a href="../../Function_Reference/AI-python/a_trig.htm">a_trig()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, SINGLEIO, DMAIO</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">7 max</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">300000</p>
+
+<p class="page-break-before"></p>
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+<a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOutScan.htm">cbDOutScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p class="indent1">Python: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_in_scan.htm">d_in_scan()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a>, <a href="../../Function_Reference/DIO-python/d_out_scan.htm">d_out_scan()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB</p>
+
+<p class="indent1">AUXPORT</p>
+<p><strong>DataValue</strong></p>
+
+<p class="indent1">0 to 255 using FIRSTPORTA, FIRSTPORTB, or AUXPORT</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 15 using FIRSTPORTA</p>
+<p class="indent1">0 to 7 using AUXPORT</p>
+
+<!-- Using the demo-board ==========================================================-->
+<h2>Using the DEMO-BOARD</h2>
+
+<h3>Analog input</h3>
+<p>The DEMO-BOARD simulates eight channels of 16-bit analog input. InstaCal is used to configure the following waveforms on the analog input channels:</p>
+
+<ul>	
+	<li>Sine wave</li>	
+	<li>Square wave</li>	
+	<li>Saw-tooth</li>	
+	<li>Ramp</li>	
+	<li>Damped sine wave</li>	
+	<li>Input from a data file</li>
+</ul>
+
+<p>The data file is a streamer file, so any data that has been previously saved in a streamer file can be used as a source of demo data by the board. Data files are named <strong>DEMO0.DAT</strong> through <strong>DEMO7.DAT</strong>. When a data file is assigned to a channel, the library tries to extract data for that channel from the streamer file. If data for that channel does not exist, then the first (and possibly only) channel data in the streamer is extracted and used.</p>
+
+<p>For example, DEMO2.DAT is assigned as the data source for channel 5 on the DEMO-BOARD. The library will try to extract data from the file that corresponds to channel 5. If DEMO2.DAT has scan data that corresponds to channels 0 through 15, then channel 5 data is extracted. If DEMO2.DAT only has data for a single channel, the data for that channel is used as the data source for channel 5.</p>
+
+<!-- DIO ==========================================================-->
+<h3>Digital I/O</h3>
+<p>The DEMO-BOARD simulates the following:</p>
+<ul>	
+	<li>One eight-bit AUXPORT configurable digital input/output port. Each bit of the AUXPORT 
+ generates a square wave with a different period.</li>	
+	<li>Two eight-bit configurable digital I/O ports &mdash; FIRSTPORTA and FIRSTPORTB &mdash; which can be used 
+ for high speed scanning. FIRSTPORTA functions like AUXPORT in that it generates square waves. Each bit of FIRSTPORTB generates a pulse with a different frequency.</li>
+</ul>
+
+</body>
+
+</html>

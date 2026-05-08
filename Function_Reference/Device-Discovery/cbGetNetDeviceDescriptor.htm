@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbGetNetDeviceDescriptor()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbGetNetDeviceDescriptor()</h1>
+
+<p>Returns the DAQ device descriptor at the specified IP address or host name.</p>
+
+<p>This function can detect Ethernet DAQ devices on a different subnet than the host PC. To detect Ethernet DAQ devices on the same subnet as the host PC, it's more convenient to use <a href="cbGetDaqDeviceInventory.htm">cbGetDaqDeviceInventory()</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbGetNetDeviceDescriptor(char* Host, int Port, <a href="DaqDeviceDescriptor-type.htm">DaqDeviceDescriptor</a>* DeviceDescriptor, int Timeout)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbGetNetDeviceDescriptor(ByVal host$, ByVal Port&, ByRef DeviceDescriptor As <a href="DaqDeviceDescriptor-type.htm">DaqDeviceDescriptor</a>, ByVal Timeout&) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="Indent1"><em>Host</em></p>
+<p class="indent2">The name of the host, or the IP address of the host.</p>
+
+<p class="indent1"><em>Port</em></p>
+<p class="indent2">The port number, for example 54211; refer to board-specific information.</p>
+
+<p class="Indent1"><em>DeviceDescriptor</em></p>
+<p class="indent2">The device descriptor of the detected device.</p>
+
+<p class="Indent1"><em>Timeout</em></p>
+<p class="indent2">The timeout value in milliseconds (ms).</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+</ul>
+
+</body>
+</html>

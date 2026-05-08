@@ -1,0 +1,63 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cExpansionConfig Class</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body>
+
+<h1>cExpansionConfig Class</h1>
+<p>Contains all members for setting and getting expansion board configuration.</p>
+
+<p class="indent1">[Visual Basic]</p>
+<p class="code">Public Class cExpansionConfig </p>
+<p>Inherits System.Object </p>
+
+<p class="indent1">[C#] </p>
+<p class="code">public class cExpansionConfig : System.Object</p>
+
+<!-- Class constructor ==========================================================-->
+<h2>Class constructor</h2>
+<p class="code">public cExpansionConfig (int MccBoard )</p>
+<p>Creates a new instance of the cExpansionConfig class with a reference to the MccBoard object passed to it.</p>
+
+<!--  methods ======================================-->
+<h3>Public Methods</h3>
+
+<p>The cExpansionConfig class configuration methods are accessible from the <a href="../Function_Reference/Configuration_Functions_for_NET/ExpansionConfig_property.htm">ExpansionConfig property</a>.</p>
+
+<p>The configuration methods call the UL function <a href="../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a> or <a href="../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> with EXPANSIONINFO as the main category, and a subcategory that is specific to the method. For example, the BoardConfig.GetNumExps() method calls cbGetConfig() with EXPANSIONINFO and XINUMEXPCHANS to retrieve the number of channels on an expansion board.</p>
+<p>Refer to the <em>Universal Library Function Reference</em> for details on all UL for .NET configuration methods.</p>
+
+<!--=====================  Example usage ====================================-->
+<h2>Example usage</h2>
+
+<p class="indent1">[Visual Basic]</p>
+<p class="code">Dim Status As ErrorInfo</p>
+<p class="code">Dim Board0 As MccBoard</p>
+<p class="code">Dim configVal As Integer</p>
+<p class="code">Dim devNum As Integer = 1</p>
+<p class="code">Board0 = New MccBoard(0)</p>
+<p class="code">Status = Board0.ExpansionConfig.GetBoardType(devNum, configVal)</p>
+
+<p class="indent1">[C#]</p>
+<p class="code">MccBoard board0;</p>
+<p class="code">ErrorInfo status;</p>
+<p class="code">MccBoard board0 = new MccBoard (0);</p>
+<p class="code">int devNum=1;</p>
+<p class="code">int configVal ;</p>
+<p class="code">Status = Board0.ExpansionConfig.GetBoardType(devNum, out configVal);</p>
+
+</body>
+</html>

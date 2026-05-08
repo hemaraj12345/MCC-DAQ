@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>get_board_name()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>get_board_name()</h1>
+<p>Returns the board name of a specified board, or iterates through a list of all supported boards.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+
+<p class="indent1 code1">get_board_name(board_num)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">board_num can be one of the following values:</p>
+<ul class="sub">
+	<li>The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>, or</li>
+	<li>The list of all board types that are supported by the library. Set board_num to Iterator.GET_FIRST or Iterator.GET_NEXT.</li>	
+</ul>
+
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+	<li>(string), based on the board_num arguement:</li>
+</ul>
+<ul class="sub">	
+	<li>The board name for the installed board at the given board_num.</li>	
+	<li>Iterator.GET_FIRST returns the first board type in the list of supported boards. Subsequent calls with board_num set to Iterator.GET_NEXT returns each of the other board types supported by the library. When you reach the end of the list, an empty string is returned. Refer to the ULGT04 example program for more details.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Using the Iterator version of this function will list all boards supported by the base Universal Library, and does not necessarily reflect those supported by the Python layer.</li>	
+</ul>
+
+</body>
+</html>

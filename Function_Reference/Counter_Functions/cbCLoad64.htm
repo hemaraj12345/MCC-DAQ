@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbCLoad64()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbCLoad64()</h1>
+
+<p>Loads a value into the specified counter register.</p>
+<p>For some devices, the value is directly loaded into the count register. For other devices, the value is first loaded into the load or hold register. Once the counter is enabled, the count is loaded from the appropriate register, generally on the first valid pulse.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbCLoad64(int BoardNum, int RegNum, ULONGLONG LoadValue)</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>RegNum</em></p>
+<p class="indent2">The register to load the value into. Set it to one of the constants in the &quot;<a href="#RegNum">RegNum argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>LoadValue</em></p>
+<p class="indent2">Value to be loaded into RegNum.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no error occurs</li>
+</ul>
+
+<!-- RegNum argument values ==========================================================-->
+<h3><a name="RegNum">RegNum argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="RegNum argument values">
+<tr><td width="40%">LOADREG0 to LOADREG20</td><td>Load registers 0 through 20. This may span several chips.</td></tr>
+<tr><td>HOLDREG1 to HOLDREG20</td><td>Hold registers 1 through 20. This may span several chips. (9513 only)</td></tr>
+<tr><td>ALARM1CHIP1</td><td>Alarm register 1 of the first counter chip. (9513 only)</td></tr>
+<tr><td>ALARM2CHIP1</td><td>Alarm register 2 of the first counter chip. (9513 only)</td></tr>
+<tr><td>ALARM1CHIP2</td><td>Alarm register 1 of the second counter chip. (9513 only)</td></tr>
+<tr><td>ALARM2CHIP2</td><td>Alarm register 2 of the second counter chip. (9513 only)</td></tr>
+<tr><td>ALARM1CHIP3</td><td>Alarm register 1 of the third counter chip. (9513 only)</td></tr>
+<tr><td>ALARM2CHIP3</td><td>Alarm register 2 of the third counter chip. (9513 only)</td></tr>
+<tr><td>ALARM1CHIP4</td><td>Alarm register 1 of the fourth counter chip. (9513 only)</td></tr>
+<tr><td>ALARM2CHIP4</td><td>Alarm register 2 of the fourth counter chip. (9513 only)</td></tr>
+<tr><td>COUNT1 to COUNT4</td><td>Used to initialize the counter. (LS7266 only)<br>Load this value FIRST if using the PRESETx or PRESCALERx registers. </td></tr>
+<tr><td>PRESET1 to PRESET4</td><td>Used to set the upper limit of the counter in some modes. (LS7266 only)</td></tr>
+<tr><td>PRESCALER1 to PRESCALER4</td><td>Used for clock filtering (valid values: 0 to 255). (LS7266 only)<br>If using the PRESETx or COUNTx registers, load this value LAST.</td></tr>
+<tr><td>MINLIMITREG0 to MINLIMITREG7</td><td>Min limit register. (USB-CTR Series and USB-QUAD08 only)</td></tr>
+<tr><td>MAXLIMITREG0 to MAXLIMITREG7</td><td>Max limit register. (USB-CTR Series and USB-QUAD08 only)</td></tr>
+<tr><td>OUTPUTVAL0REG0 to OUTPUTVAL0REG7</td><td>Output register 0. (USB-CTR Series only)</td></tr>
+<tr><td>OUTPUTVAL1REG0 to OUTPUTVAL1REG7</td><td>Output register 1. (USB-CTR Series only)</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li><a href="cbCLoad.htm">cbCLoad()</a> vs cbCLoad64()</li>
+	<li class="none">Although the cbCLoad() and cbCLoad64()functions perform the same operation, cbCLoad64() is the preferred function to use.</li>
+	<li class="none">The only difference between the two is that cbCLoad() loads a 16-bit count value, and cbCLoad64() loads a 64-bit value. The only time you need to use cbCLoad64() is to load counts that are larger than 32-bits (counts &gt;4,294,967,295).</li>
+</ul>
+
+</body>
+</html>

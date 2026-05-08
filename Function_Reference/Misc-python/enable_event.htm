@@ -1,0 +1,110 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>enable_event()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>enable_event()</h1>
+
+<p>Binds one or more event conditions to a user-defined callback function. Upon detection of an event condition, the user-defined function is invoked with board- and event-specific data. Detection of event conditions occurs in response to interrupts. Typically, this function is used in conjunction with interrupt driven processes such as <a href="../AI-python/a_in_scan.htm">a_in_scan()</a>, <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>, or <a href="../AI-python/a_out_scan.htm">a_out_scan()</a>.</p>
+
+ <!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+
+<p class="indent1 code1">enable_event(board_num, event_type, event_param, callback_func, c_user_data)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>event_type (<a href="../../Enumerations/py.EventType.htm">EventType</a>)</em></p>
+<p class="indent2">Specifies one or more event conditions that will be bound to the user-defined callback function. More than one event type can be specified by adding the event types. Refer to the constants in the <a href="#event_type">event_type parameter values</a> section below.</p>
+
+<p class="indent1"><em>event_param (int)</em></p>
+<p class="indent2">Additional data required to specify some event conditions, such as an EventType.ON_DATA_AVAILABLE event or EventType.ON_EXTERNAL_INTERRUPT event.</p>
+<p class="indent2">For EventType.ON_DATA_AVAILABLE events, event_param is used to determine the minimum number of samples to acquire during an analog input scan before generating the event. For EventType.ON_EXTERNAL_INTERRUPT events, event_param is used to latch digital bits on supported hardware by setting it to one of the constants in the <a href="#event_param">event_param parameter values</a> section below.</p>
+<p class="indent2">Most event conditions ignore this value.</p>
+
+<p class="indent1"><em>callback_func (ULEventCallback)</em></p>
+<p class="indent2">A ULEventCallback instance used to handle the above event type(s).</p>
+<p class="indent2">No reference to the ULEventCallback object is stored internally. The ULEventCallback object must remain allocated until no more events will occur, otherwise the next callback will cause a crash. It is up to the user of this function to ensure that Python will not garbage-collect the object. Typically, assigning the ULEventCallback to a member variable or making it a global variable is sufficient.</p>
+<p class="indent2">The function passed to the ULEventCallback constructor should accept four parameters (not including self if it is a member function): board_num, event_type, event_data, c_user_data. Refer to the <a href="#callbackfunctionparameters">Callback function parameters</a> section below for more information.</p>
+
+<p class="indent1"><em>c_user_data</em></p>
+<p class="indent2">User-defined data that will be passed to the callback function.</p>
+<p class="indent2">The data may be any C type object. Care must be taken to cast back to the same type in the callback method. In most cases, py_object is recommended.</p>
+<p class="indent2">No reference to the c_user_data object is stored internally. It is up to the user of this function to ensure that Python will not garbage-collect the object. Typically, assigning the c_user_data to a member variable is sufficient.</p>
+
+<!-- EventType parameter values ========================================-->
+<h3><a name="event_type">event_type parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="EventType parameter values">
+
+<tr><td width="25%">ON_DATA_AVAILABLE</td><td>Generates an event whenever the number of samples acquired during an analog input scan increases by event_param samples or more. Note that for BLOCKIO scans, events will be generated on packet transfers; for example, even if event_param is set to 1, events will only be generated every packet-size worth of data for aggregate rates greater than 1 kHz for the default <a href="../AI-python/a_in_scan.htm">a_in_scan()</a> mode.<br><br>For a_pretrig(), the first event is not generated until a minimum of EventParam samples after the pretrigger.</td></tr>
+
+<tr><td>ON_END_OF_INPUT_SCAN</td><td>Generates an event upon completion or fatal error of <a href="../AI-python/a_in_scan.htm">a_in_scan()</a> or <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>. <br><br>Some devices, such as the USB-1208FS and USB-1408FS, will generate an end of scan event after <a href="stop_background.htm">stop_background()</a> is called, but most devices do not. Handle post-scan tasks directly after calling stop_background.</td></tr>
+
+<tr><td>ON_END_OF_OUTPUT_SCAN</td><td>Generates an event upon completion or fatal error of <a href="../AI-python/a_out_scan.htm">a_out_scan()</a> or <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>. <br><br>Some devices, such as the USB-1208FS and USB-1408FS, will generate an end of scan event after <a href="stop_background.htm">stop_background()</a> is called, but most devices do not. Handle post-scan tasks directly after calling stop_background.</td></tr>
+
+<tr><td>ON_EXTERNAL_INTERRUPT</td><td>For some digital and counter boards, generates an event upon detection of a pulse at the External Interrupt pin.</td></tr>
+
+<tr><td>ON_PRETRIGGER</td><td>For <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>, generates an event upon detection of the first trigger.</td></tr>
+
+<tr><td>ON_SCAN_ERROR</td><td>Generates an event upon detection of a driver error during BACKGROUND input and output scans. This includes OVERRUN, UNDERRUN, and TOOFEW errors.</td></tr>
+</table>
+
+<!-- event_param parameter values ==================================================-->
+<h3><a name="event_param">event_param parameter values</a></h3>
+<table class="bordered" width="90%" align="center" summary="EventParam parameter values">
+<tr><td width="25%">LATCH_DI</td><td>Returns the data that was latched in at the most recent interrupt edge.</td></tr>
+<tr><td>LATCH_DO</td><td>Latches out the data most recently written to the hardware.</td></tr>
+</table>
+
+<!-- Callback function parameters values ==================================================-->
+<h2><a name="callbackfunctionparameters">Callback function parameters</a></h2>
+<ul>
+	<li>board_num (int) &ndash; Indicates which board caused the event.</li>
+	<li>event_type (<a href="../../Enumerations/py.EventType.htm">EventType</a>) &ndash; Indicates which event occurred.</li>
+	<li>event_data (int) &ndash; Board-specific data associated with this event. Returns a value based on the event_type as listed in the <a href="#Callback_event_data">Callback event_data parameter values</a> section.</li>
+</ul>
+
+<h5><a name="Callback_event_data">Callback event_data parameter values</a></h5>
+
+<table class="bordered" width="90%" align="center" summary="Callback event_data parameter values">
+<tr><td width="25%">ON_DATA_AVAILABLE</td><td>The number of samples acquired since the start of the scan.</td></tr>
+<tr><td>ON_END_OF_INPUT_SCAN</td><td>The total number of samples acquired upon the scan completion or end.</td></tr>
+<tr><td>ON_END_OF_OUTPUT_SCAN</td><td>scan completion or end.</td></tr>
+<tr><td>ON_EXTERNAL_INTERRUPT</td><td>The number of interrupts generated since enabling the ON_EXTERNAL_INTERRUPT event.</td></tr>
+<tr><td>ON_PRETRIGGER</td><td>The number of pretrigger samples available at the time of pretrigger.
+This value is invalid for some boards when a TOOFEW error occurs. Refer to board-specific information.</td></tr>
+<tr><td>ON_SCAN_ERROR</td><td>The error code of the scan error.</td></tr>
+</table>
+<ul>
+	<li>c_user_data &ndash; The C type object supplied by the user_data parameter in enable_event(). Note that before use, this parameter must be cast to the same data type as passed in to enable_event().</li>
+</ul>
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This function cannot be called while any background operations (<a href="../AI-python/a_in_scan.htm">a_in_scan()</a>, <a href="../AI-python/a_pretrig.htm">a_pretrig()</a>, or <a href="../AI-python/a_out_scan.htm">a_out_scan()</a>) are active. If a background operation is in progress when enable_event() is called, the function raises a ULError with the error code ErrorCode.ALREADYACTIVE. Perform a <a href="stop_background.htm">stop_background()</a> call before calling enable_event().</li>
+	
+	<li>Events will not be generated faster than the user callback function can handle them. If an event type becomes multi-signaled before the event handler returns, events are merged. The event handler is called once per event type, and is supplied with the event data corresponding to the latest event. When more than one event type is generated, the event handler for each event type is called in the same order in which they are enabled.</li>
+	
+	<li>Events are generated while handling board-generated interrupts. Therefore, using <a href="stop_background.htm">stop_background()</a> to abort background operations does not generate EventType.ON_END_OF_INPUT_SCAN or EventType.ON_END_OF_OUTPUT_SCAN events. However, the event handlers can be called immediately after calling stop_background().</li>	
+</ul>
+
+</body>
+</html>

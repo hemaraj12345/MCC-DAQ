@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PCI-, PC104-, and CIO-CTR Series</title>
+
+<!--(Meta) insert after title =======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)==========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)===========================================================-->
+<body>
+
+<h1>PCI-, PC104-, and CIO-CTR Series</h1>
+
+<p>The PCI-, PC104-, and CIO-CTR Series includes the following hardware:</p>
+
+<ul>	
+	<li>PCI-CTR05</li>	
+	<li>PCI-CTR10</li>	
+	<li>PCI-CTR20HD</li>	
+	<li>CIO-CTR05</li>	
+	<li>CIO-CTR10</li>	
+	<li>CIO-CTR20HD</li>	
+	<li>CIO-CTR10HD</li>	
+	<li>PC104-CTR10HD</li>
+</ul>
+
+<p>PCI-, PC104-, and CIO-CTR Series hardware support the following UL and UL for .NET features.</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC9513Config.htm">cbC9513Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbC9513Init.htm">cbC9513Init()</a>, <a href="../../Function_Reference/Counter_Functions/cbCStoreOnInt.htm">cbCStoreOnInt()</a>, <a href="../../Function_Reference/Counter_Functions/cbCFreqIn.htm">cbCFreqIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C9513Config.htm">C9513Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/C9513Init.htm">C9513Init()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CFreqIn.htm">CFreqIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1 to 5 (All boards in this series)</p>
+<p class="indent1">CTR10 and CTR10HD also support counters 6 through 10</p>
+<p class="indent1">CTR20HD also support counters 11 through 20</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">LOADREG1 to LOADREG5, HOLDREG1 to 5, ALARM1CHIP1, ALARM2CHIP1</p>
+<p class="indent1">CTR10 also supports LOADREG6 to LOADREG10, HOLDREG6 to HOLDREG10, ALARM1CHIP2, ALARM2CHIP2</p>
+
+<p class="indent1">CTR20HD also supports LOADREG6 to LOADREG20, HOLDREG6 to HOLDREG20, ALARM1CHIP2 to ALARM1CHIP4, ALARM2CHIP2 to ALARM2CHIP4</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p><strong>ChipNum</strong></p>
+<p class="indent1">1 (All boards in this series)</p>
+<p class="indent1">CTR10 and CTR10HD also support chip 2</p>
+<p class="indent1">CTR20HD also support chips 3 and 4</p>
+
+<p><strong>FOUT Source</strong></p>
+<p class="indent1">CTRINPUT1 to CTRINPUT5, GATE1 to GATE5, FREQ1 to FREQ5</p>
+<p class="indent1">These values refer to the sources on a particular 9513 chip, so are limited to the sources on that particular chip. For example, to set the source to the input for counter 6, use CTRINPUT1 (the first counter on the second 9513 chip).</p>
+
+<p><strong>CountSource</strong></p>
+<p class="indent1">TCPREVCTR, CTRINPUT1 to CTRINPUT5, GATE1 to GATE5, FREQ1 to FREQ5</p>
+
+<p class="indent1">These values refer to the sources on a particular 9513 chip, so are limited to the sources on that particular chip. For example, to set the source to the input for counter 6, use CTRINPUT1 (the first counter on the second 9513 chip). Likewise for the TCPREVCTR value: when applied to the first counter on a chip (counter 6, for example) the &quot;previous counter&quot; is counter 5 on that chip (for this example, counter 10).</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT*</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">CTR05: 0 to 255</p>
+<p class="indent1">CTR10: 0 to 65,535 (refer to <a href="CTR-hardware.htm"><em>Visual Basic signed integers</em></a> in the <em>Counter Hardware</em> topic for more information.)</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">CTR05: 0 to 7</p>
+<p class="indent1">CTR10: 0 to 15</p>
+<p>* AUXPORT is not configurable for these boards.</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+
+<p>PCI-CTR05, PCI-CTR10 and PCI-CTR20HD only.</p>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p><strong>EventType</strong></p>
+<p class="indent1">ON_EXTERNAL_INTERRUPT/OnExternalInterrupt</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Clock Input Frequency (PCI boards only)</h5>
+<p>The clock source for each of the four counters is configurable with InstaCal:</p>
+<p class="indent1">PCI-CTR05: 1 MHz, 5 MHz</p>
+<p class="indent1">PCI-CTR10: 1 MHz, 3.33 MHz, 5 MHz</p>
+<p class="indent1">PCI-CTR20HD: 1 MHz, 1.67 MHz, 3.33 MHz, 5 MHz, or External</p>
+
+<h5>Event notification</h5>
+<p>ON_EXTERNAL_INTERRUPT cannot be used in conjunction with <a href="../../Function_Reference/Counter_Functions/cbCStoreOnInt.htm">cbCStoreOnInt()</a> or <a href="../../Function_Reference/Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a>.</p>
+
+<p>The boards in this series that support event notification only support external rising edge interrupts.</p>
+
+</body>
+
+</html>

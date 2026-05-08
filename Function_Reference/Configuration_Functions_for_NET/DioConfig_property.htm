@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+
+
+<head>
+
+<title>DioConfig property</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DioConfig property</h1>
+
+<p>Represents an instance of the <a href="../../CLASSES/cDIOConfig_Class.htm">cDIOConfig</a> class. Use this property to call various digital I/O configuration methods.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- new section ==========================================================-->
+<h2>Property prototype</h2>
+
+<p class="indent1">VB .NET </p>
+
+<p class="code">Public ReadOnly Property DioConfig As MccDaq.cDioConfig</p>
+
+<p class="indent1">C# .NET </p>
+
+<p class="code">public MccDaq.cDioConfig DioConfig [get]</p>
+
+<!-- new section ==========================================================-->
+<h2>Methods</h2>
+
+<p>Six configuration methods are accessible only from the DioConfig property. Before you call any of these methods, you need to create an instance of an MccBoard object.</p>
+
+<p class="code">Dim MyBoard As MccDaq.MccBoard</p>
+
+<p class="code">MyBoard = New MccDaq.MccBoard(MyBoardNum)</p>
+
+<p>To call these methods from the DioConfig property, use the notation shown in the example below.</p>
+
+<p class="code">MyErrorInfo = MyBoard.DioConfig.GetNumBits(MyDevNum, MyNumBits)</p>
+
+</body>
+
+</html>

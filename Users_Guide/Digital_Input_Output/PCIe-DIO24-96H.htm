@@ -1,0 +1,163 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>PCIe-DIO24 and PCIe-DIO96H</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+<link href="../../expandable_section.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" src="../../expandable_section.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body onload="InitExpandableObjects();">
+
+<h1>PCIe-DIO24 and PCIe-DIO96H</h1>
+
+<p>The PCIe-DIO24 and PCIe-DIO96H support the following UL and UL for .NET features.</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<div id="DIOTable">
+<p class="expandable-head-close">Based on 82C55, mode 0 emulation.  Click here to display a table of the port numbers and corresponding bit numbers that are set by the digital I/O functions for hardware designed with the 82C55 chip or 82C55 emulation.</p>
+
+<!-- Start Expandable text =========================================-->
+<span class="expandable-section-close">
+<object name="DIOTable">
+<table class="bordered" align="center" style="width:90%">
+<tr>
+<td style="border-right:thick solid;"><strong>cbDConfigPort() port reference</strong></td>
+<td style=""><strong>cbDIn(), cbDOut() port reference</strong></td>
+<td style="border-right:thick solid;"><strong>Values</strong></td>
+<td style=""><strong>cbDBitIn(), cbDBitOut() port reference</strong></td>
+<td style=""><strong>Bit Number</strong></td>
+</tr>
+
+<tr><td style="border-right:thick solid;">FIRSTPORTA</td><td>FIRSTPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>0 to 7</td></tr>
+
+<tr><td style="border-right:thick solid;">FIRSTPORTB</td><td>FIRSTPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>8 to 15</td></tr>
+
+<tr><td style="border-right:thick solid;">FIRSTPORTCL</td><td>FIRSTPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>16 to 19</td></tr>
+
+<tr><td style="border-right:thick solid;">FIRSTPORTCH</td><td>FIRSTPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>20 to 23</td></tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr><td style="border-right:thick solid;">SECONDPORTA</td><td>SECONDPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>24 to 31</td></tr>
+
+<tr><td style="border-right:thick solid;">SECONDPORTB</td><td>SECONDPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>32 to 39</td></tr>
+
+<tr><td style="border-right:thick solid;">SECONDPORTCL</td><td>SECONDPORTCL</td>
+<td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>40 to 43</td></tr>
+
+<tr><td style="border-right:thick solid;">SECONDPORTCH</td><td>SECONDPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>44 to 47</td></tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr><td style="border-right:thick solid;">THIRDPORTA</td><td>THIRDPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>48 to 55</td></tr>
+
+<tr><td style="border-right:thick solid;">THIRDPORTB</td><td>THIRDPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>56 to 63</td></tr>
+
+<tr><td style="border-right:thick solid;">THIRDPORTCL</td><td>THIRDPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>64 to 67</td></tr>
+
+<tr><td style="border-right:thick solid;">THIRDPORTCH</td><td>THIRDPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>68 to 71</td></tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr><td style="border-right:thick solid;">FOURTHPORTA</td><td>FOURTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>72 to 79</td></tr>
+
+<tr><td style="border-right:thick solid;">FOURTHPORTB</td><td>FOURTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>80 to 87</td></tr>
+
+<tr><td style="border-right:thick solid;">FOURTHPORTCL</td><td>FOURTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>88 to 91</td></tr>
+
+<tr><td style="border-right:thick solid;">FOURTHPORTCH</td><td>FOURTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>92 to 95</td>
+</tr>
+</table>
+</object>
+</span>
+</div>
+<!-- End Expandable text ====================================================-->
+
+<!-- Configuration ==========================================================-->
+<p><strong>Configuration</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p>PortNum</p>
+<p class="indent1"><span class="codefont">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</span></p>
+<p class="indent1">The PCIe-DIO96H also supports:</p>
+<p class="indent2"><span class="codefont">SECONDPORTA, SECONDPORTB, SECONDPORTCL, SECONDPORTCH</span></p>
+<p class="indent2"><span class="codefont">THIRDPORTA, THIRDPORTB, THIRDPORTCL, THIRDPORTCH</span></p>
+<p class="indent2"><span class="codefont">FOURTHPORTA, FOURTHPORTB, FOURTHPORTCL, FOURTHPORTCH</span></p>
+
+<p><strong>Port I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p>PortNum</p>
+<p class="indent1"><span class="codefont">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</span></p>
+<p class="indent1">The PCIe-DIO96H also supports:</p>
+<p class="indent2">SECONDPORTA, SECONDPORTB, SECONDPORTCL, SECONDPORTCH</p>
+<p class="indent2">THIRDPORTA, THIRDPORTB, THIRDPORTCL, THIRDPORTCH</p>
+<p class="indent2">FOURTHPORTA, FOURTHPORTB, FOURTHPORTCL, FOURTHPORTCH</p>
+
+<p>DataValue</p>
+<p class="indent1">PCIe-DIO24:</p>
+<p class="indent2">0 to 15 for FIRSTPORTCL or FIRSTPORTCH</p>
+<p class="indent2">0 to 255 for FIRSTPORTA or FIRSTPORTB</p>
+<p class="indent1">PCIe-DIO96H:</p>
+<p class="indent2">0 to 15 for FIRSTPORTCL, SECONDPORTCL, THIRDPORTCL, FOURTHPORTCL, FIRSTPORTCH, SECONDPORTCH, THIRDPORTCH, FOURTHPORTCH</p>
+<p class="indent2">0 to 255 for FIRSTPORTA, SECONDPORTA, THIRDPORTA, FOURTHPORTA, FIRSTPORTB, SECONDPORTB, THIRDPORTB, FOURTHPORTB</p>
+
+<p><strong>Bit I/O</strong></p>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p>PortType</p>
+<p class="indent1">FIRSTPORTA</p>
+
+<p>BitNum</p>
+<p class="indent1">PCIe-DIO24: 0 to 23 using FIRSTPORTA</p>
+<p class="indent1">PCIe-DIO96H: 0 to 95 using FIRSTPORTA</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification (PCIe-DIO24 only)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a> </p>
+
+<p><strong>Event Types</strong></p>
+<p class="indent1">ON_EXTERNAL_INTERRUPT/OnExternalInterrupt</p>
+
+<!-- HW Considerations ==============================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Pull-up/down resistor configuration</h5>
+<p>Each digital port has an associated resistor. You set the up/down configuration of each port's resistor with InstaCal. Configuration options are stored in non-volatile memory in EEPROM, and are loaded on power up.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<p>Refer to the &quot;<a href="DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional details on using digital I/O boards with the Universal Library's digital I/O functions and methods.</p>
+
+</body>
+</html>

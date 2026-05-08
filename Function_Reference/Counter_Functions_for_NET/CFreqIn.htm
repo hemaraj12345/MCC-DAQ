@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>CFreqIn()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CFreqIn()</h1>
+
+<p>Measures the frequency of a signal. This method can only be used with 9513 counters. This method uses internal counters #5 and #4.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCFreqIn()">CFreqIn</a>(ByVal signalSource As <a href="javascript:void(0)" onclick="signalsourcePopup()">MccDaq.SignalSource</a>, ByVal gateInterval As Integer, ByRef count As Short, ByRef freq As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="code">Public Function CFreqIn(ByVal signalSource As MccDaq.SignalSource, ByVal gateInterval As Integer, ByRef count As System.UInt16, ByRef freq As Integer) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo CFreqIn(MccDaq.SignalSource signalSource, int gateInterval, out short count, out int freq)</p>
+
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CFreqIn(<a href="javascript:void(0)" onclick="signalsourcePopup()">MccDaq.SignalSource</a> signalSource, int gateInterval, out ushort count, out int freq)</p>
+
+<!--  Parameters ==========================================================-->
+<h2><span>Parameters</span></h2>
+
+<p class="indent1"><em>signalSource</em></p>
+
+<p class="indent2">Specifies the source of the signal to calculate the frequency from.</p>
+<p class="indent2">The signal to be measured is routed internally from the source specified by signalSource to the clock input of counter 5. On boards with more than one 9513 chip, there is more than one counter 5. Which counter 5 is used is also determined by signalSource. Set it to one of the constants in the &quot;<a href="#signalSource">signalSource parameter values</a>&quot; section below.</p>
+
+<p class="indent2">The value of signalSource determines which chip will be used. CtrInput6 through CtrInput10, Freq6 through Freq10 and Gate6 through Gate9 indicate chip two will be used. The signal to be measured must be present at the chip two input specified by signalSource. </p>
+
+<p class="indent2"><strong>Note</strong>: The gating connection from counter 4 output to counter 5 gate must be made between counters 4 and 5 of <em>this chip</em> (refer to the <a href="#Notes">Notes</a> section below). Refer to board-specific information to determine valid values for your board.</p>
+
+<p class="indent1"><em>gateInterval</em></p>
+<p class="indent2">Gating interval in milliseconds (must be &gt; 0). Specifies the time, in milliseconds, that the counter will count. The optimum gateInterval depends on the frequency of the measured signal. The counter can count up to 65,535.</p>
+
+<p class="indent2">If the gating interval is too low, then the count will be too low and the resolution of the frequency measurement will be poor. For example, if the count changes from 1 to 2 the measured frequency doubles.</p>
+
+<p class="indent2">If the gating interval is too long, the counter will overflow and a FreqOverFlow error will occur.</p>
+
+<p class="indent2">This method will not return until the gateInterval has expired. There is no background option. Under Windows, this means that window activity will stop for the duration of the call. Adjust the gateInterval 
+ so this does not pose a problem to your user interface.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">The raw count.</p>
+
+<p class="indent1"><em>freq</em></p>
+<p class="indent2"><span>The measured frequency in&nbsp;Hz.</span></p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>count - Count that the frequency calculation is based on.</li>	
+	<li>freq - Measured frequency in&nbsp;Hz</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- signalSource parameter values ====================================-->
+<h3><a name="signalSource">signalSource parameter values</a></h3>
+
+<p>All of the signalSource settings are MccDaq.SignalSource enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the SignalSource enumeration (for example, variable = MccDaq.SignalSource.CtrInput1, variable = MccDaq.SignalSource.Gate1, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="signalSource parameter values">
+<tr><td width="25%" rowspan="3">One 9513 chip<br>(Chip 1 used):</td><td>CtrInput1 through CtrInput5</td></tr>
+<tr><td>Gate1 through Gate4</td></tr>
+<tr><td>Freq1 through Freq5</td></tr>
+<tr><td rowspan="3">Two 9513 chips<br>(Chip 1 or Chip 2 used):</td><td>CtrInput1 through CtrInput10</td></tr>
+<tr><td>Gate1 through Gate 9 (excluding gate 5)</td></tr>
+<tr><td>Freq1 through Freq10</td></tr>
+<tr><td rowspan="3">Four 9513 chips<br>(Chips 1- 4 may be used):</td><td>CtrInput1 through CtrInput20</td></tr>
+<tr><td>Gate1 through Gate19 (excluding gates 5, 10, and 15)</td></tr>
+<tr><td>Freq1 through Freq20</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2><a name="Notes">Notes</a></h2>
+
+<ul>	
+	<li>This method requires an electrical connection between counter 4 output and counter 5 gate. This connection must be made between counters 4 and 5 <em>on the chip specified by</em> signalSource.</li>
+	<li><a href="C9513Init.htm">C9513Init()</a> must be called for each chipNum that will be used by this method. The 
+ values of foutDivider, foutSource, compare1, compare2, and timeOfDay are irrelevant to this method and may be any value shown in the C9513Init() method description.</li>	
+	<li>If you select an external clock source for the counters, the gateInterval, count, and freq settings are only valid if the external source is 1 MHz. Otherwise, you need to scale the values according to the frequency of the external clock source.</li>
+	<li class="none">For example, for an external clock source of 2 MHz, increase your gateInterval setting by a factor of 2, and also double the count and freq values returned when analyzing your results.</li>
+</ul>
+
+</body>
+
+</html>

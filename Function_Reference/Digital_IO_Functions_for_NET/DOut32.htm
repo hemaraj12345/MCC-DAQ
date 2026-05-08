@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DOut32()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DOut32()</h1>
+
+<p>Writes a byte to a 32-bit digital output port.</p>
+<p>Most configurable ports require configuration before writing. Check the board-specific information in the <em>Universal Library User's Guide</em> to determine if the port should be configured for your hardware. When configurable, use <a href="DConfigPort.htm">DConfigPort()</a> to configure a port for output.</p>
+<p>Refer to the <a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input / Output Hardware</a> topic for additional details on using the UL digital I/O methods.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDOut32()">DOut32</a>(portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, dataValue As UInteger) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<br><br>
+<p class="code">Public Function DOut32(portType As MccDaq.DigitalPortType, dataValue As Integer) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DOut32(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, uint dataValue)</p>
+
+<br><br>
+<p class="code">public MccDaq.ErrorInfo DOut32(MccDaq.DigitalPortType portType, int dataValue)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>portType</em></p>
+
+<p class="indent2">There are three general types of digital ports &ndash; ports that are programmable as input or output, ports that are fixed input or output, and ports for which each bit may be programmed as input or output. For the first of these types, set portType to FirstPortA. For the latter two types, set portType to AuxPort. For boards with both types of digital ports, set portType to either FirstPortA or AuxPort, depending on which digital port you wish to write to. All portType settings are MccDaq.DigitalPortType enumerated constants.</p>
+
+<p class="indent1"><em>dataValue</em></p>
+<p class="indent2">Digital value to write.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>The return value is 0 to 2<sup>32</sup> &ndash;1 for a 32-bit port, 0 to 2<sup>24</sup> &ndash;1 for a 24-bit port, 0 to 65,535 for a 16-bit port, 0 to 255 for an 8-bit port, and 0 to 15 for a 4-bit port.</li>
+	<li class="none">Refer to the example programs and the board-specific information in the <em>Universal Library User's Guide</em> for clarification of valid portType values.</li>
+</ul>
+
+</body>
+</html>

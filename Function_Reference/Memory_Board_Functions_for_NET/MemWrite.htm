@@ -1,0 +1,82 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>MemWrite()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>MemWrite()</h1>
+<p>Writes data from an array to the memory card.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ======================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbMemWrite()">MemWrite</a>(ByVal dataBuffer As Short(), ByVal firstPoint As Integer, ByVal numPoints As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+<br><br>
+<p class="code">Public Function MemWrite(ByVal dataBuffer As System.UInt16(), ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo MemWrite(short[] dataBuffer, int firstPoint,int numPoints)</p>
+<br><br>
+<p class="code">public MccDaq.ErrorInfo MemWrite(ushort[] dataBuffer, int firstPoint, int numPoints)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function MemWrite(ByRef dataBuffer As Short, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+<p class="code">Public Function MemWrite(ByRef dataBuffer As System.UInt16, ByVal firstPoint As Integer, ByVal numPoints As Integer) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo MemWrite(ref short dataBuffer, int firstPoint, int numPoints)</p>
+<p class="code">public MccDaq.ErrorInfo MemWrite(ref ushort dataBuffer, int firstPoint, int numPoints)</p>
+
+<!--  Parameters =====================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>dataBuffer</em></p>
+<p class="indent2">Reference to the data array.</p>
+
+<p class="indent1"><em>firstPoint</em></p>
+<p class="indent2">Index of first point to write or FromHere. Use the firstPoint parameter to specify where in the board's memory to write the first point. For example, to write to location numbers 200 through 250, set firstPoint = 200 and numPoints = 50.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of data points (words) to write.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ============================================================-->
+<h3>Notes</h3>
+
+<ul>	
+	<li>To write large amounts of data to the board in small chunks, set firstPoint to FromHere to write each successive chunk. Using FromHere speeds up the operation of MemWrite() when working with large amounts of data.</li>	
+	<li>For example, to write 300,000 points in 100,000 point chunks, the calls would look like this:</li>
+</ul>
+
+<p class="Code3">DaqBoard1.MemWrite(dataBuffer, 0, 100000)</p>
+<p class="Code3">DaqBoard1.MemWrite(dataBuffer, FromHere, 100000)</p>
+<p class="Code3">DaqBoard1.MemWrite(dataBuffer, FromHere, 100000)</p>
+
+<ul>	
+	<li><strong>DT-Connect conflicts</strong>: The MemWrite() method cannot be called while a DT-Connect transfer is in progress. For example, if you start collecting A/D data to the memory board in the background (by calling <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> with the DTCONNECT + BACKGROUND options). You cannot call MemWrite() until the AInScan() has completed. If you do, you will get a <a href="../../Misc/Error_Codes.htm#DTACTIVE">DTACTIVE</a> error.</li>
+</ul>
+
+</body>
+</html>

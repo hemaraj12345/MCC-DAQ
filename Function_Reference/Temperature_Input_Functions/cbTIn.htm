@@ -1,0 +1,102 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbTIn()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbTIn()</h1>
+
+<p>Reads an analog input channel, linearizes it according to the selected temperature sensor type, if required, and returns the temperature in units determined by the Scale argument.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class=Indent1>C/C++</p>
+<p class=Code>int cbTIn(int BoardNum, int Chan, int Scale, float *TempVal, int Options)</p>
+
+<p class=Indent1>Visual Basic</p>
+<p class=Code>Function cbTIn(ByVal BoardNum&amp;, ByVal Chan&amp;, ByVal Scale&amp;, TempVal!, ByVal Options&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class=Indent1><em>BoardNum</em></p>
+<p class=Indent2>The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class=Indent1><em>Chan</em></p>
+<p class=Indent2>Input channel to read.</p>
+
+<p class=Indent1><em>Scale</em></p>
+<p class=Indent2>Specifies the temperature scale that the input will be converted to. Choices are CELSIUS, FAHRENHEIT, KELVIN, VOLTS, and NOSCALE.</p>
+
+<p class=Indent1><em>TempVal</em></p>
+<p class=Indent2>The temperature in units determined by the Scale argument is returned here.</p>
+
+<p class=Indent1><em>Options</em></p>
+<p class=Indent2>Bit fields that control various options. Refer to the constants in the &quot;<a href="#Options">Options argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>TempVal &ndash; Temperature returned here</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="Options">Options argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+<tr><td width="20%">FILTER</td><td>When selected, a smoothing function is applied to temperature readings, very much like the electrical smoothing inherent in all hand held temperature sensor instruments. This is the default. When selected, 10 samples are read from the specified channel and averaged. The average is the reading returned. Averaging removes normally distributed signal line noise.</td></tr>
+<tr><td>NOFILTER</td><td>If you use the NOFILTER option then the readings will not be smoothed and you will see a scattering of readings around a mean.</td></tr>
+
+<tr><td>WAITFORNEWDATA</td><td>Waits for new data to become available.</td></tr>
+</table>
+<p class="indent1">Refer to the board-specific information in the <em>Universal Library User's Guide</em> to determine if your hardware supports these options.</p>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<h5>Scale options</a></h5>
+<ul>
+<li>Specify the <em>NOSCALE</em> option to retrieve raw data from the device. When NOSCALE is specified, calibrated data is returned, although a cold junction compensation (CJC) correction factor is not applied to the returned values.</li>
+<li>Specify the <em>VOLTS</em> option to read the voltage input of a thermocouple.</li>
+</ul>
+<p>Refer to board-specific information in the <em>Universal Library User's Guide</em> to determine if your hardware supports these options.</p>
+
+<h5>Using CIO-EXP boards</h5>
+<p>For CIO-EXP boards, the channel number is calculated using the following formula, where:</p>
+<p class="indent1">ADChan is the A/D channel that is connected to the multiplexer.</p>
+<p class="indent1">MuxChan is a number ranging from 0 to 15 that specifies the channel number on a particular bank of the multiplexer board.</p>
+<p class="indent3">Chan = (ADChan &times; 16) + (16 + MuxChan)</p>
+<p class="indent1">For example, you have an EXP16 connected to a CIO-DAS08 via the CIO-DAS08 channel 0. (Remember that DAS08 channels are numbered 0, 1, 2, 3, 4, 5, 6 and 7). If you connect a thermocouple to channel 5 of the EXP16, the value for Chan would be (0 &times; 16) + (16 + 5)= 0 + 21 = 21.</p>
+
+<!-- CJC channel =============================-->
+<h5>CJC channel</h5>
+<p>The CJC channel is set in the InstaCal installation and configuration program. If you have multiple EXP boards, the Universal Library will apply the CJC reading to the linearization formula in the following manner:</p>
+<ul>	
+	<li>If you have chosen a CJC channel for the EXP board that the channel you are reading is on, it will use the CJC temp reading from that channel.</li>
+<li>If you left the CJC channel for the EXP board that the channel you are reading is on to NOT SET, the library will use the CJC reading from the next lower EXP board with a CJC channel selected.</li>
+</ul>
+
+<p class="nobul">For example: You have four CIO-EXP16 boards connected to a CIO-DAS08 on channel 0, 1, 2 and 3. You choose CIO-EXP16 #1 (connected to CIO-DAS08 channel 0) to have its CJC read on CIO-DAS08 channel 7, AND, you leave the CIO-EXP16's 2, 3 and 4 CJC channels to NOT SET. Result: The CIO-EXP boards will all use the CJC reading from CIO-EXP16 #1, connected to channel 7 for linearization. <em>It is important to keep the CIO-EXP boards in the same case and out of any breezes to ensure a clean CJC reading.</em></p>
+
+<!-- Specific errors =============================-->
+<h5>Specific Errors</h5>
+<p>If an <a href="../../Misc/Error_Codes.htm#OUTOFRANGE">OUTOFRANGE</a> or <a href="../../Misc/Error_Codes.htm#OPENCONNECTION">OPENCONNECTION</a> error occurs, the value returned in TempVal is -9999.0. If a <a href="../../Misc/Error_Codes.htm#NOTREADY">NOTREADY</a> error occurs, the value returned in TempVal is -9000.</p>
+
+<!-- important ==========================================================-->
+<h3>Important!</h3>
+
+<p>For an EXP board connected to an A/D board that does not have programmable gain (DAS08, DAS16, DAS16F), the A/D board range is read from the configuration file (cb.cfg). In most cases, set hardware-selectable ranges to &plusmn;5 V for thermocouples, and to 0 to 10 V for RTDs. Refer to the board-specific information in the <em>Universal Library User's Guide</em> or in the user manual for your board. If the board has programmable gains, the cbTIn() function sets the appropriate A/D range.</p>
+
+</body>
+</html>

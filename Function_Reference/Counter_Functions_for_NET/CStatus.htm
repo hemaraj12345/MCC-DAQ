@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CStatus()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CStatus()</h1>
+<p>Returns status information about the specified counter (7266 counters only).</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbCStatus()">CStatus</a>(ByVal counterNum As Integer, ByRef statusBits As <a href="javascript:void(0)" onclick="statusbitsPopup()">MccDaq.StatusBits</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> CStatus(int counterNum,out <a href="javascript:void(0)" onclick="statusbitsPopup()">MccDaq.StatusBits</a> statusBits)</p>
+
+<!-- Parameters =========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>CounterNum</em></p>
+<p class="indent2">The number of the counter whose status bits you want to read. Valid values are 1 to <em>n</em>, where <em>n</em> is the number of counters on the board.</p>
+
+<p class="indent1"><em>statusBits</em></p>
+<p class="indent2">Current status from selected counter is returned here. The status consists of individual bits that indicate various conditions within the counter. Set it to one of the constants in the &quot;<a href="#statusBits">statusBits parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!----------------------------- statusBits parameter values ------------------------------------>
+<h3><a name="statusBits">statusBits parameter values</a></h3>
+
+<p>All of the statusBits settings are MccDaq.StatusBits enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the StatusBits enumeration (for example, variable = MccDaq.StatusBits.UnderFlow, variable = MccDaq.StatusBits.Overflow, and so on).</p>
+
+<table class="bordered" width="90%" align="center" summary="statusBits parameter values">
+
+<tr><td width="20%">Compare</td><td>Set to 1 whenever the count matches the preset register. Is cleared to 0 whenever CStatus() is called.</td></tr>
+
+<tr><td>Error</td><td>Set to 1 whenever an error occurs due to excessive noise on the input. Is cleared to 0 by calling <a href="C7266Config.htm">C7266Config()</a>.</td></tr>
+
+<tr><td>Index</td><td>Set to 1 when index is valid. Is cleared to 0 when index is not valid.</td></tr>
+
+<tr><td>Overflow</td><td>Set to 1 whenever the count increments past it's upper limit. Is cleared to 0 whenever CStatus() is called.</td></tr>
+
+<tr><td>Sign</td><td>Set to 1 when the MSB of the count is 1. Is cleared to 0 whenever the MSB of the count is set to 0.</td></tr>
+
+<tr><td>Underflow</td><td>Set to 1 whenever the count decrements past 0. Is cleared to 0 whenever CStatus() is called.</td></tr>
+
+<tr><td>UpDown</td><td>Set to 1 when counting up. Is cleared to 0 when counting down</td></tr>
+</table>
+ 
+</body>
+
+</html>

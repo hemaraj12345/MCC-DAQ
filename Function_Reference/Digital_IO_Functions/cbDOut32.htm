@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDOut32()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDOut32()</h1>
+
+<p>Writes a byte to a 32-bit digital output port.</p>
+
+<p>Most configurable ports require configuration before writing. Check the board-specific information in the <em>Universal Library User's Guide</em> to determine if the port should be configured for your hardware. When configurable, use <a href="cbDConfigPort.htm">cbDConfigPort()</a> to configure a port for output.</p>
+
+<p>Refer to the <a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input / Output Hardware</a> topic for additional details on using the UL digital I/O methods.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDOut32(int BoardNum, int PortType, uint DataValue)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDOut32(ByVal BoardNum&amp;, ByVal PortType&amp;, ByVal DataValue%) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>PortType</em></p>
+<p class="indent2">The digital port type. There are three general types of digital ports &mdash; ports that are programmable as input or output, ports that are fixed input or output, and ports for which each bit may be programmed as input or output. For the first of these types, set PortType to FIRSTPORTA. For the latter two types, set PortType to AUXPORT. For devices with both types of digital ports, set PortType to either FIRSTPORTA or AUXPORT, depending on the digital port you want to set.</p>
+
+<p class="indent1"><em>DataValue</em></p>
+<p class="indent2">Digital value to write.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Port size can vary. The output value is 0 to 2<sup>32</sup> &ndash;1 for a 32-bit port, 0 to 2<sup>24</sup> &ndash;1 for a 24-bit port, 0 to 65,535 for a 16-bit port, 0 to 255 for an 8-bit port, and 0 to 15 for a 4-bit port.</li>
+	<li class="none">Refer to the example programs and the board-specific information in the <em>Universal Library User's Guide</em> for clarification of valid PortType values.</li>
+</ul>
+
+</body>
+</html>

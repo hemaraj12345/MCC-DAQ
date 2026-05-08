@@ -1,0 +1,552 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>Examples by Program Name</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Universal Library example programs sorted by program name</h1>
+
+<p>The table below lists Universal Library example programs sorted by the program name. It includes the featured function calls, notes, and other functions included in the example program. All example programs include the <a href="../Function_Reference/Revision_Control_Functions/cbDeclareRevision.htm">cbDeclareRevision()</a>  and <a href="../Function_Reference/Error_Handling_Functions/cbErrHandling.htm">cbErrHandling()</a> functions.</p>
+
+<p><strong>Note</strong>: The CWIN sample program directory contains programs A101, A102 and A103 only.</p>
+
+<!--(Table)=========================================================-->
+
+<table class="bordered" width="100%" align="center">
+<tr><td width="20%"><strong>Example UL program</strong></td><td width="20%"><strong>Featured function</strong></td><td width="30%"><strong>Notes</strong></td><td><strong>Other functions included</strong></td></tr>
+
+<tr><td>CInScan01</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCInScan.htm">cbCInScan()</a></td>
+<td>Scans a range of counter input channels, and writes the data to an array.<br><br>
+Board 0 must support counter scans.</td><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBuffAlloc32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a></td></tr>
+
+<tr><td>CInScan02</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCInScan.htm">cbCInScan()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCConfigScan.htm">cbCConfigScan()</a></td>
+<td>Scans a counter input channel in decrement mode, and writes the data to an array.<br><br>
+Board 0 must support counter scans.</td>
+<td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBuffAlloc32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a></td></tr>
+
+<tr><td>CInScan03</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCInScan.htm">cbCInScan()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCConfigScan.htm">cbCConfigScan()</a></td>
+<td>Scans a counter input in encoder mode, and writes the sample data to an array. This example displays counts from encoder as phase A, phase B, and totalizes the index on Z.<br><br>
+Board 0 must support counter scans in encoder mode.</td><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBuffAlloc32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a></td></tr>
+
+<tr><td>DaqInScan01</td><td>
+<a href="../Function_Reference/Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a></td>
+<td>Synchronously scans analog input channels, digital input ports, and counter input channels in the  foreground.<br><br>Board 0 must support synchronous input.</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+<tr><td>DaqInScan02</td><td>
+<a href="../Function_Reference/Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a></td>
+<td>Synchronously scans analog input channels, digital input ports, and counter input channels in the  background.<br><br>Board 0 must support synchronous input.</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a></td></tr>
+
+<tr><td>DaqInScan03</td><td>
+<a href="../Function_Reference/Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetTCValues.htm">cbGetTCValues()</a></td>
+<td>Synchronously scans analog input channels, digital input ports, and thermocouple input channels in the foreground.<br><br>Board 0 must support synchronous input.</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+
+<tr><td>DaqDevDiscovery01</td><td>
+<a href="../Function_Reference/Device-Discovery/cbGetDaqDeviceInventory.htm">cbGetDaqDeviceInventory()</a></td>
+<td>Discovers DAQ devices and assigns board numbers to the detected devices.</td><td><a href="../Function_Reference/Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a><br><br><a href="../Function_Reference/Device-Discovery/cbReleaseDaqDevice.htm">cbReleaseDaqDevice()</a></td></tr>
+
+<tr><td>DaqDevDiscovery02</td><td><a href="../Function_Reference/Device-Discovery/cbGetNetDeviceDescriptor.htm">cbGetNetDeviceDescriptor()</a></td>
+<td>Discovers network DAQ devices and assigns board numbers to the detected devices.</td><td><a href="../Function_Reference/Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a><br><br><a href="../Function_Reference/Device-Discovery/cbReleaseDaqDevice.htm">cbReleaseDaqDevice()</a></td></tr>
+
+
+<tr><td>DaqOutScan01</td><td>
+<a href="../Function_Reference/Synchronous_IO_Functions/cbDaqOutScan.htm">cbDaqOutScan()</a></td>
+<td>Synchronously writes to an analog output channel and a digital output port in the background.<br><br>Board 0 must support synchronous output.</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+<tr><td>DaqSetSetpoint01</td><td><a href="../Function_Reference/Synchronous_IO_Functions/cbDaqSetSetpoints.htm">cbDaqSetSetpoints()</a></td><td>Configures setpoints, adds the setpoint status to the scan list, and performs asynchronous reads of the setpoint status.<br><br>Board 0 must support cbDaqInScan().</td><td>
+<a href="../Function_Reference/Synchronous_IO_Functions/cbDaqInScan.htm">cbDaqInScan()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a></td></tr>
+
+<tr><td>DaqSetTrigger01</td><td>
+<a href="../Function_Reference/Synchronous_IO_Functions/cbDaqSetTrigger.htm">cbDaqSetTrigger()</a></td>
+<td>Configures start and stop triggers. These triggers are used to initiate and terminate A/D conversion using cbDaqInScan() with the EXTTRIGGER option selected.<br><br>Board 0 must support synchronous output.</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a></td></tr>
+
+<tr><td>PulseOutStart01</td><td>
+<a href="../Function_Reference/Counter_Functions/cbPulseOutStart.htm">cbPulseOutStart()</a><a 
+ href="../Function_Reference/Counter_Functions/cbPulseOutStop.htm"><br>
+cbPulseOutStop()</a></td><td>Sends a frequency output to an output timer channel. Board 0 must have a timer output.<br><br>You enter a frequency and a duty cycle within the timer range.</td><td>&nbsp;</td></tr>
+
+<tr><td>TimerOutStart01</td><td>
+<a href="../Function_Reference/Counter_Functions/cbTimerOutStart.htm">cbTimerOutStart()</a><a 
+ href="../Function_Reference/Counter_Functions/cbTimerOutStop.htm"><br>
+cbTimerOutStop()</a></td><td>Sends a frequency output to an output timer channel. Board 0 must have a timer output.<br><br>You enter a frequency within the timer range.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULAI01</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a><br><br><a href="../Function_Reference/Analog_IO_Functions/cbAIn32.htm">cbAIn32()</a></td><td>
+&nbsp;</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits.htm">cbToEngUnits()</a><br><br><a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits32.htm">cbToEngUnits32()</a></td></tr>
+
+<tr><td>ULAI02</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>FOREGROUND mode</td><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI03</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>BACKGROUND mode</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI04</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAConvertData.htm">cbAConvertData()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI05</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>
+with manual data conversion</td>
+<td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI06</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>CONTINUOUS, BACKGROUND mode</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAConvertData.htm">cbAConvertData()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI07</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a></td></tr>
+
+<tr><td>ULAI08</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI09</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAConvertPreTrigData.htm">cbAConvertPretrigData()</a></td><td>BACKGROUND mode</td>
+<td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI10</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI11</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits.htm">cbToEngUnits()</a><br><br><a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits32.htm">cbToEngUnits32()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a></td></tr>
+
+<tr><td>ULAI12</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>EXTCLOCK  mode</td><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI13</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>
+Various sampling mode options</td>
+<td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI14</td><td>
+<a href="../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a></td>
+<td>EXTTRIGGER mode</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAI15</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>SCALEDATA mode<br><br>Scans a range of A/D input channels, and stores the scaled data in an array.</td>
+<td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbScaledWinBufToArray.htm">cbScaledWinBufToArray()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a></td></tr>
+
+<tr><td>ULAIO01</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a><br><br>
+<a href="../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></td>
+<td>concurrent analog input and output scans</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinArrayToBuf.htm">cbWinArrayToBuf()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAO01</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a></td>
+</tr>
+
+<tr><td>ULAO02</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc()64</a></td></tr>
+
+<tr><td>ULAO03</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a><br><br>
+<a href="../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></td>
+<td>Demonstrates the difference between the BIDACUPDATEMODE settings UPDATEIMMEDIATE and UPDATEONCOMMAND.<br><br>Board 0 must support BIDACUPDATEMODE settings.</td>
+<td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a></td></tr>
+
+<tr><td>ULAO04</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/CBAOutScan.htm">cbAOutScan()</a></td>
+<td>SCALEDATA mode<br><br>Synchronously writes to analog channels in the background.</td>
+<td>&nbsp;</td>
+</tr>
+
+<tr><td>ULCT01</td><td>
+<a href="../Function_Reference/Counter_Functions/cbC8254Config.htm">cbC8254Config()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a></td></tr>
+
+<tr><td>ULCT02</td><td>
+<a href="../Function_Reference/Counter_Functions/cbC9513Init.htm">cbC9513Init()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbC9513Config.htm">cbC9513Config()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a></td></tr>
+
+<tr><td>ULCT03</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCStoreOnInt.htm">cbCStoreOnInt()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Counter_Functions/cbC9513Init.htm">cbC9513Init()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbC9513Config.htm">cbC9513Config()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a></td></tr>
+
+<tr><td>ULCT04</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCFreqIn.htm">cbCFreqIn()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Counter_Functions/cbC9513Init.htm">cbC9513Init()</a></td></tr>
+
+<tr><td>ULCT05</td><td>
+<a href="../Function_Reference/Counter_Functions/cbC8536Init.htm">cbC8536Init()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbC8536Config.htm">cbC8536Config()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a></td></tr>
+
+<tr><td>ULCT06</td><td>
+<a href="../Function_Reference/Counter_Functions/cbC7266Config.htm">cbC7266Config()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCStatus.htm">cbCStatus()</a></td></tr>
+
+<tr><td>ULCT07</td><td>
+<a href="../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCLoad64.htm">cbCLoad64()</a><br><br>
+<a href="../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a><br><br><a href="../Function_Reference/Counter_Functions/cbCIn64.htm">cbCIn64()</a></td>
+<td>Board 0 must have an event counter.</td>
+<td>&nbsp;</td></tr>
+
+<tr><td>ULDI01</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+<tr><td>ULDI02</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+<tr><td>ULDI03</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDInScan.htm">cbDInScan()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a></td></tr>
+
+<tr><td>ULDI04</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a></td>
+<td>using the AUXPORT</td><td>&nbsp;</td></tr>
+
+<tr><td>ULDI05</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a></td>
+<td>using the AUXPORT</td><td>&nbsp;</td></tr>
+
+<tr><td>ULDI06</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a></td></tr>
+
+<tr><td>ULDO01</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+<tr><td>ULDO02</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></td></tr>
+
+<tr><td>ULDO04</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></td>
+<td>using the AUXPORT</td><td>&nbsp;</td></tr>
+
+<tr><td>ULDO05</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></td>
+<td>using the AUXPORT</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></td></tr>
+
+<tr><td>ULEV01*</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></td>
+<td>using ON_EXTERNAL_INTERRUPT</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a></td></tr>
+
+<tr><td>ULEV02*</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></td>
+<td>using ON_DATA_AVAILABLE and ON_END_OF_INPUT_SCAN</td>
+<td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits.htm">cbToEngUnits()</a><br><br><a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits32.htm">cbToEngUnits32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a>
+</td></tr>
+
+<tr><td>ULEV03*</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></td>
+<td>using ON_PRETRIG and ON_END_OF_INPUT_SCAN</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a><br><br>
+<a href="../Function_Reference/Analog_IO_Functions/cbAConvertPreTrigData.htm">cbAConvertPretrigData()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits.htm">cbToEngUnits()</a><br><br><a href="../Function_Reference/Miscellaneous_Functions/cbToEngUnits32.htm">cbToEngUnits32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray.htm">cbWinBufToArray()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufToArray32.htm">cbWinBufToArray32()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a></td></tr>
+
+<tr><td>ULEV04*</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></td>
+<td>using ON_END_OF_OUTPUT_SCAN</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a><br><br>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a><br><br>
+<a href="../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinArrayToBuf.htm">cbWinArrayToBuf()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a><br><br><a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a><br><br>
+<a href="../Function_Reference/Windows_Memory_Management_Functions/cbWinBufFree.htm">cbWinBufFree()</a></td></tr>
+
+<tr><td>ULFI01</td><td>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileGetInfo.htm">cbFileGetInfo()</a></td></tr>
+
+<tr><td>ULFI02</td><td>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileRead.htm">cbFileRead()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a><br><br>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileGetInfo.htm">cbFileGetInfo()</a></td></tr>
+
+<tr><td>ULFI03</td><td>
+<a href="../Function_Reference/Streamer_File_Functions/cbFilePretrig.htm">cbFilePretrig()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileGetInfo.htm">cbFileGetInfo()</a><br><br>
+<a href="../Function_Reference/Streamer_File_Functions/cbFileRead.htm">cbFileRead()</a></td></tr>
+
+<tr><td>ULFL01</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></td>
+<td>Board 0 must have an external LED.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULGT01</td><td>
+<a href="../Function_Reference/Error_Handling_Functions/cbGetErrMsg.htm">cbGetErrMsg()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a><br><br><a href="../Function_Reference/Analog_IO_Functions/cbAIn32.htm">cbAIn32()</a></td></tr>
+
+<tr><td>ULGT03</td><td>
+<a href="../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetBoardName.htm">cbGetBoardName()</a></td></tr>
+
+<tr><td>ULGT04</td><td>
+<a href="../Function_Reference/Miscellaneous_Functions/cbGetBoardName.htm">cbGetBoardName()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></td></tr>
+
+<tr><td>ULLOG01</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetFileName.htm">cbLogGetFileName()</a>  </td><td>Retrieves the name of a binary log file.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULLOG02</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetFileInfo.htm">cbLogGetFileInfo()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetAIChannelCount.htm">cbLogGetAIChannelCount()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetCJCInfo.htm">cbLogGetCJCInfo()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetDIOInfo.htm">cbLogGetDIOInfo()</a></td>
+<td>Retrieves information about the analog data, CJC data, and digital port data contained in a binary log file.</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetFileName.htm">cbLogGetFileName()</a></td></tr>
+
+<tr><td>ULLOG03</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogReadAIChannels.htm">cbLogReadAIChannels()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogReadCJCChannels.htm">cbLogReadCJCChannels()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogReadDIOChannels.htm">cbLogReadDIOChannels()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogReadTimeTags.htm">cbLogReadTimeTags()</a></td>
+<td>Retrieves the analog input data, CJC temperature data, digital I/O port data, date values, and time values logged in a binary file, and writes the data to separate arrays.</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetFileName.htm">cbLogGetFileName()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetAIChannelCount.htm">cbLogGetAIChannelCount()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetCJCInfo.htm">cbLogGetCJCInfo()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetDIOInfo.htm">cbLogGetDIOInfo()</a><br><br>
+<a href="../Function_Reference/DataLogger_Functions/cbLogSetPreferences.htm">cbLogSetPreferences()</a> 
+ </td></tr>
+
+<tr><td>ULLOG04</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetFileName.htm">cbLogConvertFile()</a></td>
+<td>Converts a binary log file to a comma-separated values (.csv) text file or another text file format that you specify.</td><td>
+<a href="../Function_Reference/DataLogger_Functions/cbLogGetSampleInfo.htm">cbLogGetSampleInfo()</a></td></tr>
+
+<tr><td>ULMBDI01</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a></td>
+<td>Reads a digital input port on a MetraBus card.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULMBDI02</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a></td>
+<td>Reads the status of single digital input bit from a MetraBus card.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULMBDO01</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></td>
+<td>Writes a byte to digital output ports on a MetraBus card.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULMBDO02</td><td>
+<a href="../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></td>
+<td>Sets the state of a single digital output bit on a MetraBus card.</td><td>&nbsp;</td></tr>
+
+<tr><td>ULMM01</td><td>
+<a href="../Function_Reference/Memory_Board_Functions/cbMemReadPretrig.htm">cbMemReadPretrig()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a></td></tr>
+
+<tr><td>ULMM02</td><td>
+<a href="../Function_Reference/Memory_Board_Functions/cbMemRead.htm">cbMemRead()</a><br><br>
+<a href="../Function_Reference/Memory_Board_Functions/cbMemWrite.htm">cbMemWrite()</a></td>
+<td>&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr><td>ULMM03</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a></td>
+<td>with EXTMEMORY option</td><td>
+<a href="../Function_Reference/Memory_Board_Functions/cbMemReset.htm">cbMemReset()</a><br><br>
+<a href="../Function_Reference/Memory_Board_Functions/cbMemRead.htm">cbMemRead()</a></td></tr>
+
+<tr><td>ULTI01</td><td>
+<a href="../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></td></tr>
+
+<tr><td>ULTI02</td><td>
+<a href="../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></td>
+<td>&nbsp;</td><td>
+<a href="../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></td></tr>
+
+<tr><td>VIn01</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbVIn.htm">cbVIn()</a></td>
+<td>Reads an A/D input channel.</td><td>&nbsp;</td></tr>
+
+<tr><td>VOut01</td><td>
+<a href="../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a></td>
+<td>Writes to a D/A output channel.</td><td>&nbsp;</td></tr>
+
+<tr><td colspan="4">* Example programs <em>ULEV01, ULEV02, ULEV03 and ULEV04</em> are not available for the C Console.</td></tr>
+
+</table>
+
+</body>
+
+</html>

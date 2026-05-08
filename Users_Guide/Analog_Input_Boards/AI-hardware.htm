@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>Analog Input Hardware</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Analog Input Hardware</h1>
+
+<p>All devices with analog inputs support the
+<a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>/
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>/<a href="../../Function_Reference/AI-python/a_in.htm">a_in()</a>, and 
+<a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>/
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>/<a href="../../Function_Reference/AI-python/a_in_scan.htm">a_in_scan()</a> functions. If using an expansion device, refer to specific hardware information for information regarding whether scanning functions are supported.</p>
+
+<p>When hardware paced A/D conversion is not supported, 
+<a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>/
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>/<a href="../../Function_Reference/AI-python/a_in.htm">a_in()</a> loops through software paced conversions. The scan executes at the maximum speed possible. The speed varies with CPU speed. The only valid option in this case is <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm#convertdata">CONVERTDATA</a>.</p>
+
+<h3>Concurrent Analog Input and Output</h3>
+<p>Concurrent analog input and output scans are supported on devices with both paced analog inputs and outputs. These devices allow operations with analog input functions (<a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>/
+<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> and <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>/<a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>) and analog output functions (<a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a>/<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>) to overlap without having to call <a href="../../Function_Reference/Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a>/<a href="../../Function_Reference/Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> between the start of the input and output scans.</p>
+
+<!-- Digital Trigger ==========================================================-->
+<h2><a name="Trigger support"></a>Trigger Support</h2>
+
+<h4>Digital Trigger</h4>
+
+<p>If trigger support is &quot;Polled gate&quot; (as opposed to &quot;Hardware&quot;), you implement a trigger by gating the on-board pacer; doing so disables the on-board pacer. The trigger input is then polled continuously until the trigger occurs. When the trigger occurs, the software disables the gate input so that the pacer is not affected when the trigger returns to its original state. Acquisition continues until the requested number of samples is acquired. There are two side effects to this type of trigger:</p>
+
+<ul>	
+	<li>The polling portion of the function does not occur in the background, even if the 
+ BACKGROUND option is specified (although the actual data acquisition occurs).</li>
+	<li>The trigger does not necessarily occur on the rising edge. Acquisition can start at any time after the function is called if the trigger input is at &quot;active&quot; level. For this reason, it is best to use a trigger that goes active for a much shorter time than it is inactive.</li>
+</ul>
+
+<!-- Analog Trigge ==========================================================-->
+<h4>Analog Trigger</h4>
+
+<p>Set up the trigger levels for an analog trigger using the <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function /<a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> method, and pass the appropriate values to the HighThreshold and LowThreshold arguments.</p>
+
+<p>For most devices that support analog triggering, you can calculate the HighThreshold and LowThreshold values by passing the required trigger voltage level and the appropriate Range to the <a href="../../Function_Reference/Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a>  function/<a  href="../../Function_Reference/Miscellaneous_Functions_for_NET/FromEngUnits.htm">FromEngUnits()</a> method.</p>
+
+<p>However, for some devices, you must manually calculate HighThreshold and LowThreshold. If a device requires manual calculation, that information is included in the Trigger information for the specific product in this section. The procedure for manually calculating these values is described in the <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a>  function/<a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a>  method sections of the <em>Universal Library Function Reference</em>.</p>
+
+<!-- Pretrigger Implementations ==========================================-->
+<h3>Pretrigger Implementations</h3>
+<p>You can implement pretrigger functionality through software or hardware. These two methods have different limitations and requirements. Most Measurement Computing products with pretrigger capability are implemented in hardware.</p>
+<ul>
+	<li>When pretrigger functionality is implemented in hardware, the buffer created using <a href="../../Function_Reference/Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a> must be large enough to hold 512 samples more than the requested TotalCount. The trigger location is tracked by a counter on the device. When the trigger condition is met, data is acquired  and the library functions return the actual number of pretrigger points that were acquired. When run in BACKGROUND mode, the <a href="../../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> function typically shows CurCount rise to the value of PretrigCount and remain there while CurIndex cycles from 0 to TotalCount continuously until the trigger is received.</li>
+
+	<li>When pretrigger functionality is implemented in software, the additional space in the buffer is not required. The trigger location is tracked by software. Any triggers that occur before the number of samples defined by the pretrigger count argument are ignored. When run in BACKGROUND mode, the cbGetStatus() function will typically show CurCount at a value of 0 and CurIndex at a value of  &ndash;1 until the trigger is received. They will then rise from PretrigCount to TotalCount.</li>
+</ul>
+
+<!-- Sampling rate using SingleIO ==========================================================-->
+<h2>Sampling Rate using SINGLEIO</h2>
+<p>When transfering data using SINGLEIO mode, the maximum analog sampling rate is dependent on the speed of the computer in which the device is installed. In general the max rate is between 5 kHz and 50 kHz. An <a href="../../Misc/Error_Codes.htm#OVERRUN">OVERRUN</a> error will occur if the requested speed cannot be achieved. Data will be returned, but there may be gaps in the data. Some devices only support SINGLEIO mode, so the maximum rate attainable with these devices is system-dependent. </p>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>get_net_device_descriptor()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>get_net_device_descriptor()</h1>
+
+<p>Returns the DAQ device descriptor at the specified IP address or host name.</p>
+
+<p>This function can detect Ethernet DAQ devices on a different subnet than the host PC. To detect Ethernet DAQ devices on the same subnet as the host PC, it's more convenient to use <a href="get_daq_device_inventory.htm">get_daq_device_inventory()</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+
+<p class="indent1 code1">get_net_device_descriptor(host, port, timeout)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="Indent1"><em>host (string)</em></p>
+<p class="indent2">The name of the host, or the IP address of the host.</p>
+
+<p class="indent1"><em>port (int)</em></p>
+<p class="indent2">The port number, for example 54211; refer to board-specific information.</p>
+
+<p class="Indent1"><em>timeout (int)</em></p>
+<p class="indent2">The timeout value in milliseconds (ms).</p>
+
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li>The device descriptor of the detected device (<a href="daq_device_descriptor_type.htm">DaqDeviceDescriptor</a>)</li>	
+</ul>
+
+</body>
+</html>

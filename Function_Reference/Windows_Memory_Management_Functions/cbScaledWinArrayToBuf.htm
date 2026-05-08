@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbScaledWinArrayToBuf()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbScaledWinArrayToBuf()</h1>
+<p>Copies double precision values from an array into a Windows memory buffer.</p>
+
+<p>The buffer is used by devices that support output scanning of scaled data, for example devices that call cbAOutScan() using the SCALEDATA option. Create the buffer with <a href="cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>. See hardware-specific information to determine if the device supports scaled data.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbScaledWinArrayToBuf(double *DataArray, HGLOBAL MemHandle, long StartPt, long Count);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">function cbScaledWinArrayToBuf(DataArray#, ByVal MemHandle&, ByVal FirstPoint&, ByVal CBCount&) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>DataArray</em></p>
+<p class="indent2">The array containing the data to be copied.</p>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a> when the buffer was allocated. The data will be copied into this buffer.</p>
+
+<p class="indent1"><em>FirstPoint</em></p>
+<p class="indent2">Index of the first point in the memory buffer where the data will be copied.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Number of data points to copy.</p>
+
+<!-- Returns ========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or zero if no errors.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>
+<li>This function is used in conjunction with the SCALEDATA scan option and <a href="cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>.</li>
+</ul>
+
+</body>
+</html>

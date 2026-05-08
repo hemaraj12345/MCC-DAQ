@@ -1,0 +1,196 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CIO-DAS1400 Series and CIO-DAS1600 Series</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body>
+
+<h1>CIO-DAS1400 Series and CIO-DAS1600 Series</h1>
+
+<p>The CIO-DAS1400 Series includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DAS1401/12</li>	
+	<li>CIO-DAS1402/12</li>	
+	<li>CIO-DAS1402/16</li>
+</ul>
+
+<p>The CIO-DAS1600 Series includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DAS1601/12</li>	
+	<li>CIO-DAS1602/12</li>	
+	<li>CIO-DAS1602/16</li>
+</ul>
+
+<p>The CIO-DAS1400 Series and CIO-DAS1600 Series support the following UL and UL for .NET features.</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, SINGLEIO, DMAIO, BURSTMODE, EXTTRIGGER</p>
+
+<p class="indent1">For the CIO-DAS1601/12, CIO-DAS1602/12, and CIO-DAS1602/16, these argument values are also valid:</p>
+<p class="indent2">DTCONNECT, EXTMEMORY</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 15 single-ended mode</p>
+<p class="indent1">0 to 7 differential mode</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">CIO-DAS1401/12, CIO-DAS1402/12, CIO-DAS1601/12, and CIO-DAS1602/16: </p>
+<p class="indent2">160000</p>
+
+<p class="indent1">CIO-DAS1402/16 and CIO-DAS1602/16:</p>
+<p class="indent2">100000</p>
+
+<p class="indent1">CIO-DAS1401/12, CIO-DAS1402/12, CIO-DAS1601/12, and CIO-DAS1602/12 to external memory (DT Connect):</p>
+<p class="indent2">330000</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">CIO-DAS1402/12, CIO-DAS1402/16, CIO-DAS1602/12 and CIO-DAS1602/16:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volts)</td><td>UNI1PT25VOLTS (0 to 1.25 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">CIO-DAS1401/12 and CIO-DAS1601/12:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP1VOLTS (&plusmn;1 volts)</td><td>UNI1VOLTS (0 to 1 volts)</td></tr>
+<tr><td>BIPPT1VOLTS (&plusmn;0.1 volts)</td><td>UNIPT1VOLTS (0 to 0.1 volts)</td></tr>
+<tr><td>BIPPT01VOLTS (&plusmn;0.01 volts)</td><td>UNIPT01VOLTS (0 to 0.01 volts)</td></tr>
+</table>
+</div>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog output (CIO-DAS1600 series only)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1"><span style="margin-bottom: 0;">U</span>L: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, 
+ <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">SIMULTANEOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 max</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2 max</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Software pacing only</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored - not programmable; fixed at one of four jumper-selectable ranges:</p>
+ 
+<div class="tblnoborder"> 
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP5VOLTS (&plusmn;5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+</table>
+</div>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p>The CIO-DAS1600 series also supports <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a> and <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT*</p>
+<p class="indent1">The CIO-DAS1600 series also supports these digital ports:</p>
+<p class="indent2">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+<p class="indent1">* AUXPORT is not configurable for these boards.</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 15</p>
+
+<p>The <strong>CIO-DAS1600</strong> series also supports these values.</p>
+<p class="indent1">0 to 255 using FIRSTPORTA or FIRSTPORTB</p>
+<p class="indent1">0 to 15 using FIRSTPORTCL or FIRSTPORTCH</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 3</p>
+
+<p>The <strong>CIO-DAS1600</strong> series also supports these bit number settings.</p>
+<p class="indent1">0 to 23 using FIRSTPORTA</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC8254Config.htm">cbC8254Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C8254Config.htm">C8254Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>&nbsp;</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1 to 3</p>
+
+<p><strong>Config</strong></p>
+<p class="indent1">HIGHONLASTCOUNT, ONESHOT, RATEGENERATOR, SQUAREWAVE, SOFTWARESTROBE, HARDWARESTROBE</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p class="page-break-before"></p>
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Pacing analog input</h5>
+<p>Hardware pacing, external or internal clock supported. Specifying SINGLEIO while also specifying BURSTMODE is not recommended. If this combination is used, the Count value should be set as low as possible, preferably to the number of channels in the scan. Otherwise, overruns may occur.</p>
+
+<p>When EXTMEMORY is used with the CIO-DAS1600 Series, the <a href="../../Function_Reference/Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> function or <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a>  method does not return the current count and current index. This is a limitation imposed by maintaining identical registers to the KM-DAS1600.</p>
+
+<h5>Triggering and gating</h5>
+<p>External digital (TTL) polled gate trigger supported. Refer to <a  href="AI-hardware.htm#Trigger support">Trigger support</a> in the Analog Input Hardware topic.</p>
+
+<h5>Range</h5>
+<p>The CIO-DAS1400 Series and CIO-DAS1600 Series board's A/D ranges are configured with a combination of a switch (Unipolar/Bipolar) and a programmable gain code. The state of this switch is set in the configuration file using InstaCal. After the UNI/BIP switch setting is selected, only matching ranges can be used in Universal Library programs.</p>
+
+</body>
+
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>MIO and MII Digital I/O</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>MIO and MII Digital I/O</h1>
+
+<p>All MetraBus boards require a cable and an interface board (such as an ISA-, PC104-, or PCI- MDB64) to interface to the host computer system.</p>
+
+<p>The MIO and MII Digital I/O boards include the following hardware:</p>
+
+<ul>	
+	<li>MII-32</li>	
+	<li>MIO-32</li>
+</ul>
+
+<p>The MIO and MII Digital I/O boards support the following UL and UL for .NET features.</p>
+
+<!-- Dig In ==========================================================-->
+<h2>Digital In (MII-32 only)</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, SECONDPORTA, SECONDPORTB</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 255 for PORTA or PORTB</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 31 for FIRSTPORTA</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital Out (MIO-32 only)</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p><strong>PortNum</strong></p>
+<p class="indent1">FIRSTPORTA, FIRSTPORTB</p>
+<p class="indent1">SECONDPORTA, SECONDPORTB</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255 for PORTA or PORTB</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 31 for FIRSTPORTA</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+<h5>Functions/methods for reading back the MIO-32 output state </h5>
+<p>Although the <span style="font-weight: bold;">MIO-32</span> is a digital output-only board, the state of the outputs can be read back using the UL functions <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a> and <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, or the UL for .NET methods <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a> and <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>.</p>
+
+</body>
+
+</html>

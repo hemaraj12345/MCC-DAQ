@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>TEDSRead()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>TEDSRead()</h1>
+<p>Reads data from a TEDS sensor into an array.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbTEDSRead()">TEDSRead</a>(ByVal chan  As Integer, dataBuffer As Byte(), count As Integer, ByVal options As 
+<a href="javascript:void(0)" onclick="tedsreadoptionsPopup()">MccDaq.TEDSReadOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo TEDSRead(int chan, Byte[] dataBuffer,  ref int count, MccDaq.TEDSReadOptions options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>chan</em></p>
+<p class="indent2">A/D channel number.</p>
+
+<p class="indent1"><em>dataBuffer</em></p>
+<p class="indent2">Pointer to the data array.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">Number of data points to read. </p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Reserved for future use.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>
+</ul>
+
+<!--  parameter values ==========================================================-->
+<h3>options parameter values</h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">Default</td><td>Reserved for future use.</td></tr>
+</table>
+
+</body>
+</html>

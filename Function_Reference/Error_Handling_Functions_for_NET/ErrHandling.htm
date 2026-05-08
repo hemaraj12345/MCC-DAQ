@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>ErrHandling()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>ErrHandling()</h1>
+<p>Sets the error handling for all subsequent method calls. Most methods return error codes after each call. In addition, other error handling features are built into the library. This method controls those features. If the Universal Library cannot find the configuration file CB.CFG, it always terminates the program, regardless of the ErrHandling() setting.</p>
+
+<p>Member of the <a href="../../Classes/MccService_Class.htm">MccService class</a>.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Shared Function <a class="tooltip" title="Calls the UL function cbErrHandling()">ErrHandling</a>(ByVal errorReporting As <a href="javascript:void(0)" onclick="errorreportingPopup()">MccDaq.ErrorReporting</a>, ByVal errorHandling As <a href="javascript:void(0)" onclick="errorhandlingPopup()">MccDaq.ErrorHandling</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+
+<p class="code">public static MccDaq.ErrorInfo ErrHandling(MccDaq.ErrorReporting errorReporting, MccDaq.ErrorHandling errorHandling)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="errorreportingPopup()"><em>errorReporting</em></a></p>
+
+<p class="indent2">This parameter controls when the library will print error messages on the screen. The default is DontPrint. Set it to one of the constants in the &quot;<a href="#errorReporting">errorReporting parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="errorhandlingPopup()"><em>errorHandling</em></a></p>
+
+<p class="indent2">This parameter specifies what class of error will cause the program to halt. The default is DontStop. Set it to one of the constants in the &quot;<a href="#errorHandling">errorHandling  parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>Returns an <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that  always has <a href="Value_property.htm">ErrorInfo.Value</a> = NoErrors.</li>
+</ul>
+
+<h3><a name="errorReporting">errorReporting parameter values</a></h3>
+
+<p>All of the errorReporting settings are MccDaq.ErrorReporting enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ErrorReporting enumeration (for example, variable = MccDaq.ErrorReporting.DontPrint, variable = MccDaq.ErrorReporting.PrintWarnings, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="">
+<tr><td width="20%">DontPrint</td><td>Errors will not generate a message to the screen. In that 
+ case your program must always check the returned error code after each 
+ library call to determine if an error occurred.</td></tr>
+<tr><td>PrintWarnings</td><td>Only warning errors will generate a message to the screen. 
+ Your program will have to check for fatal errors.</td></tr>
+<tr><td>PrintFatal</td><td>Only fatal errors will generate a message to the screen. 
+ Your program must check for warning errors.</td></tr>
+<tr><td>PrintAll</td><td>All errors will generate a message to the screen.</td></tr>
+</table>
+
+<h3><a name="errorHandling">errorHandling parameter values</a></h3>
+
+<p>All of the errorReporting settings are MccDaq.ErrorHandling enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ErrorHandling enumeration (for example, variable = MccDaq.ErrorHandling.DontStop, variable = MccDaq.ErrorHandling.StopFatal, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="">
+<tr><td width="20%">DontStop</td><td>The program will always continue executing when an error occurs.</td></tr>
+<tr><td>StopFatal</td><td>The program will halt if a &quot;fatal&quot; error occurs.</td></tr>
+<tr><td>StopAll</td><td>Will stop whenever any error occurs. If you are running in an Integrated Development Environment (IDE) then when errors occur, the environment may be shut down along with the program. If your IDE behaves this way, then you should set ErrHandling() to DONTSTOP. You can check error codes to determine the cause of the error.</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Note</h2>
+<h5>Warnings vs fatal errors</h5>
+<p>All errors that can occur are classified as either &quot;warnings&quot; or &quot;fatal&quot;:</p>
+<ul>	
+	<li>Errors that can occur in normal operation in a bug free program (disk is full, too few samples before trigger occurred) are classified as &quot;warnings.&quot;</li>
+<li>All other errors indicate a more serious problem and are classified as &quot;fatal.&quot;</li>
+</ul>
+
+</body>
+</html>

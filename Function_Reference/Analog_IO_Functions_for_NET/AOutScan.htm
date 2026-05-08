@@ -1,0 +1,124 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>AOutScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>AOutScan()</h1>
+
+<p>Outputs values to a range of D/A channels. This method can be used for paced analog output on hardware that supports paced output. It can also be used to update all analog outputs at the same time when the Simultaneous  option is used.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbAOutScan()">AOutScan</a>(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal range As <a href="../../Enumerations/MccDaq.Range.htm">MccDaq.Range</a>, ByVal memHandle As IntPtr, ByVal options As <a href="../../Enumerations/MccDaq.ScanOptions.htm">MccDaq.ScanOptions</a>) As <a  href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a  href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> AOutScan(int lowChan, int highChan, int numPoints, ref int rate, <a href="../../Enumerations/MccDaq.Range.htm">MccDaq.Range</a> range, IntPtr memHandle, <a href="../../Enumerations/MccDaq.ScanOptions.htm">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function AOutScan(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal range As <a href="../../Enumerations/MccDaq.Range.htm">MccDaq.Range</a>, ByVal memHandle As Integer, ByVal options As <a href="../../Enumerations/MccDaq.ScanOptions.htm">MccDaq.ScanOptions</a>) As <a  href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> AOutScan(int lowChan, int highChan, int numPoints, ref int rate, <a href="../../Enumerations/MccDaq.Range.htm">MccDaq.Range</a> range, int memHandle, <a href="../../Enumerations/MccDaq.ScanOptions.htm">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>lowChan</em></p>
+<p class="indent2">First D/A channel of scan.</p>
+
+<p class="indent1"><em>highChan</em></p>
+<p class="indent2">Last D/A channel of scan.</p>
+<p class="indent2">lowChan/highChan: The maximum allowable channel depends on which type of D/A board is being used.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of D/A values to output. Specifies the total number of D/A values that will be output. Most D/A boards do not support timed outputs. For these boards, set the count to the number of channels in the scan.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Sample rate in scans per second. For many D/A boards the rate is ignored and can be set to NotUsed. For D/A boards with trigger and transfer methods which allow fast output rates, such as the CIO-DAC04/12-HS, rate should be set to the D/A output rate (in scans/sec). This parameter also returns the value of the actual rate set. This value may be different from the user specified rate because of pacer limitations.</p>
+
+<p class="indent2">If supported, this is the rate at which scans are triggered. If you are updating 4 channels, 0-3, then specifying a rate of 10,000 scans per second (10&nbsp;kHz) will result in the D/A converter rates of 10&nbsp;kHz: (one D/A per channel). The data transfer rate is 40,000 words per second; 4 channels * 10,000 updates per scan.</p>
+
+<p class="indent2">The maximum update rate depends on the D/A board that is being used, and the sampling mode options.</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">D/A range code. The output range of the D/A channel can be set to any of those supported by the board. If the D/A board does not have a programmable gain, then this parameter is ignored.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for the Windows buffer from which data is output. This buffer must have been previously allocated and data values loaded.<br><br>
+For 16-bit data, create the buffer with <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAllocEx.htm">WinBufAllocEx()</a>. For data that is &gt;16-bit and &#8804;32-bit, use <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>. For data that is &gt;32-bit and &#8804;64-bit, use <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc64Ex.htm">WinBufAlloc64Ex()</a>. When using scaled data, use  <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a>.
+You can load the data values with <a href="../Windows_Memory_Management_Functions_for_NET/WinArrayToBuf.htm">WinArrayToBuf()</a> or <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinArrayToBuf.htm">ScaledWinArrayToBuf()</a> (for scaled data).</p>
+
+<p class="indent2"><strong>Note</strong>: when scanning to multiple channels, the data must be interleaved into a 1-D array.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Refer to the constants in the <span style="font-style: italic;"><a href="#Options">options Parameter Values</a></span> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>Rate - actual sampling rate used.</li>
+</ul>
+
+<!-- options parameter values =========================================-->
+<h3><a name="Options" href="../../Enumerations/MccDaq.ScanOptions.htm">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (variable = MccDaq.ScanOptions.Continuous, variable = MccDaq.ScanOptions.Background, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+
+<tr><td width="20%">ADCClock</td><td>Paces the data output operation using the ADC clock.</td></tr>
+<tr><td>ADCClockTrig</td><td>Triggers a data output operation when the ADC clock starts.</td></tr>
+
+<tr><td>Background</td><td>This option may only be used with boards which support interrupt, DMA or REP-INSW transfer methods. When this option is used the D/A operations will begin running in the background and control will  immediately return to the next line of your program. Use <a href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> with AoFunction to check the status of background operation. Alternatively, some boards support <a href="../Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a> for event notification of changes in status of Background scans. Use <a  href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with AoFunction to terminate background operations before they are completed. StopBackground() should be executed after normal termination of all background methods in order to clear variables and flags.</td></tr>
+
+<tr><td>Continuous</td><td>This option may only be used with boards which support interrupt, DMA or REP INSW transfer methods. This option puts the method in an endless loop. Once it outputs the specified number (numPoints) of  D/A values, it resets to the start of the buffer and begins again. The only way to stop this operation is by calling <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with AoFunction. This option should only be used in combination with Background so that your program can regain control.</td></tr>
+
+<tr><td>ExtClock</td>
+<td>If this option is used then conversions will be paced by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal (refer to board-specific information contained in the <em>Universal Library Users Guide</em>). When this option is used the Rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to transfer types that allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>ExtTrigger</td><td>If this option is specified the sampling will not begin until the trigger condition is met. On many boards, this trigger condition is programmable (see <a href="../Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> method and board-specific information in the <em>UL Users Guide</em> for details).</td></tr>
+
+<tr><td>HighResRate</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>NonStreamedIO</td><td>When this option is used, you can output non-streamed data to a specific DAC output channel. The aggregate size of the data output buffer must be less than or equal to the size of the internal data  output FIFO in the device. This allows the data output buffer to be loaded into the device's internal output FIFO. Once the sample updates are transferred or downloaded to the device, the device is responsible for outputting the data. You can't make any changes to the output buffer once the output  begins.
+<br><br>With NonStreamedIO mode, you do not have to periodically feed output data through the program to the  device for the data output to continue. However, the size of the buffer is limited.<br><br>NonStreamedIO can only be used with the number of samples (numPoints) set equal to the size of the FIFO or less.</td></tr>
+
+<tr><td><a name="retrigmode">RetrigMode</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to generate the next the batch of data. You can specify the number of samples to generate for each trigger event (described below). The RetrigMode option can be used with the Continuous option to continue arming the trigger until StopBackground() is called.
+<br><br>You can specify the number of samples to generate with each trigger event. This is the trigger count (retrigCount). Use <a href="../Configuration_Functions_for_NET/SetDACRetrigCount.htm">SetDACRetrigCount()</a>  to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the numPoints argument, the trigger count will be set to the value of numPoints.</td></tr>
+
+<tr><td><a name="scaledata">ScaleData</a></td><td>Gets scaled data, such as voltage, temperature, and so on, from the user buffer, and converts it to raw data. The user buffer should have been allocated with <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinBufAlloc.htm">ScaledWinBufAlloc()</a>.
+<br>
+Results using ScaleData may be slightly different from results using <a href="../Miscellaneous_Functions_for_NET/FromEngUnits.htm">FromEngUnits()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use FromEngUnits().</td></tr>
+
+<tr><td>Simultaneous</td><td>When this option is used (if the board supports it and the appropriate switches are set on the board) all of the D/A voltages will be updated simultaneously when the last D/A in the scan is updated.  This generally means that all the D/A values will be written to the board, then a read of a D/A address causes all D/As to be updated with new values simultaneously.</td></tr>
+
+</table>
+
+<!-- Caution=========================================================-->
+<h3>Caution!</h3>
+
+<p>You will generate an error if you specify a total D/A rate beyond the capability of the board. The maximum update rate depends on the D/A board that is being used and on the sampling mode options.</p>
+
+</body>
+
+</html>

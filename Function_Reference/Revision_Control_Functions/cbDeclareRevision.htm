@@ -1,0 +1,69 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDeclareRevision()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDeclareRevision()</h1>
+
+<p>Initializes the Universal Library with the revision number of the library used to write your program. Must be the first Universal Library function to be called by your program.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbDeclareRevision(float* RevNum);</p>
+
+<p class="indent1">Visual Basic </p>
+<p class="code">Function cbDeclareRevision(RevNum!) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>RevNum</em></p>
+<p class="indent2">Revision number of the Universal Library used to interpret function arguments.</p>
+
+<p class="indent2">Default setting: Any program using the 32-bit library and not containing this line of code will be defaulted to revision 5.4 argument assignments.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+<ul>	
+	<li>As new revisions of the library are released, bugs from previous revisions are fixed and  occasionally new functions are added. It is Measurement Computing's goal to preserve existing programs you have written and therefore to never change the order or number of arguments in a function. Sometimes this is not possible, as in the changes from revision 3.2 to 3.3. In revision 3.3, we added support for multiple background tasks, a feature that users have requested.</li>
+	<li class="none">Allowing multiple background tasks required adding the argument BoardNum to several functions. Doing so would have meant that programs written for version 3.2 would not run with 3.3 if they called those functions. If not for the cbDeclareRevision() function, the programs would have had to be rewritten in each line where the affected functions are used, and the program recompiled.</li>
+	<li class="none">The revision control function initializes the DLL so that the functions are interpreted according to the format of the revision you wrote and used to compiled your program. This function is new in revision 3.3. To take advantage of it, the function must be added to your program and the program recompiled.</li>
+	<li class="none">The function works by interpreting the UL function call from your program and filling in any arguments needed to run with the new revision. For example, the function cbAConvertData() had the argument BoardNum added in Revision 3.3.</li>
+
+	<li>The two revisions of the function look like this:</li>
+	<li class="none">Rev 3.2:</li>
+</ul>
+<p class="code3">int cbAConvertData(long NumPoints, unsigned ADData[], int ChanTags[])</p>
+
+<ul>
+	<li class="none">Rev 3.3:</li>
+</ul>
+
+<p class="code3">int cbAConvertData(int BoardNum, long NumPoints, unsigned ADData[], int ChanTags[])</p>
+
+<ul>
+	<li class="none">If your program has declared you are running code written for revision 3.2, and you call this function, the argument BoardNum is ignored. If you want the benefits afforded by BoardNum, you must rewrite your program with the new argument and declare revision 3.3 (or higher) in cbDeclareRevision().</li>
+	<li class="none">If a revision less than 3.2 is declared, revision 3.2 is assumed.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DOutScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DOutScan()</h1>
+<p>Writes a series of bytes or words to the digital output port on a board with a pacer clock.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDOutScan()">DOutScan</a>(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal count As Integer, ByRef rate As Integer, ByVal memHandle As IntPtr, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DOutScan(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, int count, ref int rate, IntPtr memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<br><br>
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Function DOutScan(ByVal portType As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal count As Integer, ByRef rate As Integer, ByVal memHandle As Integer, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DOutScan(<a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a> portType, int count, ref int rate, int memHandle, <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="digitalporttypePopup()"><em>portType</em></a></p>
+<p class="indent2">Specifies which digital I/O port to write (usually FirstPortA or FirstPortB). The specified port must be configured as an output.</p>
+
+<p class="indent1"><em>count</em></p>
+<p class="indent2">The number of times to write the digital output.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Number of times per second (Hz) to write to the port. The actual update rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated with <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc.htm">WinBufAlloc()</a>.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Set it to one of the constants in the &quot;<a href="#options">options parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	<li>rate &ndash; actual sampling rate.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- options parameter values ===========================================-->
+<h3><a name="options" href="javascript:void(0)" onclick="scanoptionsPopup()">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (for example, variable = MccDaq.ScanOptions.Background, variable = MccDaq.ScanOptions.Continuous, etc.).</p>
+
+<table class="bordered" width="90%" align="center" summary="">
+<tr><td width="20%">ADCClock</td><td>Paces the data output operation using the ADC clock.</td></tr>
+
+<tr><td>ADCClockTrig</td><td>Triggers a data output operation when the ADC clock starts.</td></tr>
+
+<tr><td>Background</td><td>If the Background option is not used, the DOutScan() method will not return control to your program until all of the requested data has been output.<br><br>When the Background option is used, control will return immediately to the next line in your program and the transfer to the digital output port from memHandle will continue in the background. Use <a href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> with DoFunction to check on the status of the background operation. Use <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with DoFunction to terminate the background process before it has completed.</td></tr>
+
+<tr><td>Continuous</td><td>This option puts the method in an endless loop. Once it  transfers the required number of bytes it resets to the start of the buffer and begins again. The only way to stop this operation is by calling <a  href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with DoFunction. Normally this option should be used in combination with Background so that your program will regain control.</td></tr>
+
+<tr><td>DwordXfer</td><td>Normally this function writes to a single (byte) 16-bit port. When DwordXfer is specified, it writes to two adjacent 16-bit ports at a time as the low and high byte of a single array element in the buffer. It is usually required to set portType to AuxPort0.
+</td></tr>
+
+<tr><td>EXTCLOCK</td><td>When this option is used, transfers are controlled by the signal on the external clock input rather than by the internal pacer clock. Each transfer will be triggered on the appropriate edge of the clock input signal (refer to board-specific information contained in the <em>UL Users Guide</em>).<br><br>When this option is used, the rate parameter is used for reference only. The transfer rate is dependent on the clock signal. An approximation of the external clock rate is used to determine the size of the packets to transfer from the board. Set the rate parameter to an approximate maximum value.</td></tr>
+
+<tr><td>NonStreamedIO</td><td>When this option is used, you can output non-streamed data to a specific DAC output channel.<br><br>To load the data output buffer into the device's internal output FIFO, the aggregate size of the data output buffer must be must be less than or equal to the size of the internal data output FIFO in the device. Once the sample data are transferred or downloaded to the device, the device is responsible for outputting the data. You can't make any changes to the output buffer once the output begins.<br><br>With NonStreamedIO mode, you do not have to periodically feed output data through the program to the device for the data output to continue. However, the size of the buffer is limited.</td></tr>
+
+<tr><td>RetrigMode</td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch of data. You can specify the number of samples in the scan for each trigger event &ndash; this is the trigger count (retrigCount). The RetrigMode option can be used with the Continuous option to continue arming the trigger until StopBackground() is called.
+<br><br>You specify the trigger count with <a href="../Configuration_Functions_for_NET/SetDoRetrigCount.htm">SetDoRetrigCount()</a>. If you specify a trigger count that is either zero or greater than the value of the DOutScan() count parameter, the trigger count is set to the value of the count parameter.
+<br><br>Specify the Continuous option with the trigger count set to zero to fill the buffer with the number of samples set by the count parameter, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td>WordXfer</td><td>Normally this method writes a single (byte) 8-bit port. If WordXfer is specified, it writes to two adjacent 8-bit ports as the low and high byte of a single array element in the buffer.<br><br>When WordXfer is used, it is generally required to set portType to FirstPortA.</td></tr>
+
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>MccDaq.ScanOptions.ByteXfer is the default option. Make sure you are using an array when your data is arranged in bytes. Use the MccDaq.ScanOptions.WordXfer option for word  array transfers.</li>	
+	<li>NonStreamedIO can only be used with the number of samples (count) set equal to the size of the FIFO or less.</li>	
+	<li>Transfer Method may not be specified. DMA is used.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbC8536Config()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbC8536Config()</h1>
+
+<p>Configures an 8536 counter for desired operation. This function can only be used with 8536 counters.</p>
+
+<p>For more information, refer to the Zilog 8536 product specification (Z8536.pdf) on our web site at <a href="http://www.mccdaq.com">mccdaq.com</a>.</p> 
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbC8536Config(int BoardNum, int CounterNum, int OutputControl, int RecycleMode, int TrigType)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbC8536Config(ByVal BoardNum&amp;, ByVal CounterNum&amp;, ByVal OutputControl&amp;, ByVal RecycleMode&amp;, ByVal TrigType&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have an 8536 counter.</p>
+
+<p class="indent1"><em>CounterNum</em></p>
+<p class="indent2">Selects one of the counter channels. An 8536 has three counters. The value may be 1, 2 or 3. INT32 Series boards have two chips installed, so the CounterNum value may be 1 to 6.</p>
+
+<p class="indent1"><em>OutputControl</em></p>
+<p class="indent2">Specifies the action of the output signal. Set it to one of the constants in the &quot;<a href="#OutputControl">OutputControl argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>RecycleMode</em></p>
+<p class="indent2">If set to RECYCLE (as opposed to ONETIME), the counter automatically reloads to the starting count every time it reaches 0, then counting continues.</p>
+
+<p class="indent1"><em>TrigType</em></p>
+<p class="indent2">Specifies the trigger type. Set it to one of the constants in the &quot;<a href="#TrigType">TrigType argument values</a>&quot; section 
+ below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="OutputControl">OutputControl argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="OutputControl argument values">
+<tr><td width="20%">HIGHPULSEONTC</td><td>Output transitions from low to high for one clock pulse on the terminal count.</td></tr>
+<tr><td>TOGGLEONTC</td><td>Output changes state on the terminal count.</td></tr>
+<tr><td>HIGHUNTILTC</td><td>Output transitions to high at the start of counting, then goes low on the terminal count.</td></tr>
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="TrigType">TrigType argument values</a></h3>
+<table class="bordered" width="90%" align="center" summary="TrigType argument values">
+<tr><td width="20%">HW_START_TRIG</td><td>The first trigger on the counter's trigger input initiates loading of the initial count. Counting proceeds from the initial count.</td></tr>
+<tr><td>HW_RETRIG</td><td>Every trigger on the counter's trigger input initiates loading of the initial count. Counting proceeds from the initial count.</td></tr>
+<tr><td>SW_START_TRIG</td><td>The <a href="cbCLoad.htm">cbCLoad()</a> function initiates loading of the initial count. Counting proceeds from the initial count.</td></tr>
+</table>
+
+</body>
+</html>

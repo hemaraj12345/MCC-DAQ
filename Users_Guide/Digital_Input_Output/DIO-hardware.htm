@@ -1,0 +1,153 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>Digital Input/Output Hardware</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h2>Digital Input/Output Hardware</h2>
+
+
+<!-- new section ==========================================================-->
+<h3><a name="BasicSignedIntegers">Basic signed integers</a></h3>
+
+<p>When reading or writing ports that are 16-bits wide, be aware of the following issue using signed integers, as you are forced to do when using Basic: </p>
+
+<ul>	
+	<li>With some devices, the AUXPORT digital ports are set up as one 16-bit  port. When using <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a> or <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, the digital values are written as a single 16-bit word. Using signed integers, writing values above 0111 1111 1111 1111 (32,767 decimal) can be confusing. The next increment, 1000 0000 0000 0000 has a decimal value of &ndash;32,768. Using signed integers, this is the value that you would use for turning on the MSB only. The value for all bits on is &ndash;1. Keep this in mind if you are using Basic, since Basic does not supply unsigned integers (values from 0 to 65,536).</li>
+</ul>
+
+<p>To maximize the performance of the digital I/O function calls, refer to the 82C55 data sheet (82C55A.pdf) in the <em>Documents</em> subdirectory where the UL is installed (C:\Program files\Measurement Computing\DAQ by default). You can also refer to the 8536 data sheet, although this document is not installed with the Universal Library.</p>
+
+<!-- new section ==========================================================-->
+<h3>Digital ports and corresponding bit numbers (82C55-based hardware and emulations)</h3>
+
+<p>The following table lists the port numbers and corresponding bit numbers that are set by the digital I/O functions for hardware designed with the 82C55 chip or 82C55 emulation.</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" style="width:90%" align="center">
+<tr>
+<td style="border-right:thick solid;"><strong>cbDConfigPort() port reference</strong></td>
+<td style=""><strong>cbDIn(), cbDOut() port reference</strong></td>
+<td style="border-right:thick solid;"><strong>Values</strong></td>
+<td style=""><strong>cbDBitIn(), cbDBitOut() port reference</strong></td>
+<td style=""><strong>Bit Number</strong></td>
+</tr>
+
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTA</td><td>FIRSTPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>0 to 7</td></tr>
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTB</td><td>FIRSTPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>8 to 15</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">FIRSTPORTCL</td><td>FIRSTPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>16 to 19</td></tr>
+<tr><td style="border-right:thick solid;">FIRSTPORTCH</td><td>FIRSTPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>20 to 23</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">SECONDPORTA</td><td>SECONDPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>24 to 31</td></tr>
+<tr>
+<td style="border-right:thick solid;">SECONDPORTB</td><td>SECONDPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>32 to 39</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">SECONDPORTCL</td><td>SECONDPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>40 to 43</td></tr>
+<tr><td style="border-right:thick solid;">SECONDPORTCH</td><td>SECONDPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>44 to 47</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">THIRDPORTA</td><td>THIRDPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>48 to 55</td></tr>
+<tr>
+<td style="border-right:thick solid;">THIRDPORTB</td><td>THIRDPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>56 to 63</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">THIRDPORTCL</td><td>THIRDPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>64 to 67</td></tr>
+<tr><td style="border-right:thick solid;">THIRDPORTCH</td><td>THIRDPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>68 to 71</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FOURTHPORTA</td><td>FOURTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>72 to 79</td></tr>
+<tr>
+<td style="border-right:thick solid;">FOURTHPORTB</td><td>FOURTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>80 to 87</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">FOURTHPORTCL</td><td>FOURTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>88 to 91</td></tr>
+<tr><td style="border-right:thick solid;">FOURTHPORTCH</td><td>FOURTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>92 to 95</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">FIFTHPORTA</td><td>FIFTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>96 to 103</td></tr>
+<tr>
+<td style="border-right:thick solid;">FIFTHPORTB</td><td>FIFTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>104 to 111</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">FIFTHPORTCL</td><td>FIFTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>112 to 115</td></tr>
+<tr><td style="border-right:thick solid;">FIFTHPORTCH</td><td>FIFTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>116 to 119</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">SIXTHPORTA</td><td>SIXTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>120 to 127</td></tr>
+<tr>
+<td style="border-right:thick solid;">SIXTHPORTB</td><td>SIXTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>128 to 135</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">SIXTHPORTCL</td><td>SIXTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>136 to 139</td></tr>
+<tr><td style="border-right:thick solid;">SIXTHPORTCH</td><td>SIXTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>140 to 143</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">SEVENTHPORTA</td><td>SEVENTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>144 to 151</td></tr>
+<tr>
+<td style="border-right:thick solid;">SEVENTHPORTB</td><td>SEVENTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>152 to 159</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">SEVENTHPORTCL</td><td>SEVENTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>160 to 163</td></tr>
+<tr><td style="border-right:thick solid;">SEVENTHPORTCH</td><td>SEVENTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>164 to 167</td>
+</tr>
+
+<tr><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td><td style="border-right:thick solid;">&nbsp;</td><td>&nbsp;</td></tr>
+
+<tr>
+<td style="border-right:thick solid;">EIGHTHPORTA</td><td>EIGHTHPORTA</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>168 to 175</td></tr>
+<tr>
+<td style="border-right:thick solid;">EIGHTHPORTB</td><td>EIGHTHPORTB</td><td style="border-right:thick solid;">0-255</td><td>FIRSTPORTA</td><td>176 to 183</td>
+</tr>
+<tr>
+<td style="border-right:thick solid;">EIGHTHPORTCL</td><td>EIGHTHPORTCL</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>184 to 187</td></tr>
+<tr><td style="border-right:thick solid;">EIGHTHPORTCH</td><td>EIGHTHPORTCH</td><td style="border-right:thick solid;">0-15</td><td>FIRSTPORTA</td><td>188 to 191</td>
+</tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h3>Notes</h3>
+<ul>
+	<li>For devices that support AUXPORT, in general only bit numbers 0 to 7 apply. Refer to board-specific information for details on the number of bits your hardware supports.</li>	
+	<li>For devices that support synchronous I/O scanning, such as the USB-2500 Series, PORTC is configured as one 8-bit port (PORTCH and PORTCL are not supported). Refer to board-specific information for details on which ports are supported by your hardware.</li>
+</ul>
+
+</body>
+
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>c_config_scan()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>c_config_scan()</h1>
+
+<p>Configures a counter channel. This function only works with counter boards that have counter scan capability</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">c_config_scan(board_num, counter_num, mode, debounce_time, debounce_mode, edge_detection, tick_size, mapped_channel)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>counter_num (int)</em></p>
+<p class="indent2">The counter number to configure. This parameter  is zero-based, so the first counter number is &quot;0&quot;.</p>
+
+<p class="indent1"><em>mode (<a href="../../Enumerations/py.CounterMode.htm">CounterMode</a>)</em></p>
+<p class="indent2">lags that control various options. May contain any combination of non-contradictory choices in the &quot;<a href="#Mode">Mode parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>debounce_time (<a href="../../Enumerations/py.CounterDebounceTime.htm">CounterDebounceTime</a>)</em></p>
+<p class="indent2">Used to bypass the debounce mode, or to set a channel’s comparator output to one of 16 debounce times. Debounce is used to eliminate switch-induced transients typically associated with electromechanical devices including relays, proximity switches, and encoders.</p>
+
+<p class="indent1"><em>debounce_mode (<a href="../../Enumerations/py.CounterDebounceMode.htm">CounterDebounceMode</a>)</em></p>
+<p class="indent2">Sets the mode of the debounce module to CounterDebounceMode.TRIGGER_BEFORE_STABLE or CounterDebounceMode.TRIGGER_AFTER_STABLE.</p>
+
+<p class="indent2"><em>CounterDebounceMode.TRIGGER_BEFORE_STABLE:</em>: 
+Use this mode when the input signal has groups of glitches and each group is to be counted as one. The trigger before stable mode will recognize and count the first glitch within a group but reject the subsequent glitches within the group if the debounce time is set accordingly. In this case the debounce time should be set to encompass one entire group of glitches.</p>
+
+<p class="indent2"><em>CounterDebounceMode.TRIGGER_AFTER_STABLE</em>: 
+This mode rejects glitches and only passes state transitions after a specified period of stability (the debounce time). This mode is used with electromechanical devices like encoders and mechanical switches to reject switch bounce and disturbances due to a vibrating encoder that is not otherwise moving. The debounce time should be set short enough to accept the desired input pulse but longer than the period of the undesired disturbance.</p>
+
+<p class="indent1"><em>edge_detection (<a href="../../Enumerations/py.CounterEdgeDetection.htm">CounterEdgeDetection</a>)</em></p>
+<p class="indent2">elects whether to detect a rising edge or falling edge. Choices are CounterEdgeDetection.RISING_EDGE and CounterEdgeDetection.FALLING_EDGE.<br><br>For counter devices that use channel mapping, if a counter is configured for CounterEdgeDetection.FALLING_EDGE, calling c_in() or c_in_32() for that counter will result in a ULError with the error code ErrorCode.BADCOUNTERMODE.</p>
+
+<p class="indent2">For counter devices that use channel mapping, if a counter is configured for CTR_FALLING_EDGE, calling <a href="c_in.htm">c_in()</a> or <a href="c_in_32.htm">c_in_32()</a> for that counter will result in a BADCOUNTERMODE error.</p>
+
+<p class="indent1"><em>tick_size (<a href="../../Enumerations/py.CounterTickSize.htm">MccDaq.CounterTickSize</a>)</em></p>
+<p class="indent2">Sets the tick size, which is the fundamental unit of time for period, pulsewidth, and timing measurements.</p>
+
+<p class="indent1"><em>mapped_channel</em></p>
+<p class="indent2">Used to select the mapped channel. A mapped channel is a counter input channel other than CounterNum that can participate with the input signal of the counter defined by CounterNum by gating the counter or decrementing the counter.</p>
+
+<!-- Mode parameter values ============================================-->
+<h3><a name="Mode">Mode parameter values</a></h3>
+
+<!-- Totalize Mode  ============================================-->
+<ul><li><strong>TOTALIZE mode</strong></li></ul>
+<p class="indent2">Sets the specified counter to totalize mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+
+<table class="bordered" width="90%" align="center" summary="Totalize mode options">
+
+<tr><td width="35%">BIT_32</td><td>Selects a 32-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_32(). (Using the BIT_32 option with c_in() is not very useful, since the value returned by c_in() is only 16 bits. The effect is that the value returned by c_in() rolls over 65,535 times before stopping.)<br><br>Refer to board-specific information for details on how this affects asynchronous reads on a specific device.</td></tr>
+
+<tr><td>BIT_48</td><td>Selects a 48-bit counter for asynchronous mode. This parameter value only affects <a href="c_in_32.htm">c_in_32()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Using the BIT_48 option with c_in() and c_in_32() is not very useful, since the value returned by c_in() is only 16 bits, and the value returned by c_in_32() is only 32 bits. The effect is that the value returned by c_in() rolls over 4,294,967,295 times before stopping, and the value returned by c_in_32() rolls over 65,535 times before stopping.)<br><br>Refer to board-specific information for details on how this affects asynchronous reads on a specific device.</td></tr>
+
+<tr><td>CLEAR_ON_READ</td><td>The counter is cleared after every read.</td></tr>
+
+<tr><td>COUNT_DOWN_OFF</td><td>The counter counts up.</td></tr>
+
+<tr><td>COUNT_DOWN_ON</td><td>The counter counts down.</td></tr>
+
+<tr><td>DECREMENT_ON</td><td>Allows the mapped channel to decrement the counter. With this option, the main counter input channel will increment the counter, and the mapped channel can be used to decrement the counter. By default, the counter decrement option is set to “off.”<br><br>This mode is not compatible with <a href="c_in.htm">c_in()</a> or <a href="c_in_32.htm">c_in_32()</a>. If a counter is configured for DECREMENT_ON, calling c_in() or c_in_32() for that counter will result in a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>GATE_CLEARS_CTR</td><td>The gate input controls the direction of the counter. By default, the counter increments when the gate pin is high, and decrements when the gate pin is low.</td></tr>
+
+<tr><td>GATE_CONTROLS_DIR</td><td>The gate input controls the direction of the counter. By default, the counter increments when the gate pin is high, and decrements when the gate pin is low.</td></tr>
+
+<tr><td>GATE_TRIG_SRC</td><td>The counter starts counting when the gate input goes active. By default, active is on the rising edge. The gate is re-armed when the counter is loaded and when <a href="c_config_scan.htm">c_config_scan()</a> is called.</td></tr>
+
+<tr><td>GATING_ON</td><td>Selects gating &quot;on.&quot; When &quot;on&quot;, the counter is enabled when the mapped channel or the gate pin that is used to gate the counter is high. When the mapped channel/gate pin is low, the counter is disabled but holds the count value. By default, the counter gating option is set to &quot;off.&quot;<br><br>For counter devices that use channel mapping, this mode is not compatible with <a href="c_in.htm">c_in()</a> or <a href="c_in_32.htm">c_in_32</a>. If a counter is configured for GATING_ON, calling c_in() or c_in_32() for that counter will result in a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>INVERT_GATE</td><td>Inverts the polarity of the gate input.</td></tr>
+
+<tr><td>LATCH_ON_MAP</td><td>Causes the count to be latched by the signal on the mapped channel. By default, the count is latched by the internal “start of scan” signal, so the count is updated each time it’s read.<br><br>This mode is not compatible with <a href="c_in.htm">c_in()</a> or <a href="c_in_32.htm">c_in_32()</a>. If a counter is configured for LATCH_ON_MAP, calling c_in() or c_in_32() for that counter will result in a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>MODULO_N_ON</td><td>Enables Modulo-N counting mode. In Modulo-N mode, an upper limit is set by loading the max limit register with a maximum count. When counting up, the counter will roll-over to 0 when the maximum count is reached, and then continue counting up. Likewise, when counting down, the counter will roll over to the maximum count (in the max limit register) whenever the count reaches 0, and then continue counting down.</td></tr>
+
+<tr><td>NO_RECYCLE_ON</td><td>Enables Non-recycle counting mode. In Non-recycle mode, the counter stops counting whenever a count overflow or underflow takes place. Counting restarts when a clear or a load operation is performed on the counter, or the count direction changes.</td></tr>
+
+<tr><td>OUTPUT_INITIAL_STATE_HIGH</td><td>Sets the initial state of the counter output pin high.</td></tr>
+
+<tr><td>OUTPUT_INITIAL_STATE_LOW</td><td>Sets the initial state of the counter output pin low.</td></tr>
+
+<tr><td>OUTPUT_ON</td><td>Enables the counter output. By default, the counter output goes high when the counter reaches the value of output register 0, and low when the counter reaches the value of output register 1. Use <a href="c_load.htm">c_load()</a>, <a href="c_load_32.htm">c_load_32()</a>, or <a href="c_load_64.htm">c_load_64()</a> to set or read the value of the output registers.</td></tr>
+
+<tr><td>RANGE_LIMIT_ON</td><td>Enables Range Limit counting mode. In Range Limit mode, an upper and lower limit is set, mimicking limit switches in the mechanical counterpart. Use <a href="c_load.htm">c_load()</a>, <a href="c_load_32.htm">c_load_32()</a>, or <a href="c_load_64.htm">c_load_64()</a> to set the upper and lower limits &ndash; set the upper limit by loading the max limit register, and the lower limit by loading the min limit register. Note that on some devices the lower limit is programmable, but on other devices the lower limit is always 0.<br><br>When counting up, the counter rolls over to min limit when the max limit is reached. When counting down, the counter rolls over to max limit when the min limit is reached. When counting up with NO_RECYCLE_ON enabled, the counter freezes whenever the count reaches the value that was loaded into the max limit register. When counting down with NO_RECYCLE_ON enabled, the counter freezes whenever the count reaches the value that was loaded into the min limit register. Counting resumes if the counter is reset or the direction changes.</td></tr>
+&ndash;
+<tr><td>STOP_AT_MAX</td><td>The counter will stop at the top of its count. For <a href="c_in_32.htm">c_in_32()</a>, the top of the count depends on whether the BIT_32 option is used. If it is, the top of the count is FFFFFFFF hex. If not, the top of the count is FFFF hex. By default, the counter counts upward and rolls over on the 32-bit boundary.</td></tr>
+
+<tr><td>UPDOWN_ON</td><td>Enables Up/down counting mode.</td></tr>
+
+</table>
+
+<!-- Encoder mode ==========================================================-->
+<ul>
+<li><strong>ENCODER mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to encoder measurement mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+<table class="bordered" width="90%" align="center" summary="Encoder mode options">
+
+<tr><td width="35%">ENCODER_MODE_BIT_16</td><td>Selects a 16-bit counter for asynchronous mode. This parameter  value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32</a> and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in().</td></tr>
+
+<tr><td>ENCODER_MODE_BIT_32</td><td>Selects a 32-bit counter for asynchronous mode. This parameter  value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32</a> and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_32(). Using the ENCODER_MODE_BIT_32 option with c_in() is not very useful, since the value returned by c_in() is only 16 bits. The effect is that the value returned by c_in() rolls over 65,535 times before stopping.</td></tr>
+
+<tr><td>ENCODER_MODE_BIT_48</td><td>Selects a 48-bit counter for asynchronous mode.This parameter  value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32</a> and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_64(). (Using the ENCODER_MODE_BIT_48 option with c_in() and c_in_32() is not very useful, since the value returned by c_in() is only 16 bits, and the value returned by c_in_32() is only 32 bits. The effect is that the value returned by c_in() rolls over 4,294,967,295 times before stopping, and the value returned by c_in_32() rolls over 65,535 times before stopping.)</td></tr>
+
+<tr><td>ENCODER_MODE_CLEAR_ON_Z_ON</td><td>Selects &quot;clear on Z&quot; on. The counter is cleared when the index (Z input) goes active. By default, the &quot;clear on Z&quot; option is off, and the counter is not cleared.</td></tr>
+
+<tr><td>ENCODER_MODE_LATCH_ON_Z</td><td>Selects the Encoder Z mapped signal to latch the counter outputs. This allows the user to know the exact counter value when an edge is present on another counter.</td></tr>
+
+<tr><td>ENCODER_MODE_MODULO_N_ON</td><td>Enables Modulo-N counting mode. In Modulo-N mode, an upper limit is set by loading the max limit register with a maximum count. When counting up, the counter will roll-over to 0 when the maximum count is reached, and then continue counting up. Likewise when counting down, the counter will roll over to the maximum count (in the max limit register) whenever the count reaches 0, and then continue counting down.</td></tr>
+
+<tr><td>ENCODER_MODE_NO_RECYCLE_ON</td><td>Enables Non-recycle counting mode. In Non-recycle mode, the counter is disabled whenever a count overflow or underflow takes place. The counter is re-enabled when a clear or a load operation is performed on the counter.</td></tr>
+
+<tr><td>ENCODER_MODE_RANGE_LIMIT_ON</td><td>Enables Range Limit counting mode. In Range Limit mode, an upper and lower limit is set, mimicking limit switches in the mechanical counterpart. The upper limit is set by loading the max limit register with <a href="c_load.htm">c_load()</a>, <a href="c_load_32.htm">c_load_32()</a>, or <a href="c_load_64.htm">c_load_64()</a>. The lower limit is always 0. When counting up, the counter freezes whenever the count reaches the value that was loaded into the max limit register.</td></tr>
+
+<tr><td >ENCODER_MODE_X1</td><td>Sets the encoder measurement mode to X1.</td></tr>
+
+<tr><td>ENCODER_MODE_X2</td><td>Sets the encoder measurement mode to X2.</td></tr>
+
+<tr><td>ENCODER_MODE_X4</td><td>Sets the encoder measurement mode to X4.</td></tr>
+</table>
+
+<!-- Period mode ==========================================================-->
+<ul>
+<li><strong>PERIOD mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to period measurement mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+<table class="bordered" width="90%" align="center" summary="Period mode options">
+
+<tr><td width="35%">PERIOD_MODE_BIT_16</td><td>Selects a 16-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in.</td></tr>
+
+<tr><td>PERIOD_MODE_BIT_32</td><td>Selects a 32-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_32. Using the PERIOD_MODE_BIT_32 option with c_in() is not very useful, since the value returned by c_in() is only 16 bits. The effect is that the value returned by c_in() rolls over at 65,535 times before stopping.</td></tr>
+
+<tr><td>PERIOD_MODE_BIT_48</td><td>Selects a 48-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_64(). Using the PERIOD_MODE_BIT_48 option with c_in() and c_in_32() is not very useful, since the value returned by c_in() is only 16 bits, and the value returned by c_in_32() is only 32 bits. The effect is that the value returned by c_in() rolls over 4,294,967,295 times before stopping, and the value returned by c_in_32()) rolls over 65,535 times before stopping.</td></tr>
+
+<tr><td>PERIOD_MODE_GATING_ON</td><td>Selects gating &quot;on.&quot; When &quot;on&quot;, the counter is enabled when the mapped channel or the gate pin that is used to gate the counter is high. When the mapped channel/gate pin is low, the counter is disabled but holds the count value. By default, the counter gating option is set to &quot;off.&quot;<br><br>For counter devices that use channel mapping, this  mode is not compatible with <a href="c_in.htm">c_in()</a> or <a href="c_in_32.htm">c_in_32()</a>. If a counter is configured for PERIOD_MODE_GATING_ON, calling c_in() or c_in_32() for that counter will result in a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>PERIOD_MODE_INVERT_GATE</td><td>Inverts the polarity of the gate input.</td></tr>
+
+<tr><td >PERIOD_MODE_X1</td><td>The measurement is latched each time one complete period is observed.</td></tr>
+<tr><td>PERIOD_MODE_X10</td><td>The measurement is latched each time 10 complete periods are observed.</td></tr>
+
+<tr><td>PERIOD_MODE_X100</td><td>The measurement is latched each time 100 complete periods are observed.</td></tr>
+
+<tr><td>PERIOD_MODE_X1000</td><td>The measurement is latched each time 1000 complete periods are observed.</td></tr>
+
+</table>
+
+<!-- Pulsewidth mode ==========================================================-->
+<ul>
+<li><strong>PULSEWIDTH mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to pulsewidth measurement mode. This mode may contain any combination of non-contradictory choices from the following list of options:</p>
+<table class="bordered" width="90%" align="center" summary="Pulsewidth mode options">
+
+<tr><td width="35%">PULSEWIDTH_MODE_BIT_16</td><td>Selects a 16-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in().</td></tr>
+
+<tr><td>PULSEWIDTH_MODE_BIT_32</td><td>Selects a 32-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_32(). Using the PULSEWIDTH_MODE_BIT_32 option with c_in() is not very useful, since the value returned by c_in() is only 16 bits. The effect is that the value returned by c_in() rolls over 65,535 times before stopping.</td></tr>
+
+<tr><td>PULSEWIDTH_MODE_BIT_48</td><td>Selects a 48-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_64(). Using the PULSEWIDTH_MODE_BIT_48 option with c_in() and c_in_32() is not very useful, since the value returned by c_in() is only 16 bits, and the value returned by c_in_32() is only 32 bits. The effect is that the value returned by c_in() rolls over 4,294,967,295 times before stopping, and the value returned by c_in_32() rolls over 65,535 times before stopping.</td></tr>
+
+<tr><td>PULSEWIDTH_MODE_GATING_ON</td><td>Selects gating &quot;on.&quot; When &quot;on&quot;, the counter is enabled when the mapped channel or the gate pin that is used to gate the counter is high. When the mapped channel/gate pin is low, the counter is disabled but holds the count value. By default, the counter gating option is set to &quot;off.&quot;<br><br>For counter devices that use channel mapping, this  mode is not compatible with <a href="c_in.htm">c_in()</a> or <a href="c_in_32.htm">c_in_32()</a>. If a counter is configured for PULSEWIDTH_MODE_GATING_ON, calling c_in() or c_in_32() for that counter will result in a BADCOUNTERMODE error.</td></tr>
+
+<tr><td>PULSEWIDTH_MODE_INVERT_GATE</td><td>Inverts the polarity of the gate input.</td></tr>
+
+</table>
+
+<!-- Timing mode ==========================================================-->
+<ul>
+<li><strong>TIMING mode</strong></li>
+</ul>
+<p class="indent2">Sets the specified counter to timing mode. This mode supports the following options:</p>
+<table class="bordered" width="90%" align="center" summary="Timing mode options">
+
+<tr><td width="35%">TIMING_MODE_BIT_16</td><td>Selects a 16-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in().</td></tr>
+
+<tr><td>TIMING_MODE_BIT_32</td><td>Selects a 32-bit counter for asynchronous mode. This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_32(). Using the TIMING_MODE_BIT_32 option with c_in() is not very useful, since the value returned by c_in() is only 16 bits. The effect is that the value returned by c_in() rolls over 65,535 times before stopping.</td></tr>
+
+<tr><td>TIMING_MODE_BIT_48</td><td>Selects a 48-bit counter for asynchronous mode.This parameter value only affects <a href="c_in.htm">c_in()</a>, <a href="c_in_32.htm">c_in_32()</a>, and <a href="c_in_64.htm">c_in_64()</a>. Recommended for use only with c_in_64. Using the TIMING_MODE_BIT_48 option with c_in and c_in_32 is not very useful, since the value returned by c_in() is only 16 bits, and the value returned by c_in_32() is only 32 bits. The effect is that the value returned by c_in() rolls over 4,294,967,295 times before stopping, and the value returned by c_in_32() rolls over 65,535 times before stopping.</td></tr>
+
+<tr><td>TIMING_MODE_INVERT_GATE</td><td>Inverts the polarity of the gate input.</td></tr>
+</table>
+
+</body>
+</html>

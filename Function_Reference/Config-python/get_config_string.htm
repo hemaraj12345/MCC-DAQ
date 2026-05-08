@@ -1,0 +1,78 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>get_config_string()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>get_config_string()</h1>
+<p>Returns configuration or device information as a null-terminated string.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">get_config_string(info_type, board_num, dev_num, config_item, max_config_len)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>info_type (<a href="../../Enumerations/py.InfoType.htm">InfoType</a>)</em></p>
+<p class="indent2">The configuration information for each board is grouped into different categories. This parameter specifies which category you want. Always set this parameter to InfoType.BOARDINFO.</p>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>dev_num (int)</em></p>
+<p class="indent2">The purpose of the dev_num parameter depends on on the value of the config_item parameter. It can serve as a channel number, an index into the config_item, or it can be ignored. Unless otherwise noted in the <a href="#config_item">config_item</a> parameter values section below, this value is ignored.</p>
+
+<p class="indent1"><em>config_item (<a href="../../Enumerations/py.BoardInfo.htm">BoardInfo</a>)</em></p>
+<p class="indent2">The type of information to read from the device. Set it to one of the constants listed in the <a href="#config_item">config_item</a> parameter values section below.</p>
+
+
+<p class="indent1"><em>max_config_len (int)</em></p>
+<p class="indent2">The maximum number of bytes to be read from the device into config_val.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>The specified configuration item (string)</li>
+</ul>
+
+<!-- parameter values ==================================================-->
+<h3><a name="config_item">config_item parameter values</a></h3>
+<p>Note that the dev_num parameter is ignored for most ConfigItems.</p>
+
+<table class="bordered" width="90%" align="center">
+<tr><td><strong>ConfigItem</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>DEVMACADDR</td><td>MAC address of an Ethernet device.</td></tr>
+
+<tr><td>DEVSERIALNUM</td><td>Factory serial number of a USB or Bluetooth device.<br><br>dev_num specifies either a base board (0) or an expansion board (1).</td></tr>
+
+<tr><td>DEVUNIQUEID</td><td>Unique identifier of a discoverable device, such as the serial number of a USB device or MAC address of an Ethernet device.</td></tr>
+
+<tr><td>DEVVERSION</td><td>Firmware version and FPGA version installed on a device.<br><br> Use this setting in conjunction with one of these DevNum settings:
+	<ul>
+		<li>MAIN (main firmware version)</li>
+		<li>MEASUREMENT (measurement firmware version)</li>
+		<li>MEASUREMENT_EXP (expansion board measurement firmware version)</li>
+		<LI>RADIO (radio firmware version)</LI>
+		<li>FPGA (FPGA version)</li>	
+	</ul></td></tr>
+
+<tr><td>USERDEVID</td><td>User-configured string identifier of up to maxConfigLen character/bytes from an Ethernet, Bluetooth, or USB device.</td></tr>
+
+</table>
+
+</body>
+</html>

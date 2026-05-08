@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DOutArray()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DOutArray()</h1>
+<p>Sets the value of specified ports simultaneously.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="indent2">Writes an array of integer values.</p>
+<p class="code3">Public Function <a class="tooltip" title="Calls the UL function cbDOutArray()">DOutArray</a>(ByVal lowPort As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal highport As MccDaq.DigitalPortType, ByRef dataArray As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent2">Writes an array of System.UInt32 values.</p>
+<p class="code3">Public Function DOutArray(ByVal lowport As <a href="javascript:void(0)" onclick="digitalporttypePopup()">MccDaq.DigitalPortType</a>, ByVal highport As MccDaq.DigitalPortType, ByRef dataArray As System.UInt32) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+
+<p class="indent1">C# .NET </p>
+<p class="indent2">Writes an array of integer values.</p>
+<p class="code3">public MccDaq.ErrorInfo DOutArray(MccDaq.DigitalPortType lowPort, MccDaq.DigitalPortType highPort, out int[] dataArray)</p>
+
+<p class="indent2">Writes an array of System.UInt32 values.</p>
+<p class="code3">public MccDaq.ErrorInfo DOutArray(MccDaq.DigitalPortType lowPort, MccDaq.DigitalPortType highPort, out uint[] dataArray)</p>
+
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1">lowPort</p>
+<p class="indent2">The first digital port written to.</p>
+<p class="indent2">All firstPort settings are <a href="javascript:void(0)" onclick="digitalporttypePopup()">DigitalPortType</a> enumerated constants.</p>
+
+
+<p class="indent1">highPort</p>
+<p class="indent2">The last digital port written to.</p>
+<p class="indent2">All lastPort settings are <a href="javascript:void(0)" onclick="digitalporttypePopup()">DigitalPortType</a> enumerated constants.</p>
+
+<p class="indent1"><em>dataArray</em></p>
+<p class="indent2">Digital output data array.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that 
+ indicates the status of the operation.</li>	
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>DaqSetSetpoints()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DaqSetSetpoints()</h1>
+
+<p>Configures up to 16 detection setpoints associated with the input channels within a scan group. This method only works with boards that support synchronous input.</p>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================--> 
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbDaqSetSetpoints()">DaqSetSetpoints</a>(ByVal limitAArray As Single(), ByVal limitBArray As Single(), ByVal reserved As Single(), ByVal setpointFlagsArray As <a href="javascript:void(0)" onclick="setpointflagPopup()">MccDaq.SetpointFlag</a>, ByVal setpointOutputArray As <a href="javascript:void(0)" onclick="setpointoutputPopup()">MccDaq.SetpointOutput</a>, ByVal output1Array As Single(), ByVal output2Array As Single(), outputMask1Array As Single(), outputMask2Array As Single(), ByVal setpointCount As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> DaqSetSetpoints(float[] limitAArray, float[] limitBArray, float[] reserved, <a href="javascript:void(0)" onclick="setpointflagPopup()">MccDaq.SetpointFlag</a>[] setpointFlagsArray, <a href="javascript:void(0)" onclick="setpointoutputPopup()">MccDaq.SetpointOutput</a>[] setpointOutputArray, float[] output1Array, float[] output2Array, float[] outputMask1Array, float[] outputMask2Array, int setpointCount)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>limitAArray</em></p>
+<p class="indent2">Array containing the limit A values for the input channels used for the setpoint. Limit A specifies a value used to determine if the setpoint criteria are met.</p>
+
+<p class="indent1"><em>limitBArray</em></p>
+<p class="indent2">Array containing the limit B values for the input channels used for the setpoint. Limit B specifies a value used to determine if the setpoint criteria are met.</p>
+
+<p class="indent1"><em>reserved</em></p>
+<p class="indent2">Reserved for future use.</p>
+
+<p class="indent1"><em>setpointFlagsArray</em></p>
+<p class="indent2">Array containing the setpoint flags.</p>
+
+<p class="indent2">All of the setpointFlagsArray settings are <a href="javascript:void(0)" onclick="setpointflagPopup()">MccDaq.SetpointFlag</a> enumerated constants. Set it to one of the constants in the <a href="#setpointFlagsArray">setpointFlagsArray parameter values</a> section below.</p>
+
+<p class="indent1"><em>setpointOutputArray</em></p>
+<p class="indent2">Array containing output sources.</p>
+<p class="indent2">All of the setpointOutputArray settings are <a href="javascript:void(0)" onclick="setpointoutputPopup()">MccDaq.SetPointOutput</a> enumerated constants. Set it to one of the constants in the <a href="#setpointOutputArray">setpointOutputArray parameter values</a> section below.</p>
+
+<p class="indent1"><em>output1Array</em></p>
+<p class="indent2">Array containing the values for the output channels used for the setpoint.</p>
+
+<p class="indent1"><em>output2Array</em></p>
+<p class="indent2">Array containing the values for the output channels used for the setpoint.</p>
+
+<p class="indent1"><em>outputMask1Array</em></p>
+<p class="indent2">Array containing the output masks for output value 1 (for FIRSTPORTC only).</p>
+
+<p class="indent1"><em>outputMask2Array</em></p>
+<p class="indent2">Array containing the output masks for output value 2 (for FIRSTPORTC only).</p>
+
+<p class="indent1"><em>setpointCount</em></p>
+<p class="indent2">Number of setpoints to configure (0 to 16). Set to 0 to disable the setpoints.</p>
+
+<!-- Returns ===================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<p class="page-break-before"></p>
+
+<!-- setpointFlagsArray parameter values =======================-->
+<h3><a name="setpointFlagsArray" href="javascript:void(0)" onclick="setpointflagPopup()">setpointFlagsArray</a> parameter values</h3>
+ 
+<table class="bordered" width="90%" align="center" summary="setpointFlagsArray parameter values">
+<tr><td width="25%"><strong>Flag</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>EqualLimitA</td><td>Setpoint criteria: The input channel = limit A.</td></tr>
+
+<tr><td>LessThanLimitA</td><td>Setpoint criteria: The input channel &lt; limit A.</td></tr>
+
+<tr><td>GreaterThanLimitB</td><td>Setpoint criteria: The input channel &gt; limit B.</td></tr>
+<tr><td>OutsideLimits</td><td>Setpoint criteria: The input channel &lt; limit A and &gt; limit B.</td></tr>
+<tr><td>InsideLimits</td><td>Setpoint criteria: The input channel &gt; limit A and &lt; limit B.</td></tr>
+<tr><td>Hysteresis</td><td>Setpoint criteria: If the input channel &gt; limit A then output value 1. If the input channel &lt; limit B then output value 2.</td></tr>
+<tr><td>UpdateOnTrueOnly</td><td>If the criteria is met then output value 1.</td></tr>
+<tr><td>UpdateOnTrueAndFalse</td><td>If the criteria is met then output value 1, else output value 2.</td></tr>
+</table>
+
+<!--  parameter values ==========================================================-->
+<h3><a name="setpointOutputArray" href="javascript:void(0)" onclick="setpointoutputPopup()">setpointOutputArray</a> parameter values</h3>
+ 
+<table class="bordered" width="90%" align="center" summary="setpointOutputArray parameter values">
+<tr><td width="25%"><strong>Output source</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>None</td><td>Perform no outputs.</td></tr>
+<tr><td>FirstPortC</td><td>Output to FirstPortC when the criteria is met.</td></tr>
+<tr><td>DigitalPort</td><td>Output to digital port when the criteria is met.</td></tr>
+<tr><td>DAC0</td><td>Output to DAC0 when the criteria is met. You must have a device with DAC0.</td></tr><tr><td>DAC1</td><td>Output to DAC1 when the criteria is met. You must have a device with DAC1.</td></tr>
+<tr><td>DAC2</td><td>Output to DAC2 when the criteria is met. You must have a device with DAC2.</td></tr>
+<tr><td>DAC3</td><td>Output to DAC3 when the criteria is met. You must have a device with DAC3.</td></tr>
+<tr><td>TMR0</td><td>Output to timer 0 when the criteria is met.</td></tr>
+<tr><td>TMR1</td><td>Output to timer 1 when the criteria is met.</td></tr>
+</table>
+
+</body>
+</html>

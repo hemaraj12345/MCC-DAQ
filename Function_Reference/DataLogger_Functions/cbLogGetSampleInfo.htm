@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbLogGetSampleInfo()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbLogGetSampleInfo()</h1>
+
+<p>Returns the sample interval, sample count, and the date and time of the first data point contained in a binary file.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbLogGetSampleInfo(ByVal Filename$, ByRef SampleInterval&, ByRef SampleCount&, ByRef StartDate&, ByRef StartTime&) As Long</p>
+
+<p class="indent1">C/C++ </p>
+<p class="code">int cbLogGetSampleInfo(char* Filename, int* SampleInterval, 
+ int* SampleCount, int* StartDate, int* StartTime)</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>Filename</em></p>
+<p class="indent2">The name of the file to retrieve sample information from.</p>
+
+<p class="indent1"><em>SampleInterval</em></p>
+<p class="indent2">The time interval, in seconds, between samples.</p>
+
+<p class="indent1"><em>SampleCount</em></p>
+<p class="indent2">The number of samples contained in the file.</p>
+
+<p class="indent1"><em>StartDate</em></p>
+<p class="indent2">The date when the first data point was logged in the file. Date values are packed in the following format:</p>
+<p class="indent2">Byte 0: day</p>
+<p class="indent2">Byte 1: month</p>
+<p class="indent2">Byte 2 - 3: year</p>
+
+<p class="indent1"><em>StartTime</em></p>
+<p class="indent2">The time when the first data point was logged in the file. 
+ Time values are packed in the following format:</p>
+ <p class="indent2">Byte 0: seconds</p>
+ <p class="indent2">Byte 1: minutes</p>
+ <p class="indent2">Byte 2: hours</p>
+ <p class="indent2">Byte 3: 0xff = 24hour format; 0x0 = AM; 0x1 = PM</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+	<li>SampleInterval &ndash; Returns the time interval, in seconds, between samples.</li>
+	<li>SampleCount &ndash; Returns the number of samples in the file.</li>
+	<li>StartDate &ndash; Returns the date when the first data point was logged in the file.</li>
+	<li>StartTime &ndash; Returns the time when the first data point was logged in the file.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>Time stamped data is returned according to the TimeZone and TimeFormat preferences. 
+ Refer to <a href="cbLogSetPreferences.htm">cbLogSetPreferences()</a>.</li>
+</ul>
+
+</body>
+</html>

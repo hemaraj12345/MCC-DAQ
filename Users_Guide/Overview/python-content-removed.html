@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>python-content-removed</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>Python content moved from UL Help to the Download page on GitHub</h1>
+
+<h2>From the Getting Started Topic</h2>
+
+<!-- installing the Python UL library==========================--> 
+<h3>Installing the MCC UL Python API for Windows</h3>
+
+<ol>
+<li>Install Python version 2.7, 3.4, or later from <a href="https://www.python.org/">www.python.org</a>.</li>
+<li>Install the latest version of InstaCal from <a href="https://www.mccdaq.com/daq-software/instacal.aspx">www.mccdaq.com</a>.</li>
+
+<li>Install the MCC UL Python API for Windows and any dependencies using <span class="code">pip</span>:</li>
+	<ol style="list-style-type:lower-alpha;">	
+	<li>Open the Windows command prompt: press Win+R, type <span class="code">cmd.exe</span> and press Enter.</li>
+	<li>Upgrade pip to the latest version: type  <span class="code">pip install --upgrade pip</span> and press Enter.<br>If you get a message like &quot;pip is not recognized as an internal or external command...&quot;, or if you have multiple Python installations, enter the full path to the pip executable, such as <span class="code">C:\Python27\Scripts\pip install --upgrade pip</span>. The pip command is in the Scripts subdirectory of your Python install location. </li>
+	<li>Install the mcculw library: type the command <span class="code">pip install mcculw</span>.<br>If you get a message similar to &quot;pip is not recognized as an internal or external command...&quot;, or if you have multiple Python installations, enter the full path to the pip executable, such as <span class="code">C:\Python27\Scripts\pip install mcculw</span>. The pip command is in the Scripts subdirectory of your Python install location. pip only installs the library for a single Python version. If more than one Python version is installed, use the pip associated with that version.</li>
+	</ol>
+</ol>
+<p>For instructions on how to import the examples into a supported IDE such as Eclipse or Visual Studio, refer to the <a href="UL_Interface.htm#importtoIDE">Importing Python for Windows  example programs into an IDE</a> section of the Universal Library Language Interface topic.</p>
+
+<h2>From the UL Language Interface Topic</h2>
+<!-- limitations belong on download page, per DV -->
+<h5>Software and hardware requirements</h5>
+<ul>
+	<li>Measurement Computing InstaCal and Universal Library (current versions)</li>
+	<li>Python versions 2.7, 3.4 and later</li>
+	<li>Microsoft Windows 10/8/7, 32/64-bit</li>
+	<li>Eclipse (Neon and later) and Visual Studio (2015 and later)</li>
+	<li>Measurement Computing USB, Bluetooth, or Ethernet hardware</li>
+</ul>
+
+<h5>Both procedures importing the examples to an IDE</h5>
+
+<!-- importing Python examples into an IDE ==============================================================-->
+<h3 id="importtoIDE">Importing Python for Windows example programs into an IDE</h3>
+<p>Python for Windows example programs can be imported into any IDE that supports Python, such as Eclipse (Neon and later) or Visual Studio (2015 and later).</p>
+<p>Before performing the following steps, install the MCC UL Python API for Windows using the instructions documented in the <a href="GetStarted.htm">Getting Started</a> topic.</p>
+<ol>
+	<li>Download the examples from the mcculw GitHub page at <a href="https://github.com/mccdaq">github.com/mccdaq</a>.</li>
+	<li>Create a new folder and unzip the examples to the folder location. For this example, the programs are unzipped to <span class="code">C:\Users\Public\Documents\Measurement Computing\DAQ\Python</span>.</li>
+	<li>Perform the procedures below to import the example programs into Eclipse or Visual Studio:</li>
+	<ul>
+		<li>For Eclipse instructions, click <a href="#imp-pydev">Importing Python for Windows example programs into Eclipse with PyDev</a>.</li>
+		<li>For Visual Studio instructions, click <a href="#imp-vsptvs">Importing Python for Windows example programs into Visual Studio with Python Tools for Visual Studio (PTVS)</a>.</li>
+	</ul>
+</ol>
+
+<!-- Eclipse PyDev instructions =========================================================================-->
+<h4 id="imp-pydev">Importing the Python for Windows example programs into Eclipse with PyDev</h4>
+<p>Eclipse Neon.3 &ndash; Eclipse IDE for Java Developers required. Other versions of Eclipse will be similar. These instructions assume you have already installed Eclipse.</p>
+	<ol>
+		<li>Open an Eclipse workspace; close the <strong>Welcome</strong> page if it opens.
+		<li>Install the PyDev plugin if it is not already installed: 
+			<ol style="list-style-type:lower-alpha;">
+				<li>Go to <strong>Help&raquo;Install New Software</strong>; the <strong>Install</strong> dialog box opens.</li>
+				<li>Click <strong>Add</strong>, and enter <span class="code">http://pydev.org/updates</span>.</li>
+				<li>Select all of the items listed, and follow the prompts to install.</li>
+			</ol>	  
+		<li>Right click in the <strong>Package Explorer</strong>, and go to <strong>New&raquo;Project</strong>.<br>The <strong>New Project</strong> dialog box opens.<br><br>
+		<img src="eclipse-newproj.gif" height="400" alt="New Project dialog box">
+		<li>Open the <strong>PyDev</strong> folder, select <strong>PyDev Project</strong>, and click <strong>Next</strong>.
+			<br><br><img src="eclipse-pydevproj.gif" width="400" alt="PyDev Project dialog box">
+		<li>Enter a name for the new project, such as <em>mcculw examples</em> in the <strong>Project name</strong> texbox.
+	 	<li>Under the <strong>Project contents</strong> area, uncheck <strong>Use default</strong> and specify the directory where the examples were unzipped, typically <span class="code">C:\Users\Public\Documents\Measurement Computing\DAQ\Python</span>. This path must be exact, since a Python namespace is directly tied to the directory structure. 
+	<li>If you haven't done so already, configure the interpreter by clicking the link provided.</li>
+		<ol style="list-style-type:lower-alpha;">	
+			<li>Select <strong>PyDev&raquo;Interpreter&raquo;Python Interpreter</strong>.</li>
+			<li>Click <strong>New</strong>.</li>
+			<li>Enter a name for this interpreter, such as <em>Python</em>.</li>
+			<li>Browse to the python executable (python.exe) installed on your system, and click <strong>OK</strong>.<br>The necessary files are added to the path.</li>
+			<li>Apply the changes.</li>
+		</ol>
+	<li>Click <strong>Finish</strong> to complete the process.</li>
+</ol>
+
+<h5>Running the examples</h5>
+<p>Follow the procedure below to run console-based examples or user interfaced-based Python for Windows example programs.</p>
+<ol>
+	<li>In the PyDev Package Explorer, expand either <span class="code">examples\console</span> or <span class="code">examples\ui</span> folder.</li>
+	<li>Right click on the example you wish to run, hover over <strong>Debug As</strong> and select <strong>Python Run</strong>.</li>
+	<li>After running the example once, subsequent runs may be performed by clicking on the <strong>Debug</strong> button on the toolbar, or by pressing the <strong>F11</strong> key on the keyboard.</li>
+</ol>
+
+<!-- VS with PTVS instructions ================================================================================-->
+<h4 id="imp-vsptvs">Importing the Python for Windows example programs into Visual Studio with Python Tools for Visual Studio (PTVS)</h4>
+<p>The following instructions are intended for Visual Studio 2017. Other versions of Visual Studio should be similar. These instructions assume you have already installed Visual Studio 2017 with the PTVS.</p>
+<ol>
+	<li>Open Visual Studio, and select File&raquo;New&raquo;Project.<br>The <strong>New Project</strong> dialog box opens.<br><br>
+	<img src="vs-newproj.gif" width="500" alt="New"></li>
+	<li>Select <strong>Python</strong>.</li>
+	<li>Select <strong>From Existing Python code</strong>.</li>
+	<li>Enter a name for the project, such as <em>mcculw examples</em>.</li>
+	<li>In the <strong>Location</strong> text box, enter the directory where the examples were unzipped, typically <span class="code">C:\Users\Public\Documents\Measurement Computing\DAQ\Python</span>, and click OK. This path must be exact, since Python namespaces are directly tied to the directory structure.<br>The <strong>Create New Project from Existing Python Code Wizard</strong> dialog box opens.<br><br><img src="vs-newproj-excode.gif" width="500" alt="Create New Project from Existing Python Code Wizard dialog box"></li> 
+ 
+	<li>Click <strong>Finish</strong> to complete the wizard.</li>
+	<li>In the Solution Explorer, right click on <strong>Search Paths</strong>, select <span class="code">…,</span> add the directory where the Python examples were unzipped (typically <span class="code">C:\Users\Public\Documents\Measurement Computing\DAQ\Python</span>), and click <strong>Select Folder.</strong></li>
+</ol>
+
+<h5>Running the examples</h5>
+<p>User-interface-based examples and console-based examples are installed. Perform the rollowing procedure to run an examply program.</p>
+<ol>
+	<li>From the Solution Explorer, expand either the <span class="code">examples\console</span> or <span class="code">examples\ui</span> folder.</li>
+	<li>Right click on the example you wish to run and choose <strong>Set as Startup File</strong>.</li> 
+	<li>Run the selected example by pressing the <strong>Start</strong> button on the standard toolbar, or the <strong>F5</strong> key on the keyboard.</li>
+</ol>
+
+</body>
+</html>

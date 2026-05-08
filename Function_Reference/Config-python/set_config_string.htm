@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>set_config_string()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>set_config_string()</h1>
+<p>Sets the configuration or device information as a null-terminated string.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">set_config_string(info_type, board_num, dev_num, config_item, config_val)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>info_type (<a href="../../Enumerations/py.InfoType.htm">InfoType</a>)</em></p>
+<p class="indent2">The configuration information for each board is grouped into different categories. This parameter specifies which category you want. Always set this parameter to InfoType.BOARDINFO.</p>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>dev_num (int)</em></p>
+<p class="indent2">The purpose of the dev_num parameter depends on the value of the config_item parameter. It can serve as a channel number, an index into the config_item, or it can be ignored.</p>
+
+<p class="indent1"><em>config_item (<a href="../../Enumerations/py.BoardInfo.htm">BoardInfo</a>)</em></p>
+<p class="indent2">Specifies which configuration item you wish to set. Set it in conjunction with the info_type parameter using the <a href="#config_item">config_item</a> parameter values table below.</p>
+
+<p class="indent1"><em>config_val (int)</em></p>
+<p class="indent2">The value to set the specified configuration item to.</p>
+
+<!-- parameter values ==================================================-->
+<h3><a name="config_item">config_item parameter values</a></h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td><strong>config_item</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td>USERDEVID</td><td>Writes a user-configured string to an Ethernet, Bluetooth, or USB device.<br><br>DevNum is ignored.</td></tr>
+</table>
+
+</body>
+</html>

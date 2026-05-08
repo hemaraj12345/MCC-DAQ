@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbMemRead()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbMemRead()</h1>
+
+<p>Reads data from a memory board into an array.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbMemRead(int BoardNum, unsigned short DataBuffer[], long FirstPoint, long Count)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbMemRead(ByVal BoardNum&amp;, DataBuffer%, ByVal FirstPoint&amp;, ByVal Count&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>DataBuffer</em></p>
+<p class="indent2">Pointer to the data array.</p>
+
+<p class="indent1"><em>FirstPoint</em></p>
+<p class="indent2">Index of first point to read, or FROMHERE. Use FirstPoint to specify the first point to read. For example, to read data sample numbers 200 through 250, set FirstPoint = 200 and Count = 50.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Number of data points (words) to read.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>DataBuffer &ndash; data read from the memory board.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>If you are going to read a large amount of data from the board in small chunks, set FirstPoint to FROMHERE to read each successive chunk. Using FROMHERE speeds up the operation of cbMemRead() when working with large amounts of data.</li>
+	<li class="none">For example, to read 300,000 points in 100,000 point chunks, the calls would look like this:</li>
+</ul>
+
+<p class="code3">cbMemRead (0, DataBuffer, 0, 100000)</p>
+<p class="code3">cbMemRead (0, DataBuffer, FROMHERE, 1000000)</p>
+<p class="code3">cbMemRead (0, DataBuffer, FROMHERE, 1000000)</p>
+
+<ul>	
+	<li><strong>DT-Connect Conflicts</strong>: The cbMemRead() function can not be called while a DT-Connect 
+ transfer is in progress. For example, if you start collecting A/D data to the memory board in the background (by calling <a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> with the DTCONNECT + BACKGROUND options) you can not call cbMemRead() until the <a href="../Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> has completed. If you do you will get a DTACTIVE error.</li>
+</ul>
+
+</body>
+</html>

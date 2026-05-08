@@ -1,0 +1,59 @@
+<!doctype HTML public "-//W3C//DTD HTML 4.0 Frameset//EN">
+
+<html>
+<head>
+
+<title>DataLogger class</title>
+
+
+<!--(Links)=========================================================-->
+<link rel="StyleSheet" href="../../MCHelp.css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>DataLogger class</h1>
+
+<p>Contains all of the members for reading and converting binary log files.</p>
+
+<p>The DataLogger class is a member of the MccDaq namespace.</p>
+
+<h2>Property and methods</h2>
+
+<p>The DataLogger class provides one property to get a reference to the file name associated with the current instance of the DataLogger. </p>
+
+<p>The DataLogger class includes 14 methods used to read and convert the 
+ data contained in a binary log file. These methods are equivalents of 
+ the function calls used in the standard Universal Library. The methods 
+ have virtually the same parameter set as their UL counterparts.</p>
+
+<ul>
+	
+	<li><a href="FileName_property.htm">FileName property</a> - Returns the file name associated with an instance of the DataLogger class.</li>	
+	<li><a href="ConvertFile.htm">ConvertFile()</a> - Converts a binary log file to a comma-separated values (.CSV) text file or another text file format that you specify.</li>	
+	<li><a href="GetAIChannelCount.htm">GetAIChannelCount()</a> - Retrieves the total number of analog channels that were logged in a binary file.</li>
+	<li><a href="GetAIInfo.htm">GetAIInfo()</a> - Retrieves the channel number and unit value of each analog input channel logged in a binary file.</li>	
+	<li><a href="GetCJCInfo.htm">GetCJCInfo()</a> - Retrieves the number of CJC temperature channels that were logged.</li>	
+	<li><a href="GetDIOInfo.htm">GetDIOInfo()</a> - Retrieves the number of digital I/O channels logged in a binary file.</li>	
+	<li><a href="GetFileInfo.htm">GetFileInfo()</a> - Retrieves the version level and byte size of a binary file.</li>	
+	<li><a href="GetFileName.htm">GetFileName()</a> - Retrieves the name of the <em>n</em><sup>th</sup> file in the directory containing binary log files.</li>
+	
+	<li><a href="GetPreferences.htm">GetPreferences()</a> - Retrieves API preference settings for time stamp data, analog temperature data, and CJC temperature data. Returns the default values unless changed  using <a href="SetPreferences.htm">SetPreferences()</a>.</li>
+	
+	<li><a href="GetSampleInfo.htm">GetSampleInfo()</a> - Retrieves the sample interval, sample count, and the date and time of the first data point in a binary file.</li>
+	
+	<li><a href="ReadAIChannels.htm">ReadAIChannels()</a> - Retrieves analog input data from a binary file, and stores the values in an array.</li>
+	
+	<li><a href="ReadCJCChannels.htm">ReadCJCChannels()</a> - Retrieves CJC temperature data from a binary file, and stores the values in an array.</li>
+	
+	<li><a href="ReadDIOChannels.htm">ReadDIOChannels()</a> - Retrieves digital I/O channel data from a binary file, and stores the values in an array.</li>
+	
+	<li><a href="ReadTimeTags.htm">ReadTimeTags()</a> - Retrieves date and time values logged in a binary file. This method stores date values in the dateTags array, and time values in the timeTags array.</li>
+	
+	<li><a href="SetPreferences.htm">SetPreferences()</a> - Sets preferences for returned time stamp data, analog temperature data, and CJC temperature data.</li>
+</ul>
+
+</body>
+</html>

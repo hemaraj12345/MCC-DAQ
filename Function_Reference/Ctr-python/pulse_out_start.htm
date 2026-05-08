@@ -1,0 +1,67 @@
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>pulse_out_start()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!-- Body ==========================================================-->
+<body>
+<h1>pulse_out_start()</h1>
+
+<p>Starts a timer to generate digital pulses at a specified frequency and duty cycle. Use <a href="pulse_out_stop.htm">pulse_out_stop()</a> to stop the output.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">pulse_out_start(board_num, timer_num, frequency, duty_cycle, pulse_count=0, initial_delay=0, idle_state=&lt;TimerIdleState.LOW: 0&gt;, options=&lt;PulseOutOptions.NONE: 0&gt;)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+ 
+<p class="indent1"><em>timer_num (int)</em></p>
+<p class="indent2">The timer to start output pulses. Valid values are zero (0) up to the number of timers on the board &ndash; 1.</p>
+
+<p class="indent1"><em>frequency (float)</em></p>
+<p class="indent2">The desired square wave frequency in Hz. The timer clock will be divided down by integer values to calculate the frequency. The actual frequency output will be returned. Valid values are dependent on the timer’s clock and the timer resolution.</p>
+
+<p class="indent1"><em>duty_cycle (float)</em></p>
+<p class="indent2">The width of the pulse divided by the pulse period. This ratio is used with the frequency value to determine the pulse width and the interval between pulses.</p>
+
+<p class="indent1"><em>pulse_count (int, optional)</em></p>
+<p class="indent2">The number of pulses to generate. Setting the pulse count to zero (0) will result in pulses being generated until <a href="pulse_out_stop.htm">pulse_out_stop()</a> is called. Defaults to 0.</p>
+
+<p class="indent1"><em>initial_delay (float, optional)</em></p>
+<p class="indent2">The amount of time in seconds to delay before starting the timer output after enabling the output. Defaults to 0.</p>
+
+<p class="indent1"><em>idle_state (<a href="../../Enumerations/py.TimerIdleState.htm">TimerIdleState</a>, optional)</em></p>
+<p class="indent2">The resting state of the output. Defaults to TimerIdleState.LOW.</p>
+
+<p class="indent1"><em>options (<a href="../../Enumerations/py.PulseOutOptions.htm">PulseOutOptions</a>, optional)</em></p>
+<p class="indent2">Flags that control various options. This field may contain any combination of non-contradictory choices from the values listed in the <a href="#optionsParameterValues">options parameter values</a> section below. Defaults to PulseOutOptions.NONE.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li>actual_frequency (float) – The actual frequency set, which may be different from the requested frequency because of pacer limitations.</li>
+	<li>actual_duty_cycle (float) – The actual duty cycle set, which may be different from the requested duty cycle because of pacer limitations.</li>
+	<li>actual_initial_delay (float) – The actual initial delay set, which may be different from the requested initial delay because of pacer limitations.</li>	
+</ul>
+
+<!--- Options parameter values ==========================================-->
+<h3><a name="optionsParameterValues"></a>options parameter values</h3>
+
+<table class="bordered" width="90%" align="center" summary="Options parameter values">
+<tr><td width="20%">EXTTRIGGER</td><td>If this option is specified, output pulses are not generated until the trigger condition is met. You can set the trigger condition to rising edge, falling edge, or the level of the digital trigger input (TTL) with <a href="../Config-python/set_trigger.htm">set_trigger()</a>; refer to board-specific information.</td></tr>
+
+</body>
+</html>

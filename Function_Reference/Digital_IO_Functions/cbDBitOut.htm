@@ -1,0 +1,57 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDBitOut()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDBitOut()</h1>
+
+<p>Sets the state of a single digital output bit.</p>
+<p>This function treats all of the DIO ports of a particular type on a board as a single large port. It lets you set the state of any individual bit within this large port.</p>
+
+<p>Most configurable ports require configuration before writing. Check board-specific information to determine if the port should be configured for your hardware. When configurable, use <a href="cbDConfigPort.htm">cbDConfigPort()</a> to configure a port for output, and <a href="cbDConfigBit.htm">cbDConfigBit()</a> to configure a bit for output.</p>
+
+<p>Refer to the &quot;<a href="../../Users_Guide/Digital_Input_Output/DIO-hardware.htm">Digital Input/Output Hardware</a>&quot; topic for additional information about the UL digital I/O functions.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDBitOut(int BoardNum, int PortType, int BitNum, unsigned short BitValue)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDBitOut(ByVal BoardNum&amp;, ByVal PortType&amp;, ByVal BitNum&amp;, ByVal BitValue%) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99.</p>
+
+<p class="indent1"><em>PortType</em></p>
+<p class="indent2">There are three general types of digital ports &mdash; ports that are programmable as input or output, ports that are fixed input or output, and ports for which each bit may be programmed as input or output. For the first of these types, set PortType to FIRSTPORTA. For the latter two types, set PortType to AUXPORT. For devices with both types of digital ports, set PortType to either FIRSTPORTA or AUXPORT, depending on which digital port you want to set.</p>
+
+<p class="indent1"><em>BitNum</em></p>
+<p class="indent2">The bit number within the single large port. The specified bit must be in a port that is  configured for output.</p>
+
+<p class="indent1"><em>BitValue</em></p>
+<p class="indent2">The value to set the bit to. Value will be 0 (logic low) or 1 (logic high). Logic high does not necessarily mean 5 V &ndash; refer to the device hardware user guide for chip input specifications.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+</body>
+</html>

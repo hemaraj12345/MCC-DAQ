@@ -1,0 +1,112 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbAPretrig()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbAPretrig()</h1>
+
+<p>Waits for a trigger to occur and then returns a specified number of analog samples before and after the trigger occurred. If only 'polled gate' triggering is supported, the trigger input line (refer to the user's manual for the board) must be at TTL low before this function is called, or a <a href="../../Misc/Error_Codes.htm#TRIGSTATE">TRIGSTATE</a> error will occur. The trigger occurs when the trigger condition is met. Refer to the <a href="../Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a>  function for more details.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbAPretrig(int BoardNum, int LowChan, int HighChan, long *PretrigCount, long *TotalCount, long *Rate, int Range, int MemHandle, int Options)</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbAPretrig(ByVal BoardNum&amp;, ByVal LowChan&amp;, ByVal HighChan&amp;, PretrigCount&amp;, TotalCount&amp;, Rate&amp;, ByVal Range&amp;, ByVal MemHandle&amp;, ByVal Options&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have an A/D.</p>
+
+<p class="indent1"><em>LowChan</em></p>
+<p class="indent2">First A/D channel of scan.</p>
+
+<p class="indent1"><em>HighChan</em></p>
+<p class="indent2">Last A/D channel of scan.</p>
+
+<p class="indent2">LowChan/HighChan: The maximum allowable channel depends on which type of A/D board is being used. When a board has both single ended and differential inputs, the maximum allowable channel number also depends on how the board is configured (such as 8 channels for DIFF inputs, and 16 channels for SE inputs).</p>
+
+<p class="indent1">PretrigCo<em></em>unt</p>
+<p class="indent2">Number of pre-trigger A/D samples to collect. Specifies the number of samples to collect before the trigger occurs.</p>
+
+<p class="indent2">For products using a hardware implementation of pretrigger (most products), PretrigCount must be less than (TotalCount &ndash; 512). For these devices, if the trigger occurs too early, fewer than the requested number of pre-trigger samples will be collected, and a TOOFEW error will occur. The PretrigCount will be set to indicate how many samples were actually collected. The post trigger samples will still be collected.</p>
+
+<p class="indent2">For software implementations of pretrigger, PretrigCount must be less than TotalCount. For these devices, triggers that occur before the requested number of pre-trigger samples are collected are ignored. See board-specific information contained in the <em>UL 
+ Users Guide</em> for details.</p>
+
+<p class="indent1"><em>TotalCount</em></p>
+<p class="indent2">Total number of A/D samples to collect. Specifies the total number of samples that will be collected and stored in the buffer.</p>
+
+<p class="indent2">For products using a hardware implementation of pretrigger (most products), TotalCount must be greater than or equal to the PretrigCount + 512. If the trigger occurs too early, fewer than the requested number of samples will be collected, and a TOOFEW error will occur. The TotalCount will be set to indicate how many samples were actually collected.</p>
+
+<p class="indent2">For software implementations of pretrigger, TotalCount must be greater than PretrigCount. For these devices, triggers that occur before the requested number of pre-trigger samples are collected are ignored. See board-specific information.</p>
+
+<p class="indent2">TotalCount must be evenly divisible by the number of channels being scanned. If it is not, this function will adjust the number (down) to the next valid value and return that value to the TotalCount argument.</p>
+
+<p class="indent2">PretrigCount must also be evenly divisible by the number of channels being scanned. If it is not, this function will adjust the number (up) to the next valid value and return that value to the PretrigCount argument.</p>
+
+<p class="indent1"><em>Rate</em></p>
+<p class="indent2">Sample rate in scans per second.</p>
+
+<p class="indent1"><em>Range</em></p>
+<p class="indent2">A/D Range code. If the selected A/D board does not have a programmable gain feature, this argument is ignored. Otherwise, set to any range that is supported by the selected A/D board. Refer to board specific information for a list of the <a href="../../Misc/Supported_A_D_Ranges.htm">supported A/D ranges</a> of each board.</p>
+
+<p class="page-break-before"></p>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">Handle for Windows buffer to store data. This buffer must have been previously allocated with the <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a> function.</p>
+
+<p class="indent2">For hardware trigger types, the buffer referenced by MemHandle must be big enough to hold at least TotalCount + 512 integers.</p>
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. This field may contain any combination of non-contradictory choices from the values listed in the <a href="#OptionsArgumentValues">Options argument values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors.</li>	
+	<li>PretrigCount &ndash; number of pre-trigger samples.</li>	
+	<li>TotalCount &ndash; total number of samples collected.</li>	
+	<li>Rate &ndash; actual sampling rate.</li>	
+	<li>MemHandle &ndash; collected A/D data returned via the Windows buffer.</li>
+</ul>
+
+<!--- Options argument values ===========================================-->
+<h3><a name="OptionsArgumentValues">Options argument values</a></h3>
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+
+<tr><td width="20%">BACKGROUND</td><td>If the BACKGROUND option is not used, the cbAPretrig() function will not return to your program until all of the requested data has been collected and returned to the buffer. When the BACKGROUND option is used, control returns immediately to the next line in your program, and the data collection from the A/D into the buffer will continue in the background. Use <a href="../Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> with AIFUNCTION to check on the status of the background operation. Alternatively, some boards support <a href="../Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a> for event notification of changes in status of BACKGROUND scans. Use <a  href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with AIFUNCTION to terminate the background process before it has completed.<br><br>Call cbStopBackground() after normal termination of all background functions to clear variables and flags.<br><br>For hardware trigger types, you cannot use the CONVERTDATA option in combination with the BACKGROUND option for this function. To correctly order and parse the data, use <a href="cbAConvertPreTrigData.htm">cbAConvertPretrigData()</a> after the function completes</td></tr>
+
+<tr><td>CONVERTDATA</td><td>For hardware trigger types, the data is collected into a &quot;circular&quot; buffer. The CONVERTDATA option is used to align data within the buffer when the data acquisition is complete. This option  is ignored for all 16-bit devices, and for 12-bit devices that store the data without an offset (refer to <a href="cbAInScan.htm">cbAInScan()</a>). Note that you can also call <a href="cbAConvertPreTrigData.htm">cbAConvertPretrigData()</a> to align data within the buffer when the data acquisition is complete.<br><br>Use of CONVERTDATA is recommended unless one of the following two conditions exist: 1) On some devices, CONVERTDATA may not be specified if you are using the BACKGROUND option and DMA transfers. In this case, if data conversion is required, use <a href="cbAConvertPreTrigData.htm">cbAConvertData()</a> to re-align the data. 2) Some 12-bit boards store the data as a 12-bit A/D value and a 4-bit channel number. Using CONVERTDATA will strip out the channel number from the data. If you prefer to store the channel number as well as the data, call cbAConvertData() to retrieve the data and the channel number from the buffer after the data acquisition to the buffer is complete.<br><br>The CONVERTDATA option is not required for software triggered types.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>This option is available only for boards that have separate inputs for external pacer and external trigger. See your hardware manual or board-specific information.</td></tr>
+
+<tr><td>EXTMEMORY</td><td>Causes this function to send the data to a connected memory board via the DT-Connect interface rather than returning the data to the buffer. If you use this option to send the data to a MEGA-FIFO memory board, then you must use <a href="../Memory_Board_Functions/cbMemReadPretrig.htm">cbMemReadPretrig()</a>  to later read the pre-trigger data from the memory board. If you use <a  href="../Memory_Board_Functions/cbMemRead.htm">cbMemRead()</a>, the data will NOT be in the correct order.<br><br>Every time this option is used, it overwrites any data already stored in the memory board. All data should be read from the board (with <a href="../Memory_Board_Functions/cbMemReadPretrig.htm">cbMemReadPretrig()</a>) before collecting any new data. When this option is used, the MemHandle argument is ignored. The MEGA-FIFO memory must be fully populated in order to use the cbAPretrig() function with the EXTMEMORY option.</td></tr>
+
+<tr><td>DTCONNECT</td><td>When DTCONNECT option is used with this function, the data from ALL A/D conversions is sent out the DT-Connect interface. While this function is waiting for a trigger to occur, it will send data out the DT-Connect interface continuously. If you have a Measurement Computing memory board plugged into the DT-Connect interface then you should use EXTMEMORY option rather than this option.</td></tr>
+</table>
+
+<!-- important ==========================================================-->
+<h3>Important</h3>
+
+<p>For hardware trigger types, the buffer referenced by MemHandle must be big enough to hold at least TotalCount + 512 integers.</p>
+
+</body>
+</html>
+

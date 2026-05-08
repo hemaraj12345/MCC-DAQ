@@ -1,0 +1,312 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>E-TC</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>E-TC</h1>
+
+<p>The E-TC supports the following features.</p>
+
+<!-- Temp input =================================================-->
+<h2>Temperature input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a>, <a href="../../Function_Reference/TempIn-python/t_in_scan.htm">t_in_scan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">WAITFORNEWDATA</p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN, NOSCALE*, VOLTS*</p>
+<p class="indent1">*Refer to <a href="#scaling">Scaling</a> section in the <em>Hardware considerations</em> section  for more information on these options.</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7</p>
+
+<!-- DIO ===================================================================-->
+<h2>Digital I/O</h2>
+<h5>Configuration</h5>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigBit.htm">cbDConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigBit.htm">DConfigBit()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_config_bit.htm">d_config_bit()</a>, <a href="../../Function_Reference/DIO-python/d_config_port.htm">d_config_port()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AuxPort</p>
+<p>PortType</p>
+<p class="indent1">AuxPort</p>
+ 
+<h5>Port I/O</h5>
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_in.htm">d_in()</a>, <a href="../../Function_Reference/DIO-python/d_out.htm">d_out()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AuxPort</p>
+ 
+<p>DataValue</p>
+<p class="indent1">0 to 255</p>
+ 
+<h5>Bit I/O</h5> 
+<p>Functions</p>
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/DIO-python/d_bit_in.htm">d_bit_in()</a>, <a href="../../Function_Reference/DIO-python/d_bit_out.htm">d_bit_out()</a></p>
+
+<p>PortType</p>
+<p class="indent1">AuxPort</p>
+ 
+<p>BitNum</p>
+<p class="indent1">0 to 7</p> 
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbCClear.htm">cbCClear()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a></p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Counter_Functions_for_NET/CClear.htm">CClear()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a></p>
+
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Ctr-python/c_clear.htm">c_clear()</a>, <a href="../../Function_Reference/Ctr-python/c_in.htm">c_in()</a>, <a href="../../Function_Reference/Ctr-python/c_in_32.htm">c_in_32()</a>, <a href="../../Function_Reference/Ctr-python/c_load.htm">c_load()</a>, <a href="../../Function_Reference/Ctr-python/c_load_32.htm">c_load_32()</a></p>
+<p>Note: Counters on these boards are zero-based (the first counter number is &quot;0&quot;).</p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">0</p> 
+
+<p><strong>Count</strong></p>
+<p class="indent1">2<sup>32</sup> when reading the counter.</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 when loading the counter.</p>
+
+<p class="indent1">cbCLoad() and cbCLoad32()CLoad() and CLoad32() are only used to reset the counter to 0. No other values are valid.</p>
+
+<p class="indent1">The <a href="../Counter_Boards/CTR-hardware.htm#signedintegers">Visual Basic signed integers</a> guidelines apply when using cbCIn() or CIn() for values greater than 32,767 and when using cbCIn32() or CIn32() for values greater than 2,147,483,647.</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">LOADREG0</p>
+
+<!-- Miscellaneous ==========================================================-->
+<h2>Miscellaneous</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbFlashLED.htm">cbFlashLED()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/FlashLED.htm">FlashLED()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Misc-python/flash_led.htm">flash_led()</a></p>
+
+<p class="indent1">Causes the LED on a device to blink. When you have several devices connected, use this function to identify a particular device.</p>
+
+<!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+
+<p><strong>MAC address</strong></p>
+<p class="indent1">Listed as <em>MAC Address</em> (read only)</p>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <em>Factory Serial No.</em> (read only)</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><em>Device Identifier</em> text box</p>
+
+<p><strong>Calibration date</strong></p>
+<p class="indent1">Listed as <em>Calibrated</em> (read only)</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <em>Firmware Version</em> (read only)</p>
+
+<p><strong>Calibration coefficients table</strong></p>
+<p class="indent1"><em>Calibration Coefficients</em> drop-down combo box</p>
+
+<p><strong>Detect open thermocouples</strong></p>
+<p class="indent1"><em>Detect Open TC</em> checkbox</p>
+
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1"><em>Chan 0:</em> through <em>Chan 7:</em> drop-down combo box</p>
+
+<p><strong>Connection code</strong></p>
+<p class="indent1">Listed as <em>Connection Code</em></p>
+
+<p><strong>Note</strong>: Alarm and network settings are stored on the device, and can only be changed through InstaCal, except for the network connection code which can be changed with the API. Additional information is specified in the Hardware Considerations section below.</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>MAC Address</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVMACADDR</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceMacAddress.htm">GetDeviceMacAddress()</a></p>
+<p class="indent1">Python for Windows: </p><p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVMACADDR</p>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+    <p class="indent2">config_item = DEVSERIALNUM</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIUSERDEVID</p>
+	<p class="indent2">maxConfigLen = up to 64 characters</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceId.htm">GetUserDeviceId()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetUserDeviceId.htm">SetUserDeviceId()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a>, <a href="../../Function_Reference/Config-python/set_config_string.htm">set_config_string()</a></p>
+	<p class="indent2">config_item = USERDEVID</p>
+	<p class="indent2">max_config_len = up to 64 characters</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN</p>	
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config_string.htm">get_config_string()</a></p>
+	<p class="indent2">config_item = DEVVERSION</p>
+	<p class="indent2">dev_num = MAIN</p>	
+
+<p><strong>Calibration coefficients table</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, <a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BICALTABLETYPE</p>
+	<p class="indent2">ConfigVal = CAL_TABLE_FACTORY, CAL_TABLE_FIELD</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetCalTableType.htm">GetCalTableType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetCalTableType.htm">SetCalTableType()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CALTABLETYPE</p>
+    <p class="indent2">config_val = FACTORY, FIELD</p>
+
+<p><strong>Detect open TC</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIDETECTOPENTC</p>
+	<p class="indent2">ConfigVal = 0 (disable), 1 (enable)</p>
+	<p class="indent2">DevNum = the channel number</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDetectOpenTC.htm">GetDetectOpenTc()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetDetectOpenTC.htm">SetDetectOpenTc()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = DETECTOPENTC</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.State.htm">State</a> enum</p>
+
+<p><strong>Thermocouple type</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a></p>
+	<p class="indent2">ConfigItem = BICHANTCTYPE</p>
+	<p class="indent2">ConfigVal = TC_TYPE_J, TC_TYPE_K, TC_TYPE_R, TC_TYPE_S, TC_TYPE_B, TC_TYPE_E, TC_TYPE_T, TC_TYPE_N</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetChanTcType.htm">GetChanTcType()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetChanTcType.htm">SetChanTcType()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/get_config.htm">get_config()</a>, <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+    <p class="indent2">config_item = CHANTCTYPE</p>
+    <p class="indent2">config_val = <a href="../../Enumerations/py.TcType.htm">TcType</a> enum</p>
+
+<p><strong>Connection code</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a>,
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfigString.htm">cbSetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BINETCONNECTIONCODE</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetNetConnectionCode.htm">GetNetConnectionCode()</a>, <a href="../../Function_Reference/Configuration_Functions_for_NET/SetNetConnectionCode.htm">SetNetConnectionCode()</a></p>
+<p class="indent1">Python for Windows: <a href="../../Function_Reference/Config-python/set_config.htm">set_config()</a></p>
+	<p class="indent2">config_item = NETCONNECTIONCODE</p>	
+
+<p><strong>Note</strong>: Alarm and network settings are stored on the device, and can only be changed through InstaCal (except for the network connection code, which can be changed with the API). Additional information is specified in the Hardware Considerations section below.</p>	
+
+<!-- HW Considerations ==========================================================-->
+<h5>Configuring temperature alarms</h5>
+<p>The digital port is multiplexed &ndash; each bit can be used as either a digital bit or temperature alarm. Each alarm controls an associated digital I/O line as an alarm output. When an alarm is activated, the associated digital channel is driven to the output state defined by the alarm configuration. Use InstaCal to set the temperature conditions used to activate an alarm, and the output state of the channel when activated (active high or low). Alarm configurations are stored in non-volatile memory on the device and are loaded on power up. </p>
+
+<p>If the alarm is configured to latch, call <a href="../../Function_Reference/Digital_IO_Functions/cbDClearAlarm.htm">cbDClearAlarm()</a>/<a href="../../Function_Reference/Digital_IO_Functions_for_NET/DClearAlarm.htm">DClearAlarm()</a>/<a href="../../Function_Reference/DIO-python/d_clear_alarm.htm">d_clear_alarm()</a> to clear the alarm state once the condition is resolved.</p>
+
+<h5>Pacing temperature readings</h5>
+<p>The internal update rate for temperature measurement is a fixed value. If the UL reads the device faster than the internal update rate, temperature readings &quot;repeat.&quot; For example, if using <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>/<a  href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>/<a href="../../Function_Reference/TempIn-python/t_in.htm">t_in()</a> in a loop to measure a rapidly changing temperature, readings do not change for several iterations of the loop, then &quot;jump&quot; when the update occurs internally.</p>
+<p>Use the WAITFORNEWDATA option to retrieve data only when new, unique data is available.</p>
+
+<h5><a name="scaling">Scaling</a></h5>
+<p>Specify the NOSCALE option to retrieve uncalibrated ADC code from the device.<br>Specify the VOLTS option to read the voltage input of a thermocouple.</p>
+
+<h5>Saving configuration settings</h5>
+<p>Use InstaCal to save device configuration settings to a file, or to load a configuration from a previously saved file.<br>Each temperature channel can be configured to measure temperature data collected by one of eight thermocouple types (J, K, R, S, B, E, T, and N.)</p>
+
+<h5>Recommended warm-up time</h5>
+<p>Allow the device to warm-up for 20 minutes before taking measurements. This warm-up time minimizes thermal drift and achieves the specified rated accuracy of measurements.</p>
+
+<h5>Error temperature values</h5>
+<ul>	
+	<li><em>&ndash;6666</em> is returned when a value is out of range.</li>	
+	<li><em>&ndash;9999</em> is returned when an open connection is detected.</li>
+	<li><em>&ndash;11111</em> is returned when the channel is disabled.</li>	
+</ul>
+
+<!-- InstaCal settings =======================================================-->
+<h5>Adding an Ethernet device to InstaCal</h5>
+<p>To add an Ethernet device to InstaCal, click the <strong>Add Board</strong> toolbar button and select the <strong>ENET</strong> tab.</p>
+<ul>
+	<li>All devices within the local subnet will be detected and displayed. Select each device that you want to add to the InstaCal configuration file and click  <strong>Add</strong>.</li>
+	<li>A device that is not within the local subnet must be manually added to InstaCal: in the <strong>Detection type</strong> list select <strong>Manual</strong>, and enter the IP address. For a remote network also enter the port. Click <strong>Add</strong> to add the device to the InstaCal configuration file.</li>
+</ul>
+
+<!-- Network parameters =======================================================-->
+<h5>Network parameters</h5>
+<p>Set network parameters with InstaCal on the <strong>Network Settings</strong> tab of the <strong>Board Configuration</strong> dialog box. Configuration options are stored in non-volatile memory in EEPROM, and are loaded on power up.</p>
+
+<ul>
+	<li><strong>MAC Address</strong>: The unique 64-bit physical (MAC) address assigned to the device. This value cannot be changed.</li>
+
+	<li><strong>NetBIOS Name</strong>: A unique 16-byte address used to identify a NetBIOS resource on the network. This value cannot be changed.</li>
+
+	<li><strong>Connection Code</strong>: A value (between 0 and 999999999) that prevents other users from connecting to the device. The device is visible to other users, but connection by another user is not allowed.</li>
+</ul>
+
+<p>The Current Settings area lists the network parameters currently set for the device:</p>
+
+<ul>	
+	<li><strong>Configure IPv4 address</strong>: The IP address configuration. Select <strong>DHCP or Link Local</strong>, <strong>Link Local Only</strong>, <strong>DHCP Local Only</strong>, or <strong>Static</strong>.</li>
+
+	<li><strong>Subnet Mask</strong>: The Subnet Mask that is currently stored on the device.<br>The Subnet Mask is the part of the IP address that denotes the local Subnet. It is set automatically by default when a DHCP server is available. When manually setting a static IP address, enter the value in the <strong>Default Settings</strong> area <strong>Subnet Mask</strong> field.</li>
+
+	<li><strong>Gateway</strong>: The Gateway IP address that is currently stored on the device.<br>The Gateway parameter is used for communication between devices on different networks. It is set automatically by default when a DHCP server is available. When manually setting a static IP address, enter the value in the <strong>Default Settings</strong> area <strong>Gateway</strong> field.</li>
+</ul>
+
+<p>The Default Settings area list the default network parameters for the device. You can change these values when manually configuring the network settings.</p>
+<ul>
+	<li><strong>IP4V Address</strong>: Enter a static IP address if DHCP is not enabled, or if you want to manually configure a device.</li>
+	<li><strong>Subnet Mask</strong>: Enter the Subnet Mask value when using a static IP address.</li>
+	<li><strong>Gateway</strong>: Enter the Gateway value when using a static IP address.</li>
+</ul>
+
+<h5>Factory default reset</h5>
+<p>To restore the network configuration settings to the factory default values, press and hold the device <strong>reset</strong> button until the device LED blinks once (approximately 4 seconds).</p>
+
+</body>
+</html>

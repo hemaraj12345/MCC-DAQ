@@ -1,0 +1,230 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>PCI-DAS4020/12</title>
+
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>PCI-DAS4020/12</h1>
+
+<!-- Analog input ==========================================================-->
+
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFilePretrig.htm">cbFilePretrig()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, SINGLEIO, DMAIO, BLOCKIO*, EXTTRIGGER</p>
+
+<p class="indent1">*The packet size is based on the Options setting:</p>
+
+<table class="bordered" width="30%" cellpadding="30" style="margin-left:20px">
+<tr><td width="50%"><strong>Options setting</strong></td><td><strong>Packet size</strong></td></tr>
+<tr><td>BLOCKIO</td><td>2,048</td></tr>
+</table>
+
+<p><strong>HighChan</strong></p>
+<p class="Indent1">3 max. When scanning multiple channels, the number of channels scanned must be even.</p>
+
+<p><strong>Rate</strong></p>
+<p class="Indent1">Up to 20000000. The minimum value for Rate is 1000. Note that contiguous memory is no longer required to achieve the maximum sample rate.</p>
+
+<p><strong>Range</strong></p>
+<p class="Indent1">BIP5VOLTS (&plusmn;5 volts)</p>
+<p class="Indent1">BIP1VOLTS (&plusmn;1 volts)</p>
+
+<!-- Analog output ==========================================================-->
+<h2>Analog Output</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">NONE</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 max</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">BIP10VOLTS (&plusmn;10 volts)</p>
+<p class="indent1">BIP5VOLTS (&plusmn;5 volts)</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<p><strong>Pacing</strong></p>
+<p class="indent1">Software only</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut(), 
+ </a><a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut(),</a><a 
+ href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm"> </a><a 
+ href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+
+<p><strong>PortNum</strong></p>
+
+<p class="indent1">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 255 for FIRSTPORTA or FIRSTPORTB</p>
+<p class="indent1">0 to 15 for FIRSTPORTCL or FIRSTPORTCH</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent1">0 to 23 for FIRSTPORTA</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+<p class="indent1">No counter functions are supported.</p>
+
+<!-------------------------------------- Triggering --------------------------------->
+<h2>Triggering</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a><br>
+UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></p>
+
+<p><strong>TrigType</strong></p>
+<p class="indent1">TRIGPOSEDGE, TRIGNEGEDGE, TRIGABOVE, TRIGBELOW, GATEHIGH, GATELOW, GATENEGHYS, GATEPOSHYS, GATEABOVE, GATEBELOW, GATEINWINDOW, GATEOUTWINDOW</p>
+
+<p><strong>Threshold</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a>, 
+ <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a>, 
+ <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a></p>
+
+<p><strong>Types</strong></p>
+<p class="indent1">ON_SCAN_ERROR, ON_PRETRIGGER*, ON_DATA_AVAILABLE, ON_END_OF_INPUT_SCAN</p>
+
+<p class="indent1">*Note that the EventData for ON_PRETRIGGER events may not be accurate. In general, this value will be below the actual number of pretrigger samples available in the buffer.</p>
+
+<!-- HW Considerations ==========================================================-->
+<h2><a name="hwconsid">Hardware Considerations</a></h2>
+
+<h5>EXTCLOCK</h5>
+<p>An approximation of the rate is used to determine the size of the packets to transfer from the board. When the EXTCLOCK option is used, set the Rate argument to an approximate maximum value.</p>
+
+<!--  ===========================================================-->
+<h5>Pacing analog input</h5>
+<p>Hardware pacing, external or internal clock supported. The clock source can be set via InstaCal to either the &quot;Trig/Ext Clk&quot; BNC input or the &quot;A/D External Clock&quot; input on the 40 pin connector (P3). Configuring for the BNC clock input will disable the clock input (pin 10) on the 40-pin connector. When the EXTCLOCK option is used, the clock signal presented to the &quot;Trig/Ext Clk&quot; BNC input or the &quot;A/D External Clock&quot; input is divided by 2 in one or two channel mode, and is divided by 4 in four channel mode. If both EXTCLOCK and EXTTRIGGER are used, both the Trigger BNC and pin 10 on the 40-pin connector require signals. This is further explained in the Triggering section below. </p>
+
+<p>When using EXTCLOCK, the Rate argument <em>is used</em> by the Universal Library to calculate the appropriate chain size; set the Rate argument to the approximate rate that the external clock will be pacing  acquisitions. </p>
+
+<p>When executing <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>/<a 
+ href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> with the EXTCLOCK option, the first three clock pulses are used to set up the PCI-DAS4020/12, and the first sample is actually taken on the fourth clock pulse. </p>
+
+<!--  ========================================================-->
+<h5>Triggering and gating</h5>
+<p>Digital (TTL) hardware triggering supported. The trigger source can be set via InstaCal to either the &quot;Trig/Ext Clk&quot; BNC input, the &quot;A/D Start Trigger&quot; input on the 40-pin connector (P3) or the &quot;A/D Stop Trigger&quot; input on the 40-pin connector (P3). Use the A/D Start Trigger input for the <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a> and <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a>  functions, and <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> and <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a> methods. For the <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a> or <a href="../../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">cbFilePretrig()</a> functions, and the <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a> or <a href="../../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a> methods, use the A/D Stop Trigger input.</p>
+
+<p>When using both EXTCLOCK and EXTTRIGGER options, one of the signals (either clock or trigger) must be assigned to the Trig/Ext Clk BNC input. The function of the Trigger BNC is determined by the setting of &quot;Trig/Ext Clock Mode&quot; in InstaCal. The Trig/Ext Clock BNC can be set to function as either the trigger (&quot;A/D Start Trigger&quot;) or the clock (&quot;A/D External Clock&quot;). Pin 10 on the 40-pin connector then assumes the opposite function.</p>
+
+<p>Analog hardware triggering supported. The trigger source can be set via InstaCal to any of the analog BNC inputs. <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a>/<a  href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> is supported for TRIGBELOW and TRIGABOVE trigger types. Analog thresholds are set relative to the voltage range set in the scan. For example, using a range of BIP1VOLTS during a cbAInScan()/AInScan(), (0) corresponds to -1V and 4,095 corresponds to +1V.</p>
+
+<p>When using the <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>  function or the <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>  method, use either the TRIGGER BNC or pin 8 of the 40 pin connector. To use the BNC, set the InstaCal option &quot;Trig/Ext Clock Mode&quot; to A/D Stop Trigger; otherwise, if not set to this selection, pin 8 of the 40-pin connector is used.</p>
+
+<p>When using cbAPretrig()/APretrig() with EXTCLOCK, the two inputs are required. The TRIGGER BNC can be set to function as either the pacer clock or the trigger. For the BNC to be setup as the pacer clock, set the InstaCal option &quot;Trig/Ext Clk Mode&quot; to A/D External Clock. To use the BNC as the trigger, set this InstaCal option to A/D Stop Trigger. If neither of these selections are used, the 40-pin connector will be used for both inputs; pin 8 will be input for A/D Stop Trigger, and pin 10 will be input for the pacer clock signal.</p>
+
+<p>Digital (TTL) hardware gating supported. The gate source can be set via InstaCal to either the &quot;Trig/Ext Clk&quot; BNC input or the &quot;A/D Pacer Gate&quot; input on the 40-pin connector (P3).</p>
+
+<p>Analog hardware gating supported. Analog thresholds are set relative to the voltage range set in the scan. For example, using a range of BIP1VOLTS during a cbAInScan()/AInScan(), (0) corresponds to (&ndash;1V) and 4,095 corresponds to +1V.</p>
+
+<p>The gate must be in the active (enabled) state before starting an acquisition.</p>
+
+<p>For EXTCLOCK or EXTTRIGGER (digital triggering) using the BNC connector, InstaCal provides a configuration setting for thresholds. The selections available are either 0 volts (V) or 2.5 volts (V). Use 0 volts if the incoming signal is BIPOLAR. Use the 2.5 volts option if the signal is UNIPOLAR, such as standard TTL.</p>
+
+<p>When using both EXTCLOCK and EXTTRIGGER 
+ options, one of the signals (either clock or trigger) must be assigned to the Trig/Ext Clk BNC input.</p>
+
+<!--  ===================================================================-->
+<h5>Sample Size Requirements</h5>
+<p>With the following functions and methods, be aware of packet size, and adjust the number of samples acquired accordingly: </p>
+
+<ul>
+	<li><a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a></li>
+	
+	<li><a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> with the CONTINUOUS scan option</li>
+</ul>
+
+<p>These functions and methods use a circular buffer. Align the data by packets in the buffer. The total number of samples must be greater than one packet , and must be an integer multiple of packet size; refer to the following table. The minimum value for contiguous memory is calculated as:</p>
+
+<p class="indent1">( # of KB ) = {( # of samples ) &divide; 512}</p>
+
+<p>For example, to run cbAInScan() on one channel at 18 MHz with the CONTINUOUS option set, the minimum sample size from the table below is 262,144, since the Rate is between 14 and 20 MHz. The minimum contiguous memory is then calculated as:</p>
+
+<p class="indent1">(262,144 &divide; 512 ) = 512&nbsp;KB</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="70%" align="center">
+<tr><td><strong># of channels</strong></td>
+<td width="30%"><strong>Rate in MHz</strong></td>
+<td  width="30%"><strong>Packet size in samples</strong></td>
+<td  width="30%"><strong>Minimum sample size (2&nbsp;packets)</strong></td>
+</tr>
+
+<tr><td rowspan="4">1</td><td>20 &ge; Rate &ge; 13.3</td>
+<td>131,072</td><td>262,144</td></tr>
+<tr><td>13.3 &gt; Rate &gt; 4</td><td>65,536</td><td>131,072</td></tr>
+<tr><td>4 &ge; Rate &ge; 2</td><td>4,096</td><td>8,192</td></tr>
+<tr><td>2 &gt; Rate</td><td>2,048</td><td>4,096</td></tr>
+
+<tr><td rowspan="4">2</td><td>20 &ge; Rate &ge; 6.6</td><td>131,072</td><td>262,144</td></tr>
+<tr><td>6.6 &gt; Rate &ge; 2</td><td>65,536</td><td>131,072</td></tr>
+<tr><td>2 &gt; Rate &ge; 1</td><td>4,096</td><td>8,192</td></tr>
+<tr><td>1 &gt; Rate</td><td>2,048</td><td>4,096</td></tr>
+
+<tr><td rowspan="4">4</td><td>10 &ge; Rate &ge; 3.3</td><td>131,072</td><td>262,144</td></tr>
+<tr><td>3.3 &gt; Rate &ge; 1</td><td>65,536</td><td>131,072</td></tr>
+<tr><td>1 &gt; Rate &ge; 0.5</td><td>4,096</td><td>8,192</td></tr>
+<tr><td>0.5 &gt; Rate</td><td>2,048</td><td>4,096</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>GetPreferences()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>GetPreferences()</h1>
+
+<p>Returns API preference settings for time stamp data, analog temperature data, and CJC temperature data. Returns the default values unless changed using <a href="SetPreferences.htm">SetPreferences()</a>.</p>
+<p>Member of the <a href="DataLogger_Class_Overview.htm">DataLogger</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+<p class="code">Public Shared Function <a class="tooltip" title="Calls the UL function cbLogGetPreferences()">GetPreferences</a>(ByRef timeFormat As <a href="javascript:void(0)" onclick="timeformatPopup()">MccDaq.TimeFormat</a>, ByRef timeZone As <a href="javascript:void(0)" onclick="timezonePopup()">MccDaq.TimeZone</a>, ByRef units As <a href="javascript:void(0)" onclick="tempscalePopup()">MccDaq.TempScale</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> GetPreferences(ref <a href="javascript:void(0)" onclick="timeformatPopup()">MccDaq.TimeFormat</a> timeFormat, ref <a href="javascript:void(0)" onclick="timezonePopup()">MccDaq.TimeZone</a> timeZone, ref <a href="javascript:void(0)" onclick="tempscalePopup()">MccDaq.TempScale</a> units)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameter</h2>
+
+<p class="indent1"><em>timeFormat</em></p>
+<p class="indent2">Returns the format used to display time stamp data.</p>
+
+<p class="indent2">All of the timeFormat settings are MccDaq.TimeFormat enumerated constants. Choices are MccDaq.TimeFormat.TwelveHour (for example 2:32:51PM) and MccDaq.TimeFormat.TwentyFourHour (for example 14:32:51).</p>
+
+<p class="indent1"><em>timeZone</em></p>
+<p class="indent2">Returns the time zone to store time stamp data.</p>
+<p class="indent2">All of the timeZone settings are MccDaq.TimeZone enumerated constants. Choices are MccDaq.TimeZone.Local and MccDaq.TimeZone.GMT.</p>
+
+<p class="indent1"><em>units</em></p>
+<p class="indent2">Returns the unit to use for analog temperature data. This value is ignored if raw data values are logged.</p>
+<p class="indent2">All of the units settings are MccDaq.TempScale enumerated constants. Choices are MccDaq.TempScale.Celsius, MccDaq.TempScale.Fahrenheit, and MccDaq.TempScale.Kelvin.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	
+	<li>timeFormat &ndash; Returns the format to apply to time stamp data from API functions that return time data.</li>
+	
+	<li>timeZone &ndash; Returns the time zone to apply to time stamp data from API functions that return time data.</li>
+	
+	<li>units &ndash; Returns the unit to use when converting temperature data from API functions that return temperature data.</li>
+</ul>
+
+</body>
+
+</html>

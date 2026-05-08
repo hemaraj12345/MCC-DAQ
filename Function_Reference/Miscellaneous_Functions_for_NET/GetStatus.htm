@@ -1,0 +1,85 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>GetStatus()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>GetStatus()</h1>
+<p>Returns the status about the background operation currently running.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbGetStatus()">GetStatus</a>(ByRef status As Short, ByRef curCount As Integer, ByRef curIndex As Integer, ByVal functionType As <a href="javascript:void(0)" onclick="functiontypePopup()">MccDaq.FunctionType</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo GetStatus(out short status, out int curCount, out int curIndex, MccDaq.FunctionType functionType)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>status</em></p>
+<p class="indent2">Status indicates whether or not a background process is currently executing.</p>
+
+<p class="indent1"><em>curCount</em></p>
+<p class="indent2">The curCount parameter specifies how many points have been input or output since the Background process started. Use it to gauge how far along the operation is towards completion. Generally, curCount returns the total number of samples transferred between the DAQ board and the Windows data buffer at the time GetStatus() was called. </p>
+
+<p class="indent2">When you set both the Continuous and Background options, curCount's behavior depends on the board model. Refer to the board-specific information in the <em>Universal Library User's Guide</em> for the behavior of your board.</p>
+<p class="indent2">With recent MCC DAQ designs, the curCount parameter continually  increases in increments of the packet size as Windows' circular data buffer recycles, until it reaches 231. Since the count parameter is a signed integer, at 2,147,483,647 + 1, the Count parameter rolls back to a negative number (-2,147,483,647). The count parameter resumes incrementing, eventually reaching 0 and increasing back up to 2,147,483,647. </p>
+
+<p class="indent2">The curIndex parameter is usually more useful than the curCount parameter in managing data collected when you set both the Continuous and Background options.</p>
+
+<p class="indent1"><em>curIndex</em></p>
+<p class="indent2">The curIndex parameter is an index into the Windows data buffer. This index points to the start of the last completed channel scan that was transferred between the DAQ board and the Windows data buffer. If a scan is running but no points in the buffer have been transferred, curIndex equals -1 in most cases</p>
+
+<p class="indent2">For Continuous operations, curIndex rolls over when the Windows data buffer is full. This rollover indicates that &quot;new&quot; data is now overwriting &quot;old&quot; data. Your goal is to process the old data before it gets overwritten. You can keep ahead of the data flow by copying the old data out of the buffer before new data overwrites it. </p>
+
+<p class="indent2">The curIndex parameter can help you access the most recently  transferred data. Your application does not have to process the data exactly when it becomes available in the buffer &ndash; in fact, you should avoid doing so unless absolutely necessary. The curIndex parameter generally increments by the packet size, but in some cases the curIndex parameter can vary within the same scan. One instance of a variable increment is when the packet size is not evenly divisible by the number of channels.</p>
+
+<p class="indent2">You should determine the best size of the &quot;chunks&quot; of data that your application can most efficiently process, and then periodically check on the curIndex parameter value to determine when that amount of additional data has been transferred.</p>
+<p class="indent2">Refer to the <em>Universal Library User's Guide</em> for information on your board, particularly when using Pre-Trigger.</p>
+
+<p class="indent1"><em>functionType</em></p>
+<p class="indent2">Specifies which scan to retrieve status information about. Set it to one of the constants in the <a href="#functionType">functionType parameter values</a> section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>Status &ndash; Returns the status of the operation:</li>
+		<li class="none">0 &ndash; a background process is not currently executing.<br>
+1 &ndash; a background process is currently executing.</li>
+
+	<li>curCount &ndash; The current number of samples collected.</li>	
+	<li>curIndex &ndash; The current sample index.</li>
+</ul>
+
+<!-- functionType parameter values =========================================-->
+<h3><a name="functionType" href="javascript:void(0)" onclick="functiontypePopup()">functionType</a> parameter values</h3>
+
+<!-- functionType parameter values ========================================-->
+<table class="bordered" width="90%" align="center" summary="functionType parameter values">
+<tr><td width="20%">AiFunction</td><td>Specifies analog input scans started with <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> or <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>.</td></tr>
+<tr><td>AoFunction</td><td>Specifies analog output scans started with <a href="../Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>.</td></tr>
+<tr><td>DiFunction</td><td>Specifies digital input scans started with <a href="../Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a>.</td></tr>
+<tr><td>DoFunction</td><td>Specifies digital output scans started with <a href="../Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan()</a>.</td></tr>
+<tr><td>CtrFunction</td><td>Specifies counter background operations started with <a  href="../Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a> or <a href="../Counter_Functions_for_NET/CInScan.htm">CInScan()</a>.</td></tr>
+<tr><td>DaqiFunction</td><td>Specifies a synchronous input scan started with <a href="../Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>.</td></tr>
+<tr><td>DaqoFunction</td><td>Specifies a synchronous output scan started with <a href="../Synchronous_IO_Functions_for_NET/DaqOutScan.htm">DaqOutScan()</a>.</td></tr>
+</table>
+
+</body>
+</html>

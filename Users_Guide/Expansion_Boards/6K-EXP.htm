@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>6K-EXP Series Boards</title>
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+
+<body>
+
+<h1>6K-EXP Series</h1>
+
+<p>6K-EXP Series boards can only be used with <a href="../Analog_Input_Boards/PCI-DAS6000.htm">PCI-DAS6000 Series</a> A/D boards.</p>
+
+<!-- temp input =====================================================-->
+<h2>Temperature input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Temperature_Input_Functions/cbTIn.htm">cbTIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions/cbTInScan.htm">cbTInScan()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TIn.htm">TIn()</a>, <a href="../../Function_Reference/Temperature_Input_Functions_for_NET/TInScan.htm">TInScan()</a></p>
+
+<p><strong>Scale</strong></p>
+<p class="indent1">CELSIUS, FAHRENHEIT, KELVIN</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">From 16 up to 255 for 16-channel boards, and from 64 up to 303 for 64-channel boards. The value depends on the number of boards connected and the application.</p>
+
+<!---  analog input ==================================================-->
+<h2>Analog input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a></p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a></p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">From 16 up to 271 for 16-channel boards, and from 64 up to 319 for 64-channel boards. The value depends on the number of boards connected and the application.</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Applies to the A/D board to which the 6K-EXP board is connected (refer to the &quot;<a href="../Analog_Input_Boards/PCI-DAS6000.htm">PCI-DAS6000 Series</a>&quot; topic for board-specific information).</p>
+
+<h2>Hardware considerations</h2>
+
+<p>Channel numbers for accessing the expansion boards begin at 16 for 16-channel boards and at 64 for 64-channel boards. To calculate the channel number for access to 6K-EXP channels, use one of the following formulas.</p>
+
+<ul>	
+	<li>If there are 16 or less single-ended channels:</li>
+		<p class="code1">Chan = (ADMuxChan × 16) + (16 + EXPChan)</p>
+	<li>If there are 64 single-ended channels and the A/D mux channel is less than or equal to 7:</li>
+		<p class="code1">Chan = (ADMuxChan × 16) + (64 + EXPChan)</p>
+	<li>If there are 64 single-ended channels and the A/D mux channel is greater than 7:</li>
+	<p class="code1">Chan = (ADMuxChan × 16) - (320 + EXPChan) </p>
+</ul>
+
+<p>EXPChan is a number ranging from 0 to 15 that specifies the channel number on a particular bank of the expansion board.</p>
+
+<p>If all A/D channels are not used for EXP output, direct input to the A/D board is still available at these channels (using channel numbers below 16 for 8-channel and 16-channel boards, and below 64 for 64-channel boards).</p>
+
+<p>When expansion boards are used for temperature input, set the gain of the A/D board to a specific range. All PCI-DAS6000 Series boards have programmable gain, so the range is set by the Universal Library. Generally, thermocouple measurements require the A/D board to be set to 5 V bipolar, if available (or 10 V bipolar if not). RTD sensors require a setting of 10 V unipolar, if available. These checks are made when you configure the system for temperature measurement using <em>Insta</em>Cal.</p>
+
+<p>The 6K-EXP16 uses non-contiguous A/D channels (0-7 and 32-39) when interfacing with a 64-channel PCI-DAS6000 Series boards (PCI-DAS6031, PCI-DAS6033, and PCI-DAS6071).</p>
+
+</body>
+</html>

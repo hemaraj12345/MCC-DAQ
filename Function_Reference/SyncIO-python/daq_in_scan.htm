@@ -1,0 +1,137 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>daq_in_scan()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>daq_in_scan()</h1>
+
+<p>Scans analog, digital, counter, and temperature input channels synchronously, and stores the samples in an array. This function only works with boards that support synchronous input.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+
+<p class="indent1 code1">daq_in_scan(board_num, chan_list, chan_type_list, gain_list, chan_count, rate, pretrig_count, total_count, memhandle, options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>chan_list (list of int or <a href="../../Enumerations/py.DigitalPortType.htm">DigitalPortType</a>)</em></p>
+<p class="indent2">List containing channel values. Valid channel values are analog input channels, digital ports, counter input channels, and temperature input channels of the device.</p>
+
+<p class="indent1"><em>chan_type_list (list of<a href="../../Enumerations/py.ChannelType.htm">ChannelType</a>) </em></p>
+<p class="indent2">List containing channel types. Each element of this list defines the type of the corresponding element in the chan_list. Set to one of the constants in the <a href="#chan_type_list">chan_type_list parameter value</a> section below.</p>
+
+<p class="indent1"><em>gain_list (list of <a href="../../Enumerations/py.ULRange.htm">ULRange</a>) </em></p>
+<p class="indent2">List containing A/D range codes. If the corresponding element in the chan_list is not an analog input channel, the range code for this channel is ignored.</p>
+
+<p class="indent1"><em>chan_count (int)</em></p>
+<p class="indent2">Number of elements in each of the three lists - chan_list, chan_type_list, and gain_list.</p>
+
+<p class="indent1"><em>rate (int) </em></p>
+<p class="indent2">The sample rate at which samples are acquired, in samples per second per channel.</p>
+<p class="indent2">The actual sampling rate in some cases will vary a small amount from the requested rate. The actual rate is returned.</p>
+
+<p class="indent1"><em>pretrig_count (int)</em></p>
+<p class="indent2">Sets the number of pre-trigger samples to collect. Specifies the number of samples to collect before the trigger occurs. This function won’t run in pre-trigger mode if pre_trig_count is set to zero. pre_trig_count is ignored if the EXTTRIGGER option is not specified.</p>
+<p class="indent2">The actual pre-trigger count set will be the second value returned, which may be different from the requested pre-trigger count, because pre-trigger count must be a multiple of chan_count.</p>
+<p class="indent2">pre_trig_count must be evenly divisible by the number of channels being scanned (chan_count). If it is not, this function adjusts the number (up) to the next valid value, and returns that value as the second return value.</p>
+
+<p class="indent1"><em>total_count (int)</em></p>
+<p class="indent2">Total number of samples to collect. Specifies the total number of samples to collect and store in the buffer. total_count must be greater than pretrig_count.</p>
+<p class="indent2">The actual total_count set will will be the third value returned, which may be different from the requested total count because total count must be a multiple of chan_count.</p>
+<p class="indent2">total_count must be evenly divisible by the number of channels being scanned (chan_count). If it is not, this function adjusts the number (down) to the next valid value, and returns that value as the third return value.</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated. For 16-bit data, create the buffer with <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a>. For data that is &gt; 16-bit and &#8804; 32-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_32.htm">win_buf_alloc_32()</a>. For data that is &gt; 32-bit and &#8804; 64-bit, use <a href="../Win-mem-mgmt-python/win_buf_alloc_64.htm">win_buf_alloc_64()</a>. When using scaled data, use <a href="../Win-mem-mgmt-python/scaled_win_buf_alloc.htm">scaled_win_buf_alloc()</a>.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Flags that control various options. May contain any combination of non-contradictory choices in the <a href="#options">options parameter values</a> section below.</p>
+
+<!-- Returns =====================================================-->
+<h2>Returns</h2>
+
+<ul>
+	<li>actual_rate (int) &ndash; The actual rate set, which may be different from the user specified rate due to pacer limitations.</li>	
+	<li>actual_pretrig_count (int) &ndash; The actual pretrig count (see pretrig_count parameter).</li>	
+	<li>actual_total_count (int) &ndash; The actual total count (see total_count parameter).</li>
+</ul>
+
+<!-- chan_type_list parameter values ================================-->
+<h3><a name="chan_type_list"></a>chan_type_list parameter values</h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="18%">ANALOG</td><td>Analog input channel.</td></tr>
+
+<tr><td>DIGITAL</td><td>Digital port; not programmable.</td></tr>
+<tr><td>DIGITAL8</td><td>8-bit digital input port.</td></tr>
+<tr><td>DIGITAL16</td><td>16-bit digital input port. (FIRSTPORTA only)</td></tr>
+<tr><td>PADZERO</td><td>Placeholder channel; fills the corresponding data elements with zero.</td></tr>
+
+<tr><td>CJC</td><td>CJC channel.</td></tr>
+
+<tr><td>CTR16</td><td>16-bit counter.</td></tr>
+<tr><td>CTR32LOW</td><td>Lower 16-bits of a 32-bit counter.</td></tr>
+<tr><td>CTR32HIGH</td><td>Upper 16-bits of a 32-bit counter.</td></tr>
+
+<tr><td>CTRBANK0</td><td>Bank 0 of a counter.</td></tr>
+<tr><td>CTRBANK1</td><td>Bank 1 of a counter.</td></tr>
+<tr><td>CTRBANK2</td><td>Bank 2 of a counter.</td></tr>
+<tr><td>CTRBANK3</td><td>Bank 3 of a counter.</td></tr>
+
+<tr><td>SETPOINTSTATUS</td><td>The setpoint status register. This is a bit field indicating the state of each of the setpoints. A &quot;1&quot; indicates that the setpoint criteria has been met.</td></tr>
+
+<tr><td>SETPOINT_ENABLE</td><td>Enables a setpoint. When this option is specified, it must be OR’ed with the chan_type_list parameter values.<br><br>You set the setpoint criteria with the daq_set_setpoints() function. The number of channels set with the SETPOINT_ENABLE flag must match the number of setpoints set by the <a href="daq_set_setpoints.htm">daq_set_setpoints()</a> setpoint_count parameter.</td></tr>
+
+<tr><td>TC</td><td>Thermocouple channel. <br><br>The <a href="../Misc-python/get_tc_values.htm">get_tc_values()</a> function can be used to convert raw thermocouple data to data on a temperature scale (CELSIUS, FAHRENHEIT, or KELVIN). <strong>Note</strong>: If at least one TC channel is listed in the channel array, and averaging is enabled for that channel, the averaging will be applied to all of the channels listed in the channel array.</td></tr>
+
+</table>
+
+<!--  Options parameter values ==========================================================-->
+<h3><a name="options"></a>options parameter values</h3>
+
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="18%">BACKGROUND</td><td>When the BACKGROUND option is used, control returns immediately to the next line in your program, and the data collection into the buffer continues in the background. If the BACKGROUND option is not used, daq_in_scan() does not return control to your program until all of the requested data has been collected and returned to the buffer. <br><br>Use <a href="../Misc-python/get_status.htm">get_status()</a> with DAQIFUNCTION to check on the status of the background operation. Use <a href="../Misc-python/stop_background.htm">stop_background()</a> with DAQIFUNCTION to terminate the background process before it has completed. Execute stop_background() after normal termination of all background functions, in order to clear variables and flags.</td></tr>
+
+<tr><td>BLOCKIO</td><td>A/D transfers are handled in blocks (by REP-INSW for example). BLOCKIO is not recommended for slow acquisition rates. If the rate of acquisition is very slow (for example less than 200 Hz) BLOCKIO is probably not the best choice for transfer mode. The reason for this is that status for the operation is not available until one packet of data has been collected (typically 512 samples). The implication is that if acquiring 100 samples at 100 Hz using BLOCKIO, the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is by using <a href="../Misc-python/stop_background.htm">stop_background()</a> with DAQIFUNCTION. Normally this option should be used in combination with BACKGROUND so that your program will regain control.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>Conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal. When this option is used, the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>Sampling will not begin until the trigger condition is met; refer to <a href="../Config-python/set_trigger.htm">set_trigger()</a>.</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot;; refer to the rate parameter above.</td></tr>
+
+<tr><td>NOCLEAR</td><td>Disables the clearing of counters when the scan starts.</td></tr>
+
+<tr><td>SINGLEIO</td><td>A/D transfers to memory are initiated by an interrupt. One interrupt per conversion. Rates attainable using SINGLEIO are PC-dependent and generally less than 10 kHz.</td></tr>
+</table>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>actual_rate (int) &ndash; The actual rate set, which may be different from the requested rate because of pacer limitations.</li>
+	<li>actual_pretrig_count (int) &ndash; The actual pretrig count (see pretrig_count parameter)</li>
+	<li>actual_total_count (int)&ndash; The actual total count (see total_count parameter)</li>
+</ul>
+
+</body>
+</html>

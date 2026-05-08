@@ -1,0 +1,65 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>get_tc_values()</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>get_tc_values()</h1>
+
+<p>Converts raw thermocouple data collected using the <a href="../SyncIO-python/daq_in_scan.htm">daq_in_scan()</a> function to data on a temperature scale (Celsius, Fahrenheit, or Kelvin).</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">get_tc_values(board_num, chan_list, chan_type_list, chan_count, memhandle, first_point, count, scale, data_array=None)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>chan_type_list (list of <a href="../../Enumerations/py.ChannelType.htm">ChannelType</a>)</em></p>
+<p class="indent2">List containing channel values. Valid channel values are analog and temperature input channels and digital ports. chan_list must match the channel list used with <a href="../SyncIO-python/daq_in_scan.htm">daq_in_scan()</a>.</p>
+
+<p class="indent1"><em>chan_type_list (list of ChannelType)</em></p>
+<p class="indent2">List containing channel types. Each element of this list defines the type of the corresponding element in the chan_list. chan_type_list must match the channel type settings used with <a href="../SyncIO-python/daq_in_scan.htm">daq_in_scan()</a>.</p>
+
+<p class="indent1"><em>chan_count (int)</em></p>
+<p class="indent2">Number of elements in each of the two lists &ndash; chan_list and chan_type_list.</p>
+
+<p class="indent1"><em>memhandle (int)</em></p>
+<p class="indent2">This must be a memory handle that was returned by <a href="../Win-mem-mgmt-python/win_buf_alloc.htm">win_buf_alloc()</a> when the buffer was allocated. The buffer should contain the data that you want to convert.</p>
+
+<p class="indent1"><em>first_point (int)</em></p>
+<p class="indent2">The index into the raw data memory buffer that holds the first sample of the first channel to be converted. The index into the raw memory is (first_point x chan_count) so that converted data always starts with the first channel specified in the scan. For example, if first_point is 14 and the number of channels is 8, the index of the first converted sample is 112.</p>
+
+<p class="indent1"><em>count (int)</em></p>
+<p class="indent2">The number of samples per channel to convert to engineering units. count should not exceed Windows buffer size / chan_count &ndash; first_point.</p>
+
+<p class="indent1"><em>scale (<a href="../../Enumerations/py.TempScale.htm">TempScale</a>)</em></p>
+<p class="indent2">Specifies the temperature scale that the input will be converted to. Choices are TempScale.CELSIUS, TempScale.FAHRENHEIT and TempScale.KELVIN.</p>
+
+<p class="indent1"><em>data_array (POINTER(c_float), optional)</em></p>
+<p class="indent2">Pointer to the temperature data array. If this parameter is omitted (or None), the array will be allocated by this function. Reusing the array by passing it in as the parameter may be useful as an optimization to prevent excessive allocations, saving memory and CPU time.</p>
+<p class="indent2">This array must be large enough to hold count samples &times;  the number of temperature channels.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>err_code (int) &ndash; The error code, which will either be ErrorCode.OUTOFRANGE or ErrorCode.NOERRORS. ErrorCode.OUTOFRANGE will be returned if any of the converted data is out of range. This typically indicates an open TC connection. All other errors will raise a ULError as usual.</li>	
+	<li>data_array (POINTER(c_float)) &ndash; A pointer to the C array containing the converted temperature data.</li>
+</ul>
+
+</body>
+</html>

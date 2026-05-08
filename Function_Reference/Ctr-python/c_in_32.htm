@@ -1,0 +1,52 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>c_in_32()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>c_in_32()</h1>
+<p>Reads the current count from a counter channel.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Prototype</h2>
+<p class="indent1 code1">c_in_32(board_num, counter_num)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>board_num (int)</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../DevDiscovery-python/create_daq_device.htm">create_daq_device()</a>.</p>
+
+<p class="indent1"><em>counter_num (int)</em></p>
+<p class="indent2">The counter to read the current count from. Valid values are in the range of 0 to 20, depending on the device and the number of counters available on the device; refer to board-specific information.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+	<li>The counter value (int)</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<p>Although <a href="c_in.htm">c_in()</a>, c_in_32(), and <a href="c_in_64.htm">c_in_64()</a> perform the same operation, c_in32() is the preferred method to use in most situations.</p>
+
+<p>The only difference between the three is that c_in() returns a 16-bit count value, c_in_32() returns a 32-bit value, and c_in_64() returns a 64-bit value. Both c_in() and c_in_32() can be used, but c_in_64() is required whenever you need to read count values greater than 32-bits (counts &gt;4,294,967,295) or the upper (more significant) bits will be truncated.</p>
+
+
+</body>
+
+</html>
+

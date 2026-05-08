@@ -1,0 +1,54 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>MemSetDTMode()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>MemSetDTMode()</h1>
+<p>Sets the DT-Connect Mode of a memory board.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ======================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbMemSetDTMode()">MemSetDTMode</a>(ByVal mode As <a href="javascript:void(0)" onclick="dtmodePopup()">MccDaq.DTMode</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo MemSetDTMode(MccDaq.DTMode mode)</p>
+
+<!--  Parameters ====================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><a href="javascript:void(0)" onclick="dtmodePopup()"><em>mode</em></a></p>
+
+<p class="indent2">Must be set to either DTIn or DTOut. Set the mode on the memory board to DTIn to transfer data from an A/D board to the memory board. Set mode = DTOut to transfer data from a memory board to a D/A board.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>This command only controls the direction of data transfer between the memory board and the base board connected to it via a DT-Connect cable.</li>
+	<li class="none">If using the ExtMemory option with AInScan() or other methods, do not use this method, as the Memory Board mode is already set through the ExtMemory option.</li>
+	<li>Use this method only when the base board is not supported by the Universal Library.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+
+<head>
+
+<title>CIO-DAS16 Series and PC104-DAS16 Series</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>CIO-DAS16 Series and PC104-DAS16 Series</h1>
+
+<p>The CIO-DAS16 Series and PC104-DAS16 Series includes the following hardware:</p>
+
+<ul>	
+	<li>CIO-DAS16/330</li>	
+	<li>CIO-DAS16/330i</li>	
+	<li>CIO-DAS16/M1</li>	
+	<li>CIO-DAS16/M1/16</li>	
+	<li>CIO-DAS16</li>	
+	<li>CIO-DAS16/F</li>
+	<li>CIO-DAS16/JR</li>	
+	<li>CIO-DAS16/JR/16</li>
+</ul>
+
+<p>The CIO-DAS16 Series and PC104-DAS16 Series includes the following hardware:</p>
+
+<ul>	
+	<li>PC104-DAS16JR/16</li>	
+	<li>PC104-DAS16JR/12</li>
+</ul>
+
+<p>The CIO-DAS16 Series and PC104-DAS16 Series support the following UL and UL for .NET features.</p>
+
+<!-- Analog input ==========================================================-->
+<h2>Analog Input</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAIn.htm">cbAIn()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAInScan.htm">cbAInScan()</a>, <a href="../../Function_Reference/Streamer_File_Functions/cbFileAInScan.htm">cbFileAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbATrig.htm">cbATrig()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AIn.htm">AIn()</a>,  <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, <a href="../../Function_Reference/Streamer_Functions_for_NET/FileAInScan.htm">FileAInScan()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ATrig.htm">ATrig()</a></p>
+
+<p class="indent1">The DAS16/330, DAS16/330i, DAS16/M1 and DAS16/M1/16 also support the following functions:</p>
+
+<p class="indent2">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbAPretrig.htm">cbAPretrig()</a>, 
+ <a href="../../Function_Reference/Streamer_File_Functions/cbFilePretrig.htm">cbFilePretrig()</a></p>
+
+<p class="indent2">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>, 
+ <a href="../../Function_Reference/Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a></p>
+
+<p class="indent1">The DAS16/330i and DAS16/M1 also support the following functions:</p>
+
+<p class="indent2">UL: <a href="../../Function_Reference/Analog_IO_Functions/cbALoadQueue.htm">cbALoadQueue()</a></p>
+
+<p class="indent2">UL for .NET: <a href="../../Function_Reference/Analog_IO_Functions_for_NET/ALoadQueue.htm">ALoadQueue()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">BACKGROUND, CONTINUOUS, EXTCLOCK, CONVERTDATA, EXTTRIGGER</p>
+
+<p class="indent1">The DAS16/330, DAS16/330i, DAS16/M1 and DAS16/M1/16 also 
+ support the following settings:</p>
+<p class="indent2">DTCONNECT, BLOCKIO, EXTMEMORY</p>
+
+<p class="indent1">The DAS16, DAS16/F, DAS16/JR, DAS16/JR/16 and PC104-DAS16JR series also support the following settings: </p>
+<p class="indent2">SINGLEIO, DMAIO&nbsp;</p>
+
+<p class="indent1">The DAS16/M1/16 also supports the following setting:</p>
+<p class="indent2">BURSTMODE&nbsp;</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">0 to 7 (DAS16/M1 and DAS16/M1/16)</p>
+<p class="indent1">0 to 15 in single-ended mode, or 0 to 7 in differential 
+ mode (all others)</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">DAS16/M1 and DAS16/M1/16:</p>
+<p class="indent2">Up to 1000000</p>
+<p class="indent1">CIO-DAS16JR:</p>
+<p class="indent2">Up to 130000</p>
+<p class="indent1">DAS16/330 and DAS16/330i:</p>
+<p class="indent2">Up to 330000</p>
+<p class="indent1">DAS16/F and DAS16JR/16:</p>
+<p class="indent2">Up to 100000</p>
+<p class="indent1">DAS16: </p>
+<p class="indent2">Up to 50000</p>
+<p class="indent1">PC104-DAS16JR/12:</p>
+<p class="indent2">Up to 160000</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">The CIO-DAS16 and CIO-DAS16/F do not have programmable gain, so the Range argument to analog input functions is ignored.</p>
+<p class="indent1">All other boards in this series support the following ranges:</p>
+
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP5VOLTS (&plusmn;5 volts)</td><td>UNI10VOLTS (0 to 10 volts)</td></tr>
+<tr><td>BIP2PT5VOLTS (&plusmn;2.5 volts)</td><td>UNI5VOLTS (0 to 5 volts)</td></tr>
+<tr><td>BIP1PT25VOLTS (&plusmn;1.25 volts)</td><td>UNI2PT5VOLTS (0 to 2.5 volts)</td></tr>
+<tr><td>&nbsp;</td><td>UNI1PT25VOLTS (0 to 1.25 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">For all programmable gain boards in this series except the DAS16/M1/16, this argument value is also valid:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIP10VOLTS (&plusmn;10 volts)</td></tr>
+</table>
+</div>
+
+<p class="indent1">For all programmable gain boards in this series except the CIO-DAS16/JR/16 and PC104-DAS16JR/16, this argument value is also valid:</p>
+<div class="tblnoborder">
+<table width="70%" style="margin-left:1.7em">
+<tr><td style="width:20em">BIPPT625VOLTS (&plusmn;0.625 volts)</td></tr>
+</table>
+</div>
+<!-- Analog output ==========================================================-->
+<h2>Analog output(CIO-DAS16 and CIO-DAS16/F only)</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Analog_IO_Functions/CBAOut.htm">cbAOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbVOut.htm">cbVOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions/cbAOutScan.htm">cbAOutScan()</a></p>
+
+<p class="indent1">UL for .NET:<a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOut.htm">AOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/VOut.htm">VOut()</a>, <a href="../../Function_Reference/Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a></p>
+
+<p><strong>Options</strong></p>
+<p class="indent1">SIMULTANEOUS</p>
+
+<p><strong>HighChan</strong></p>
+<p class="indent1">1 maximum</p>
+
+<p><strong>Rate</strong></p>
+<p class="indent1">Ignored</p>
+
+<p><strong>Count</strong></p>
+<p class="indent1">2 max</p>
+
+<p><strong>Range</strong></p>
+<p class="indent1">Ignored - not programmable; fixed at UNI5VOLTS (0 to 5 volts)</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 4,095</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p class="indent1">CIO-DAS16 &amp; 16/F, CIO-DAS16/M1 and CIO-DAS16/M1/16 also support:</p>
+
+<p class="indent2">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDConfigPort.htm">cbDConfigPort()</a></p>
+
+<p class="indent2">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DConfigPort.htm">DConfigPort()</a></p>
+<p><strong>PortNum</strong></p>
+<p class="indent1">AUXPORT (not configurable for these boards)</p>
+<p class="indent1">CIO-DAS16, 1CIO-DAS16/F, CIO-DAS16/M1 and CIO-DAS16/M1/16 also support:</p>
+<p class="indent2">FIRSTPORTA, FIRSTPORTB, FIRSTPORTCL, FIRSTPORTCH</p>
+
+<p><strong>DataValue</strong></p>
+<p class="indent1">0 to 15</p>
+<p class="indent1">CIO-DAS16, 1CIO-DAS16/F, CIO-DAS16/M1 and CIO-DAS16/M1/16 also support:</p>
+<p class="indent2">0 to 255 for FIRSTPORTA and FIRSTPORTB</p>
+<p class="indent2">0 to 15 for FIRSTPORTCL &amp; FIRSTPORTCH</p>
+
+<p><strong>BitNum</strong></p>
+<p class="indent2">0 to 3</p>
+<p class="indent1">CIO-DAS16, 1CIO-DAS16/F, CIO-DAS16/M1 and CIO-DAS16/M1/16 also support:</p>
+<p class="indent2">0 to 23 using FIRSTPORTA</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC8254Config.htm">cbC8254Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C8254Config.htm">C8254Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">1 to 3</p>
+
+<p class="indent1">CIO-DAS16/M1/16 also supports counter 4 through counter 6, with counter 4 being the only independent user counter.</p>
+
+<p><strong>Config</strong></p>
+<p class="indent1">HIGHONLASTCOUNT, ONESHOT, RATEGENERATOR, SQUAREWAVE, SOFTWARESTROBE, HARDWARESTROBE</p>
+
+<p><strong>LoadValue</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit  values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+ 
+<!-- Triggering ==========================================================-->
+<h2>Triggering (CIO-DAS16/M1/16 only)</h2>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a></p>
+
+<p><strong>TrigType</strong></p>
+<p class="indent1">TRIGPOSEDGE, TRIGNEGEDGE, GATEHIGH, GATELOW</p>
+
+<p><strong>Threshold</strong></p>
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit  values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+</body>
+
+</html>

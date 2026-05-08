@@ -1,0 +1,138 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbC9513Config()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbC9513Config()</h1>
+
+<p>Sets all of the configurable options of a 9513 counter.</p>
+
+<p>For more information, refer to the AM9513A data sheet (9513A.pdf) in the <em>Documents</em> subdirectory where you installed the UL (C:\Program files\Measurement Computing\DAQ by default).</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbC9513Config(int BoardNum, int CounterNum, int GateControl, int CounterEdge, int CountSource, int SpecialGate, int Reload, int RecycleMode, int BCDMode, int CountDirection, int OutputControl);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbC9513Config(ByVal BoardNum&amp;, ByVal CounterNum&amp;, ByVal GateControl&amp;, ByVal CounterEdge&amp;, ByVal CountSource&amp;, ByVal SpecialGate&amp;, ByVal Reload&amp;, ByVal RecycleMode&amp;, ByVal BCDMode&amp;, ByVal CountDirection&amp;, ByVal OutputControl&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em></p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must have a 9513 counter.</p>
+
+<p class="indent1"><em>CounterNum</em></p>
+<p class="indent2">Counter number (1 - n) where n is the number of counters on the board. For example, a CIO-CTR5 has 5, a CIO-CTR10 has 10, etc. See board-specific information in the <em>UL User's Guide</em>.</p>
+
+<p class="indent1"><em>GateControl</em></p>
+<p class="indent2">Sets the gating response for level, edge, etc. Set it to one of the constants in the &quot;<a href="#GateControl">GateControl argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>CounterEdge</em></p>
+<p class="indent2">Which edge to count. Referred to as &quot;Source Edge&quot; in 9513 data book. Can be set to POSITIVEEDGE (count on rising edge) or NEGATIVEEDGE (count on falling edge).</p>
+
+<p class="indent1"><em>CountSource</em></p>
+<p class="indent2">Each counter may be set to count from one of 16 internal or external sources. Set it to one of the constants in the &quot;<a href="#CountSource">CountSource  argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>SpecialGate</em></p>
+<p class="indent2">Special gate may be enabled or disabled (CBENABLED or CBDISABLED in Visual Basic).</p>
+
+<p class="indent1"><em>Reload</em></p>
+<p class="indent2">Reload the counter from the load register (Reload = LOADREG) or alternately load from the load register, then the hold register (Reload = LOADANDHOLDREG).</p>
+
+<p class="indent1"><em>RecycleMode</em></p>
+<p class="indent2">Execute once (RecycleMode = ONETIME) or reload and recycle 
+ (RecycleMode = RECYCLE).</p>
+
+<p class="indent1"><em>BCDMode</em> </p>
+<p class="indent2">Counter may operate in binary coded decimal count (ENABLED) 
+ or binary count (DISABLED) (CBENABLED or CBDISABLED in Visual Basic).</p>
+
+<p class="indent1"><em>CountDirection</em></p>
+<p class="indent2">AM9513 may count up (COUNTUP) or down (COUNTDOWN).</p>
+
+<p class="indent1"><em>OutputControl</em></p>
+<p class="indent2">The type of output desired. Set it to one of the constants 
+ in the &quot;<a href="#OutputControl">OutputControl argument values</a>&quot; 
+ section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>
+</ul>
+
+<!-- argument values ==================================================-->
+<h3><a name="GateControl">GateControl argument values</a></h3>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="60%" style="margin-left:2.5em" summary="GateControl argument values">
+<tr><td width="30%">NOGATE</td><td>No gating</td></tr>
+<tr><td>AHLTCPREVCTR</td><td>Active high TCN -1</td></tr>
+<tr><td>AHLNEXTGATE</td><td>Active High Level GATE N + 1</td></tr>
+<tr><td>AHLPREVGATE</td><td>Active High Level GATE N - 1</td></tr>
+<tr><td>AHLGATE</td><td>Active High Level GATE N</td></tr>
+<tr><td>ALLGATE</td><td>Active Low Level GATE N</td></tr>
+<tr><td>AHEGATE</td><td>Active High Edge GATE N</td></tr>
+<tr><td>ALEGATE</td><td>Active Low Edge GATE N</td></tr>
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="CountSource">CountSource argument values</a></h3>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="60%" style="margin-left:2.5em" summary="CountSource argument values">
+<tr><td width="30%">TCPREVCTR</td><td>TCN - 1 (Terminal count of previous counter)</td></tr>
+<tr><td>CTRINPUT1</td><td>SRC 1 (Counter Input 1)</td></tr>
+<tr><td>CTRINPUT2</td><td>SRC 2 (Counter Input 2)</td></tr>
+<tr><td>CTRINPUT3</td><td>SRC 3 (Counter Input 3)</td></tr>
+<tr><td>CTRINPUT4</td><td>SRC 4 (Counter Input 4)</td></tr>
+<tr><td>CTRINPUT5</td><td>SRC 5 (Counter Input 5)</td></tr>
+<tr><td>GATE1</td><td>GATE 1</td></tr>
+<tr><td>GATE2</td><td>GATE 2</td></tr>
+<tr><td>GATE3</td><td>GATE 3</td></tr>
+<tr><td>GATE4</td><td>GATE 4</td></tr>
+<tr><td>GATE5</td><td>GATE 5</td></tr>
+<tr><td>FREQ1</td><td>F1</td></tr>
+<tr><td>FREQ2</td><td>F2</td></tr>
+<tr><td>FREQ3</td><td>F3</td></tr>
+<tr><td>FREQ4</td><td>F4</td></tr>
+<tr><td>FREQ5</td><td>F5</td></tr>
+<tr><td>ALWAYSLOW</td><td>Inactive, Output Low</td></tr>
+</table>
+
+<!-- argument values ==================================================-->
+<h3><a name="OutputControl">OutputControl argument values</a></h3>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="60%" style="margin-left:2.5em" summary="OutputControl argument values">
+<tr><td width="30%">HIGHPULSEONTC</td><td>High pulse on Terminal Count</td></tr>
+<tr><td>TOGGLEONTC</td><td>TC Toggled</td></tr>
+<tr><td>DISCONNECTED</td><td>Inactive, Output High Impedance</td></tr>
+<tr><td>LOWPULSEONTC</td><td>Active Low Terminal Count Pulse</td></tr>
+<tr><td>3, 6, 7</td><td>(numeric values) Illegal</td></tr>
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li>The information provided here and in <a href="cbC9513Config.htm">cbC9513Config()</a> will help you understand how Universal Library syntax corresponds to the 9513 data sheet (9513A.pdf), but is not a substitute for the data sheet. You cannot program and use a 9513 without this data sheet.</li>	
+</ul>
+
+</body>
+</html>

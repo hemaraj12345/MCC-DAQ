@@ -1,0 +1,48 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>BoardConfig.GetAdTimingMode()</title>
+
+<!--(Meta) insert after title ======================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>BoardConfig.GetAdTimingMode() method</h1>
+<p>Returns the ADC timing mode.</p>
+
+<p>Member of the <a href="../../CLASSES/cBoardConfig_Class.htm">cBoardConfig</a> class. Accessible from the <a href="BoardConfig_property.htm">MccBoard.BoardConfig</a> property.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function GetAdTimingMode(ByRef configVal As Integer) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> GetAdTimingMode(out int configVal)</p>
+
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>configVal</em></p>
+<p class="indent2">Returns the ADC timing mode &ndash; 1 (High Speed), 8 (60 Hz rejection), 9 (50 Hz rejection), or 15 (High resolution).</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+</body>
+</html>

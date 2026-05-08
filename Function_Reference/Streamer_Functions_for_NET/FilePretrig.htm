@@ -1,0 +1,96 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>FilePretrig()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>FilePretrig()</h1>
+
+<p>Scan a range of channels continuously while waiting for a trigger.</p>
+<p>Once the trigger occurs, FilePretrig() returns the specified number of samples, including the specified number of pre-trigger samples to a disk file. This method waits for a trigger signal to occur on the Trigger Input. Once the trigger occurs, it returns the specified number (TotalCount) of A/D samples, including the specified number of pre-trigger points. It collects the data at the specified sampling rate (rate) from the specified range (lowChan-highChan) of A/D channels from the specified board. If the A/D board has programmable gain then it sets the gain to the specified range. The collected data is returned to a file. See board specific info to determine if this method is supported by your board.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbFilePretrig()">FilePretrig</a>(ByVal lowChan As Integer, ByVal highChan As Integer, ByRef pretrigCount As Integer, ByRef totalCount As Integer, ByRef rate As Integer, ByVal range As <a href="javascript:void(0)" onclick="rangePopup()">MccDaq.Range</a>, ByVal fileName As String, ByVal options As <a href="javascript:void(0)" onclick="scanoptionsPopup()">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public MccDaq.ErrorInfo FilePretrig(int lowChan, int highChan, ref int pretrigCount, ref int totalCount, ref int rate, MccDaq.Range range, string fileName, >MccDaq.ScanOptions options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>lowChan</em></p>
+<p class="indent2">First A/D channel of the scan.</p>
+
+<p class="indent1"><em>highChan</em></p>
+<p class="indent2">Last A/D channel of the scan.</p>
+<p class="indent2">The maximum allowable channel depends on which type of A/D board is being used. For boards that have both single ended and differential inputs the maximum allowable channel number also depends on how the board is configured Refer to board&ndash;specific information for the maximum number of channels allowed in differential and single ended modes.</p>
+
+<p class="indent1"><em>pretrigCount</em></p>
+<p class="indent2">Specifies the number of samples before the trigger that will be returned. PretrigCount must be less than 16000, and PretrigCount must also be less than TotalCount &ndash; 512.</p>
+<p class="indent2">If the trigger occurs too early, then fewer than the requested number of pre-trigger samples will be collected. In that case a <a href="../../Misc/Error_Codes.htm#TOOFEW">TooFew</a> error will occur. The PretrigCount will be set to indicate how many samples were collected and the post trigger samples will still be collected.</p>
+
+<p class="indent1"><em>totalCount</em></p>
+<p class="indent2">Sets the total number of samples to be collected and stored in the file. totalCount must be greater than or equal to pretrigCount + 512.</p>
+<p class="indent2">If the trigger occurs too early, fewer than the requested number of samples will be collected and a <a href="../../Misc/Error_Codes.htm#TOOFEW">TooFew</a>  error will occur. The totalCount will be set to indicate how many samples were actually collected.</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">Sample rate in samples per second (Hz) per channel. The maximum sampling rate depends on the A/D board that is being used. This is the rate at which scans are triggered.</p>
+<p class="indent2">If you are sampling 4 channels, 0 &ndash; 3, then specifying a rate of 10,000 scans per second (10 kHz) will result in the A/D converter rate of 40 kHz: 4 channels at 10,000 samples per channel per second. This is different from some software, where you specify the total A/D chip rate. In those systems, the per channel rate is equal to the A/D rate divided by the number of channels in a scan. This parameter also returns the value of the actual set. This may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">If the selected A/D board does not have a programmable range feature, this parameter is ignored. Otherwise, set the Range parameter to any range that is supported by the selected A/D board. Refer to board&ndash;specific information for a list of the <a href="javascript:void(0)" onclick="rangePopup()">supported A/D ranges</a> of each device.</p>
+
+<p class="indent1"><em>fileName</em></p>
+<p class="indent2">The name of the file in which to store the data. If the file doesn't exist, it will be created.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Set it to one of the constants in the <a href="#options">options parameter values</a> section below.</p>
+
+<p class="page-break-before"></p>
+
+<!-- Returns =================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>preTrigCount &ndash; actual number of pre-trigger samples collected</li>	
+	<li>totalCount &ndash; actual number of samples collected</li>	
+	<li>rate &ndash; the actual sampling rate</li>
+</ul>
+
+<!-- options parameter values ==========================================================-->
+<h3><a name="options" href="javascript:void(0)" onclick="scanoptionsPopup()">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (for example, variable = MccDaq.ScanOptions.ExtClock or variable = MccDaq.ScanOptions.DtConnect).</p>
+
+<table class="bordered" width="90%" align="center" summary="options parameter values">
+<tr><td width="20%">ExtClock</td><td>If this option is used then conversions will be controlled by the signal on the trigger input line rather than by the internal pacer  clock. Each conversion will be triggered on the appropriate edge of the trigger input signal (see board specific info). When this option is used the Rate parameter is ignored. The sampling rate is dependent on the trigger signal.</td></tr>
+
+<tr><td>DtConnect</td><td>Samples are sent to the DT-Connect port if the board is  equipped with one.</td></tr>
+
+</table>
+
+<!-- Notes ==========================================================-->
+<h2>Notes</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm#OVERRUN">OverRun error</a> - (Error code 29) This error indicates that the data was not written to the file as fast as the data was sampled. Consequently some data was lost. The value in TotalCount will be the number of points that were successfully collected. </li>
+</ul>
+
+</body>
+</html>

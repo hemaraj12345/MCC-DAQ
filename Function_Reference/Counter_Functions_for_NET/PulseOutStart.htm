@@ -1,0 +1,89 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>PulseOutStart()</title>	
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!-- Body ==========================================================-->
+<body>
+
+<h1>PulseOutStart() </h1>
+
+<p>Starts a timer to generate digital pulses at a specified frequency and duty cycle. Use <a href="PulseOutStop.htm">PulseOutStop()</a> to stop the output. Use this method with counter boards that have a timer-type counter.</p>
+
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p>Public Function </p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbPulseOutStart()">PulseOutStart</a>(ByVal timerNum As Integer, ByRef frequency As Double, ByRef dutyCycle As Double, ByVal pulseCount As Integer, ByRef initialDelay As Double, ByVal idleState As <a href="javascript:void(0)" onclick="idlestatePopup()">MccDaq.IdleState</a>, ByVal options As <a href="javascript:void(0)" onclick="pulseoutoptionsPopup()">MccDaq.PulseOutOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a>
+<br><br>
+Public Function PulseOutStart(ByVal timerNum As Integer, ByRef frequency As Double, ByRef dutyCycle As Double, ByVal pulseCount As UInteger, ByRef initialDelay As Double, ByVal idleState As MccDaq.IdleState, ByVal options As MccDaq.PulseOutOptions) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> PulseOutStart(int timerNum, ref double frequency, ref double dutyCycle, uint pulseCount, ref double initialDelay, <a href="javascript:void(0)" onclick="idlestatePopup()">MccDaq.IdleState</a> idleState, <a href="javascript:void(0)" onclick="pulseoutoptionsPopup()"> MccDaq.PulseOutOptions</a> options)
+<br><br>
+public MccDaq.ErrorInfo PulseOutStart(int timerNum, ref double frequency, ref double dutyCycle, int pulseCount, ref double initialDelay, MccDaq.IdleState idleState, MccDaq.PulseOutOptions options)
+</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+ 
+<p class="Indent1"><em>timerNum</em></p>
+<p class="Indent2">The timer to start output pulses. Valid values are zero (0) up to the number of timers on the board &ndash; 1.</p>
+
+<p class="Indent1"><em>frequency</em></p>
+<p class="Indent2">The desired square wave frequency in Hz. The timer clock will be divided down by integer values to calculate the frequency. The actual frequency output will be returned. Valid values are dependent on the timer clock and timer resolution.</p>
+
+<p class="Indent1"><em>dutyCycle</em></p>
+<p class="Indent2">The width of the pulse divided by the pulse period. This ratio is used with the frequency value to determine the pulse width and the interval between pulses.</p>
+
+<p class="Indent1"><em>pulseCount</em></p>
+<p class="Indent2">The number of pulses to generate. Setting the pulse count to zero will result in pulses being generated until the <a href="PulseOutStop.htm">PulseOutStop()</a> method is called.</p>
+
+<p class="Indent1"><em>initialDelay</em></p>
+<p class="Indent2">The amount of time in seconds to delay before starting the timer output after enabling the output.</p>
+
+<p class="Indent1"><em>idleState</em></p>
+<p class="Indent2">The resting state of the output. Set it to one of the constants in the &quot;<a href="#idleState">idleState parameter values</a>&quot; section below.</p>
+
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Refer to the constants in the &quot;<a href="#options">options parameter values</a>&quot; section below.</p>
+
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+	</ul>
+	
+<!-- idleState parameter values ==========================================================-->
+<h3><a name="idleState">idleState parameter values</a></h3>
+<p>All of the idleState settings are MccDaq.IdleState enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the IdleState enumeration, for example "variable = MccDaq.IdleState.IdleHigh".</p> 
+ 
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">High</td><td>Sets the output resting state high.</td></tr>
+<tr><td>Low</td><td>Sets the output resting state low.</td></tr>
+</table> 
+
+<!--  options parameter values ===========================================-->
+<h3><a name="options">options parameter values</a></h3>
+
+<p>All of the options settings are MccDaq.PulseOutOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the PulseOutOptions enumeration, for example "variable = MccDaq.PulseOutOptions.ExtTrigger".</p>
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+<tr><td width="20%">ExtTrigger</td><td>If this option is specified, output pulses are not generated until the trigger condition is met. You can set the trigger condition to rising edge, falling edge, or the level of the digital trigger input (TTL) with the <a href="../Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> method. Refer to board-specific information.</td></tr>
+</table> 
+ 
+</body>
+
+</html>

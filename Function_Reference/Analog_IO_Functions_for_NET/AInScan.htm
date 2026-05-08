@@ -1,0 +1,162 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>AInScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>AInScan()</h1>
+
+<p>Scans a range of A/D channels and stores the samples in an array. AInScan() reads the specified number of A/D samples at the specified sampling rate from the specified range of A/D channels from the specified board. If the A/D board has programmable gain, then it sets the gain to the specified range. The collected data is returned to the data array.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbAInScan()">AInScan</a>(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal range As <a href="../../Enumerations/MccDaq.Range.htm">MccDaq.Range</a>, ByVal memHandle As IntPtr, ByVal options As <a href="../../Enumerations/MccDaq.ScanOptions.htm">MccDaq.ScanOptions</a>) As <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm#Enumerations">MccDaq.ErrorInfo</a> AInScan(int lowChan, int highChan, int numPoints,ref int rate, <a href="../../Enumerations/MccDaq.Range.htm">MccDaq.Range</a> range, IntPtr memHandle, <a href="../../Enumerations/MccDaq.ScanOptions.htm">MccDaq.ScanOptions</a> options)</p>
+
+<!-- Deprecated methods ==========================================================-->
+<h5>Deprecated methods</h5>
+<p>The following methods are deprecated, and should only be used for legacy applications. The methods above are preferred, and must be used for 64-bit application development.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Public Function AInScan(ByVal lowChan As Integer, ByVal highChan As Integer, ByVal numPoints As Integer, ByRef rate As Integer, ByVal range As MccDaq.Range, ByVal memHandle As Integer, ByVal options As MccDaq.ScanOptions) As MccDaq.ErrorInfo</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo AInScan(int lowChan, int highChan, int numPoints, ref int rate, MccDaq.Range range, int memHandle, MccDaq.ScanOptions options)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>lowChan</em></p>
+<p class="indent2">First A/D channel of the scan. When <a href="ALoadQueue.htm">ALoadQueue()</a> is used, the channel count is determined by the total number of entries in the channel gain queue. lowChan is ignored.</p>
+
+<p class="indent1"><em>highChan</em></p>
+<p class="indent2">Last A/D channel of the scan. When <a href="ALoadQueue.htm">ALoadQueue()</a> is used, the channel count is determined by the total number of entries in the channel gain queue. highChan is ignored.</p>
+
+<p class="indent2">low / high Channel # - The maximum allowable channel depends on which type of A/D board is being used. For boards that have both single ended and differential inputs the maximum allowable channel number also depends on how the board is configured. For example, a USB-1208FS has four channels for differential, eight for single-ended.</p>
+
+<p class="indent1"><em>numPoints</em></p>
+<p class="indent2">Number of A/D samples to collect. Specifies the total number of A/D samples to collect. If more than one channel is being sampled, then the number of samples collected per channel is equal to count &divide; (highChan &ndash; lowChan + 1).</p>
+
+<p class="indent1"><em>rate</em></p>
+<p class="indent2">The rate at which samples are acquired, in samples per second per channel.</p>
+<p class="indent2">For example, sampling four channels, 0-3, at a rate of 10,000 scans per second (10 kilohertz (kHz)) results in an A/D converter rate of 40 kHz: four channels at 10,000 samples per channel per second. With other software, you specify the total A/D chip rate. In those systems, the per channel rate is equal to the A/D rate divided by the number of channels in a scan.</p>
+
+<p class="indent2">The channel count is determined by the lowChan and highChan parameters. Channel Count = (highChan - lowChan + 1).</p>
+<p class="indent2">When <a href="ALoadQueue.htm">ALoadQueue()</a> is used, the channel count is determined by the total number of entries in the channel gain queue. lowChan and highChan are ignored.</p>
+<p class="indent2">rate also returns the value of the actual rate set, which may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>range</em></p>
+<p class="indent2">A/D range code. If the selected A/D board does not have a programmable range feature, this parameter is ignored. Otherwise, set the range parameter to any range that is supported by the selected A/D board. Refer to board-specific information for a list of the 
+<a href="../../Enumerations/MccDaq.Range.htm">supported A/D ranges</a> of each board.</p>
+
+<p class="indent1"><em>memHandle</em></p>
+<p class="indent2">Handle for the Windows buffer to store data. This buffer must have been previously allocated. For 16-bit data, create the buffer with <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAllocEx.htm">WinBufAllocEx()</a>. For data that is &gt;16-bit and &#8804;32-bit, use <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc32Ex.htm">WinBufAlloc32Ex()</a>. For data that is &gt;32-bit and &#8804;64-bit, use <a href="../Windows_Memory_Management_Functions_for_NET/WinBufAlloc64Ex.htm">WinBufAlloc64Ex()</a>. When using scaled data, use  <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a>.</p>
+ 
+<p class="indent1"><em>options</em></p>
+<p class="indent2">Bit fields that control various options. Refer to the constants in the &quot;<a href="#options">options parameter values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>	
+	<li>rate - actual sampling rate used.</li>	
+	<li>memHandle - collected A/D data returned via the Windows buffer.</li>
+</ul>
+
+<!--  options parameter values ===========================================-->
+<h3><a name="options" href="../../Enumerations/MccDaq.ScanOptions.htm">options</a> parameter values</h3>
+
+<p>All of the options settings are MccDaq.ScanOptions enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the ScanOptions enumeration (variable = MccDaq.ScanOptions.SingleIo, variable = MccDaq.ScanOptions.DmaIo, etc.).</p>
+
+
+<table class="bordered" width="90%" align="center" summary="Options argument values">
+<tr><td width="20%">Data transfer modes</td><td>The following four mode determine how data is transferred from the board to PC memory. If none of these options are specified (recommended), the optimum sampling mode is automatically chosen based on board type and sampling speed. Use the default method unless you have a reason to select a specific transfer mode.
+
+<br>
+<ul class="table"><li>SingleIo</li>	<li class="none">A/D data is transferred to memory one sample at a time. Rates attainable using SingleIo are PC-dependent and generally less than 4 kHz.</li></ul>
+
+<ul class="table"><li>DmaIo</li><li class="none">A/D transfers are initiated by a DMA request.</li></ul>
+
+<ul class="table"><li>BlockIo</li><li class="none">A/D transfers are handled in blocks (by REP-INSW for example).</li>	<li class="none"><strong>BlockIo is not recommended for slow acquisition rates.</strong><br> If the rate of acquisition is very slow, (for example less than 200 Hz), BlockIo is probably not the best choice for transfer mode. The reason for this is that status for the operation is not available until one packet of data has been collected (typically 512 samples). The implication is that if acquiring 100 samples at 100 Hz  using BlockIo, the operation will not complete until 5.12 seconds has elapsed.</li></ul>
+
+	<ul class="table"><li>BurstIo</li><li class="none">Allows higher sampling rates for sample counts up to full FIFO. Data is collected into the local FIFO, and transfers to the PC after the scan is complete. For Background scans, the count and index returned by <a href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> remain 0, and the status equals <em>Running</em> until the scan finishes. When the scan is complete and the data is retrieved, the count and index are updated and the status equals <em>Idle</em>.</li>
+		<li class="none">BurstIo is the default mode for non-Continuous fast scans (aggregate sample rates above 1000 Hz) with sample counts up to full-FIFO. To avoid the BurstIo default, specify BlockIo. BurstIo is not a valid option for most boards; it is used mainly for USB products.</li>
+	
+</ul></td></tr>
+
+<tr><td>Background</td><td>If the Background option is not used, the <a href="AInScan.htm">AInScan()</a> method will not return control to your program until all of the requested data has been collected and returned to the buffer. When the Background option is used, control will return immediately to the next line in your program and the data collection from the A/D into the buffer will continue in the background. Use <a href="../Miscellaneous_Functions_for_NET/GetStatus.htm">GetStatus()</a> with AiFunction to check on the status of the background operation. Alternatively, some boards support <a href="../Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a> for event notification of changes in status of Background scans. Use <a href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a> with AiFunction to stop the background process before it has completed. StopBackground() should be executed after normal termination of all background methods in order to clear variables and flags.</td></tr>
+
+<tr><td>BurstMode</td><td>Enables burst mode sampling. Scans from lowChan to highChan are clocked at the maximum A/D rate between samples in order to minimize channel to channel skew. Scans are initiated at the rate specified by the <em>rate</em> parameter.
+<br><br>BurstMode is not recommended for use with the SingleIo option. If this combination is used, the count value should be set as low as possible, preferably to the number of channels in the scan. Otherwise, overruns may occur.
+</td></tr>
+
+<tr><td>ConvertData</td><td>This option is used to align data, either within each byte (in the case of some 12-bit devices) or within the buffer (see the <a href="APreTrig.htm">APreTrig()</a> method). Only the former case applies for AInScan. The data stored on some 12-bit devices is offset in the devices data register. For these devices, the ConvertData option converts the data to 12-bit A/D values by shifting the data to the first 12 bits within the byte. For devices that store the data without an offset and for all 16-bit devices, this option is ignored.
+<br><br>Use of ConvertData is recommended unless one of the following two conditions exist: 1) On some devices, ConvertData may not be specified if you are using the Background option and DMA transfers. In this case, if data conversion is required, use <a href="AConvertData.htm">AConvertData()</a> to re-align the data. 2) Some 12-bit boards store the data as a 12-bit A/D value and a 4-bit channel number. Using ConvertData will strip out the channel number from the data. If you prefer to store the channel number as well as the data, call AConvertData() to retrieve the data and the channel number from the buffer after the data acquisition to the buffer is complete.</td></tr>
+
+<tr><td>Continuous</td><td>This option puts the method in an endless loop. Once it collects the required number of samples, it resets to the start of the buffer and begins again. The only way to stop this operation is with <a  href="../Miscellaneous_Functions_for_NET/StopBackground.htm">StopBackground()</a>. Normally this option should be used in combination with Background so that your program will regain control.
+<br><br><strong>numPoints parameter settings in Continuous mode:</strong> For some DAQ hardware, numPoints must be an integer multiple of the packet size. Packet size is the amount of data that a DAQ device transmits back to the PC's memory buffer during each data transfer. Packet size can differ among DAQ hardware, and can even differ on the same DAQ product depending on the transfer method.
+<br><br>In some cases, the minimum value for the numPoints parameter may change when the Continuous option is used. This can occur for several reasons; the most common is that in order to trigger an interrupt on boards with FIFOs, the circular buffer must occupy at least half the FIFO. Typical half-FIFO sizes are 256, 512 and 1,024.
+<br><br>Another reason for a minimum numPoints value is that the buffer in memory must be periodically transferred to the user buffer. If the buffer is too small, data is overwritten during the transfer resulting in garbled data.
+<br><br>Refer to board-specific information in the <em>Universal Library User's Guide</em> for packet size information for your particular DAQ hardware.</td></tr>
+
+<tr><td>DTConnect</td><td>All A/D values will be sent to the A/D board's DT-Connect port. This option is incorporated into the ExtMemory option. Use DTConnect only if the external board is not supported by the Universal Library.</td></tr>
+
+<tr><td>ExtClock</td><td>If this option is used then conversions will be controlled by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal (refer to the board-specific information contained in the <em>Universal Library User's Guide</em>). In most cases, when this option is used the rate parameter is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to a transfer mode that will allow the maximum conversion rate to be attained unless otherwise specified.
+<br><br>In some cases, such as with the PCI-DAS4020/12, an approximation of the rate is used to determine the size of the packets to transfer from the board. Set the rate parameter to an approximate maximum value.
+<br><br><strong>SingleIo is recommended for slow external clock rates</strong>: If the rate of the external clock is very slow (for example less than 200 Hz) and the board you are using supports BlockIo, you may want to include the SingleIo option. This is because the status for the operation is not available until one packet of data has been collected (typically 512 samples). The implication is that, if acquiring 100 samples at 100 Hz using BlockIo (the default for boards that support it if ExtClock is used), the operation will not complete until 5.12 seconds has elapsed.</td></tr>
+
+<tr><td>ExtMemory</td><td>Causes the command to send the data to a connected memory board via the DT-Connect interface rather than returning the data to the buffer. Data for each call to this method will be appended unless <a href="../Memory_Board_Functions_for_NET/MemReset.htm">MemReset()</a> is called. The data should be unloaded with the <a href="../Memory_Board_Functions_for_NET/MemRead.htm">MemRead()</a>  method before collecting new data. When ExtMemory option is used, the reference to the buffer (memHandle) may be set to null or 0. Continuous option cannot be used with ExtMemory. Do not use ExtMemory and DtConnect together. The transfer modes DmaIo, SingleIo and BlockIo have no meaning when used with this option.</td></tr>
+
+<tr><td>ExtTrigger</td><td>If this option is specified, the sampling will not begin until the trigger condition is met. On many boards, this trigger condition is programmable (refer to <a href="../Configuration_Functions_for_NET/SetTrigger.htm">SetTrigger()</a> and to board-specific info for details). On other boards, only 'polled gate' triggering is supported. Assuming active high operation, data acquisition will commence immediately if the trigger input is high. If the trigger input is low, acquisition will be held off until it goes high, and then continue until numPoints samples are taken, regardless of the state of the trigger input.
+<br><br>This option is most useful if the signal is a pulse with a very low duty cycle (trigger signal in TTL low state most of the time) so that triggering will be held off until the occurrence of the pulse.</td></tr>
+
+<tr><td>HighResRate</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>rate</em> parameter above).</td></tr>
+
+<tr><td>NoCalibrateData</td><td>Turns off real-time software calibration for boards which are software calibrated, by applying calibration factors to the data on a sample by sample basis as it is acquired. Examples are the PCM-DAS16/330 and PCM-DAS16x/12.
+<br><br>Turning off software calibration saves CPU time during a high speed acquisition run. This may be required if your processor is less than a 150&nbsp;MHz Pentium and you desire an acquisition speed in excess of 200&nbsp;kHz. These numbers may not apply to your system. Only trial will tell for sure. DO NOT use this option if you do not have to. If this option is used, the data must be calibrated after the acquisition run with the ACalibrateData() method.</td></tr>
+
+<tr><td>NoToDints</td><td>Disables the system's time-of-day interrupts for the duration of the scan. These interrupts are used to update the systems real time clock and are also used by various other programs.
+<br><br>These interrupts can limit the maximum sampling speed of some boards - particularly the PCM-DAS08. If the interrupts are turned off using this option, the real-time clock will fall behind by the length of time that the scan takes.</td></tr>
+
+<tr><td>RetrigMode</td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to acquire the next the batch 
+ of data. You can specify the number of samples in the scan for each trigger event (described below). The RetrigMode option can be used with the Continuous option to continue arming the trigger until StopBackground() is called.
+<br><br>You can specify the number of samples to acquire with each trigger event. This is the trigger count (retrigCount). Use <a href="../Configuration_Functions_for_NET/SetAdRetrigCount.htm">SetAdRetrigCount()</a> to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the AInScan() numPoints parameter, the trigger count is set to the value of numPoints.
+<br><br>Specify the Continuous option with the trigger count set to zero to fill the buffer with numPoints samples, re-arm the trigger, and refill the buffer upon the next trigger.</td></tr>
+
+<tr><td><a name="scaledata">ScaleData</a></td><td>Converts raw scan data  &mdash; to voltage, temperature, and so on, depending upon the selected channel sensor category &mdash; during the analog input scan, and puts the scaled data directly into the user buffer. The user buffer should have been allocated with <a href="../Windows_Memory_Management_Functions_for_NET/ScaledWinBufAllocEx.htm">ScaledWinBufAllocEx()</a>.
+<br>
+Results using ScaleData may be slightly different from results using <a href="../Miscellaneous_Functions_for_NET/ToEngUnits.htm">ToEngUnits()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use ToEngUnits().</td></tr>
+
+
+</table>
+
+<!-- Caution ==========================================================-->
+<h3>Caution!</h3>
+<p>You will generate an error if you specify a total A/D rate beyond the capability of the board. For example, if you specify LowChan = 0, HighChan = 7 (8 channels total), and Rate = 20,000, and you are using a CIO-DAS16/JR, you will get an error &ndash; you have specified a total rate of 8*20,000 = 160,000, but the CIO-DAS16/JR is capable of converting only 120,000 samples per second. <br>The maximum sampling rate depends on the A/D board that is being used. It is also dependent on the sampling mode options.</p>
+
+<h3>Important!</h3>
+<p>In order to understand the functions, you must read the board-specific information contained in the in the <em>Universal Library User's Guide</em>. Examine and run the example programs before attempting 
+ your own program. Following this advice will save you hours of frustration, 
+ and possibly time wasted holding for technical support.</p>
+
+<p>This note, which appears elsewhere, is especially applicable to this function. Refer to the board-specific information for your hardware in the <em>Universal Library User's Guide</em>. We suggest  that you make a copy of that page for reference as you read this manual and examine the example programs.</p>
+
+</body>
+
+</html>

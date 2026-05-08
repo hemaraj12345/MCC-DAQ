@@ -1,0 +1,90 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>MccBoard class</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="/enumpopup.js"></script>
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>MccBoard class</h1>
+
+<p>The MccBoard class provides access to all of the methods for data acquisition and properties providing board information and configuration for a particular board.</p>
+
+<p>The MccBoard class is a member of the MccDaq namespace. Refer to the <a href="../Users_Guide/Overview/UL_Interface.htm#MccDaqNamespace">Universal Library Language Interface</a> for an explanation of the MccDaq namespace.</p>
+
+<!-- Class Constructors ===========================================-->
+<h2>Class constructors</h2>
+<p>The MccBoard class provides two constructors; one which accepts a board number parameter and one with no arguments.</p>
+
+<p>The following code examples demonstrate how to create a new instance of the MccBoard class using the latter version with a default board number of 0.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Private DaqBoard As MccDaq.MccBoard</p>
+<p class="code">DaqBoard = New MccDaq.MccBoard(0)</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">private MccDaq.MccBoard DaqBoard;</p>
+
+<p class="code">DaqBoard = new MccDaq.MccBoard(0);</p>
+<p>The following code examples create a new instance of the MccBoard class with the board number passed to it.</p>
+
+<p class="indent1">VB .NET</p>
+<p class="code">Private DaqBoard As MccDaq.MccBoard</p>
+<p class="code">DaqBoard = New MccDaq.MccBoard(BoardNumber)</p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">private MccDaq.MccBoard DaqBoard;</p>
+
+<p class="code">DaqBoard = new MccDaq.MccBoard(BoardNumber);</p>
+
+<!-- Class Properties =======================================================================-->
+<h3>Class properties</h3>
+
+<p>The MccBoard class also contains six properties to examine or change the board configuration:</p>
+<table class="bordered" width="80%" align="center" summary="MccBoard class properties">
+<tr><td width="20%"><strong>Properties</strong></td><td><strong>Description</strong></td></tr>
+
+<tr><td><a href="../Function_Reference/Miscellaneous_Functions_for_NET/BoardName_property.htm">BoardName</a> </td><td>Name of the board associated with an instance of the MccBoard class.</td></tr>
+
+<tr><td><a href="../Function_Reference/Configuration_Functions_for_NET/BoardNum_property.htm">BoardNum</a></td><td>Number of the board associated with an instance of the MccBoard class.</td></tr>
+
+<tr><td><a href="../Function_Reference/Configuration_Functions_for_NET/BoardConfig_property.htm">BoardConfig </a></td><td>Gets a reference to a cBoardConfig class object. Use this class reference to get or set various board settings.</td></tr>
+
+<tr><td><a href="../Function_Reference/Configuration_Functions_for_NET/CtrConfig_property.htm">CtrConfig</a> </td><td>Gets a reference to a cCtrConfig class object. Use this class reference to get or set various counter settings.</td></tr>
+
+<tr><td><a href="cDIOConfig_Class.htm">DIOConfig</a></td><td>Gets a reference to a cDioConfig class object. Use this class reference to get or set various digital I/O settings.</td></tr>
+
+<tr><td><a href="cExpansionConfig_Class.htm">ExpansionConfig</a></td><td>Gets a reference to a cExpansionConfig class object. Use this class reference to get or set various expansion board settings.</td></tr>
+</table>
+
+<p>Configuration information is stored in the cb.cfg file.</p>
+
+<!-- Class Methods ==========================================================-->
+<h3>Class methods</h3>
+
+<p>The MccBoard class methods are equivalents of the function calls used in the standard Universal Library. The MccBoard class methods have virtually the same parameters set as their UL counterparts.</p>
+
+<p>The following code examples demonstrate how to call the AIn() method of the MccBoard object MccDaq:</p>
+
+<div class="tblnoborder">
+<table width="90%" align="center" summary="demo use of MccDaq AIn method">
+<tr><td width="10%">VB .NET</td><td><p class="code" style="margin-top:0">ULStat = DaqBoard.AIn(Chan, Range, DataValue)</p></td></tr>
+<tr><td>C# .NET</td><td><p class="code" style="margin-top:0">ULStat = DaqBoard.AIn(Chan, Range, out DataValue);</p></td></tr>
+</table>
+</div>
+
+<p>Many of the arguments are MccDaq enumerated values. Enumerated values take settings such as range types or scan options and put them into logical groups. For example, to set a range value, reference a value from the <a href="../Enumerations/MccDaq.Range.htm" target="_blank">MccDaq.Range</a> enumerated type, such as Range.Bip5Volts.</p>
+
+<p>The <em>Universal Library Function Reference</em> contains detailed information about all MccBoard class methods.</p>
+
+</body>
+</html>

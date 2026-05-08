@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>SetTrigger()</title>
+
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>SetTrigger()</h1>
+
+<p>Selects the trigger source and sets up its parameters. This trigger is used to initiate a scan using the following Universal Library for .NET methods:</p>
+
+<ul>	
+	<li><a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a>, if the ExtTrigger option is selected.</li>	
+	<li><a href="../Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a>, if the ExtTrigger option is selected.</li>	
+	<li><a href="../Counter_Functions_for_NET/CInScan.htm">CInScan()</a>, if the ExtTrigger option is selected.</li>	
+	<li><a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a></li>	
+	<li><a href="../Streamer_Functions_for_NET/FilePretrig.htm">FilePretrig()</a></li>
+</ul>
+<p>Member of the <a href="../../Classes/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET </p>
+
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbSetTrigger()">SetTrigger</a>(ByVal trigType As <a href="javascript:void(0)" onclick="triggertypePopup()">MccDaq.TriggerType</a>, ByVal lowThreshold As Short, ByVal highThreshold As Short) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<br><br>
+<p class="code">Public Function SetTrigger(ByVal trigType As MccDaq.TriggerType, ByVal lowThreshold As System.UInt16, ByVal highThreshold As System.UInt16) As MccDaq.ErrorInfo</p>
+
+<br><br><br>
+
+<p class="indent1">C# .NET </p>
+<p class="code">public <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a> SetTrigger(<a href="javascript:void(0)" onclick="triggertypePopup()">MccDaq.TriggerType</a> trigType, short lowThreshold, short highThreshold)</p>
+
+<br><br>
+
+<p class="code">public MccDaq.ErrorInfo SetTrigger(MccDaq.TriggerType trigType, ushort lowThreshold, ushort highThreshold)</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1"><em>trigType</em></p>
+<p class="indent2">Specifies the type of triggering based on the external trigger source. Set it to one of the constants specified in the Type column listed in the <a href="#trigType">trigType parameter values</a> section below.</p>
+
+<p class="indent1"><em>lowThreshold</em></p>
+<p class="indent2">Selects the low threshold used when the trigger input is analog. The range depends upon the resolution of the trigger circuitry. Must be 0 to 255 for 8-bit trigger circuits, 0 to 4,095 for 12-bit trigger circuits, and 0 to 65,535 for 16-bit trigger circuits. Refer to the <a href="#AnalogNotes">Analog Trigger Notes</a> listed below.<br><br>When the trigger input is a digital pattern, lowThreshold selects the pattern value.</p>
+
+<p class="indent1"><em>highThreshold</em></p>
+<p class="indent2">Selects the high threshold used when the trigger input is analog. The range depends upon the resolution of the trigger circuitry. Must be 0 to 255 for 8-bit trigger circuits, 0 to 4,095 for 12-bit trigger circuits, and 0 to 65,535 for 16-bit trigger circuits. Refer to the <a href="#AnalogNotes">Analog Trigger Notes</a> listed below.<br><br>When the trigger input is a digital pattern, highThreshold selects the port mask.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<!-- trigType parameter values =========================================-->
+<h3><a name="trigType">trigType parameter values</a></h3>
+
+<p>All of the trigType settings are MccDaq.TriggerType enumerated constants. To set a variable to one of these constants, you must refer to the MccDaq object and the TriggerType enumeration (variable = MccDaq.TriggerType.GateNegHys, variable = MccDaq.TriggerType.GatePosHys, and so on.)</p>
+
+<!--(Table)=========================================================-->
+<table class="bordered" width="90%" align="center" summary="trigType parameter values">
+<tr>
+<td width="10%"><strong>Trigger Source</strong></td>
+<td><strong>Type</strong></td><td><strong>Explanation</strong></td></tr>
+
+<tr><td rowspan="11">Analog</td><td>GateNegHys</td><td>Scanning is enabled as long as the external analog trigger input is more positive than highThreshold. Hysteresis is the level between lowThreshold and highThreshold.</td></tr>
+<tr><td>GatePosHys</td><td>Scanning is enabled as long as the external analog trigger input is more negative than lowThreshold. Hysteresis is the level between lowThreshold and highThreshold.</td></tr>
+
+<tr><td>GateAbove</td><td>Scanning is enabled as long as the external analog trigger input is more positive than highThreshold</td></tr>
+<tr><td>GateBelow</td><td>Scanning is enabled as long as the external analog trigger input is more negative than lowThreshold.</td></tr>
+
+<tr><td>GateInWindow</td><td>Scanning is enabled as long as the external analog trigger is inside the region defined by lowThreshold and highThreshold.</td></tr>
+<tr><td>GateOutWindow</td><td>Scanning is enabled as long as the external analog trigger is outside the region defined by lowThreshold and HighThreshold.</td></tr>
+
+<tr><td>TrigAbove</td><td>Scanning begins when the external analog trigger input transitions from below highThreshold to above. Once conversions are enabled, the external trigger is ignored.</td></tr>
+<tr><td>TrigBelow</td><td>Scanning begins when the external analog trigger input transitions from above lowThreshold to below. Once conversions are enabled, the external trigger is ignored.</td></tr>
+
+<tr><td>TrigRising</td><td>Scanning begins when the external analog trigger input transitions from below LowThreshold to above HighThreshold. Once conversions are enabled, the external trigger is ignored.</td></tr>
+<tr><td>TrigFalling</td><td>Scanning begins when the external analog trigger input transitions from above HighThreshold to below LowThreshold. Once conversions are enabled, the external trigger is ignored.</td></tr>
+
+<tr><td colspan="3"><a name="AnalogNotes"><strong>Analog Trigger Notes</strong></a>
+
+<ul>	
+	<li>The value of the threshold must be within the range of the analog trigger circuit associated with the board. Refer to the board-specific information in the <em>Universal Library User's Guide</em>. For example, on the PCI-DAS1602/16 the analog trigger circuit handles &plusmn;10 V. A value of 0 corresponds to &ndash;10 V, whereas  a value of 65,535 corresponds to +10 V.</li>
+	<li class="none">If you are using signed integer types, the thresholds range from &ndash;32,768 to 32,767 for 16-bit boards, instead of from 0 to 65,535. In this case, the unsigned value of 65,535 corresponds to a value of &ndash;1, 65,534 corresponds to &ndash;2, &hellip;, 32,768 corresponds to &ndash;32,768.</li>
+
+	<li>For most boards that support analog triggering, you can pass the required trigger voltage level and the appropriate range to <a href="../Miscellaneous_Functions_for_NET/FromEngUnits.htm">FromEngUnits()</a> to calculate the highThreshold and lowThreshold values. </li>
+
+	<li class="none">For some boards, you must <strong>manually calculate the threshold</strong>: first calculate the least significant bit (LSB) for a particular range for the trigger resolution of your hardware, then use the LSB to find the threshold in counts based on an analog voltage trigger threshold. Refer below to the <a href="#calcthreshold">Manually calculating the threshold</a> example for details. For board-specific information, refer to the <em>Universal Library User's Guide</em> section of the Help.</li></ul>
+</td></tr>
+
+<!-- Digital Trigger Types ===========================================================================-->
+<tr><td rowspan="11">Digital</td><td>GateHigh</td><td>Scanning is enabled as long as the external digital trigger input is 5V (logic HIGH or '1').</td></tr>
+<tr><td>GateLow</td><td>Scanning is enabled as long as the external digital trigger input is 0V (logic LOW or '0').</td></tr>
+
+<tr><td>TrigHigh</td><td>Scanning begins when the external digital trigger is 5V (logic HIGH or '1'). Once conversions are enabled, the external trigger is ignored.</td></tr>
+<tr><td>TrigLow</td><td>Scanning begins when the external digital trigger is 0V (logic LOW or '0'). Once conversions are enabled, the external trigger is ignored.</td></tr>
+
+<!-- Digital pattern triggering ==============================================-->
+<tr><td>TrigPatternEq</td><td>Scanning begins when the digital port value AND bitwise mask are equal to the Pattern value AND bitwise mask. Once conversions are enabled, the external trigger is ignored.</td></tr>
+<tr><td>TrigPatternNe</td><td>Scanning begins when the digital port value AND bitwise mask are not equal to the Pattern value AND bitwise mask. Once conversions are enabled, the external trigger is ignored.</td></tr>
+
+<tr><td>TrigPatternAbove</td><td>Scanning begins when the digital port value AND bitwise mask are greater than the Pattern value AND bitwise mask. Once conversions are enabled, the external trigger is ignored.</td></tr>
+<tr><td>TrigPatternBelow</td><td>Scanning begins when the digital port value AND bitwise mask are less than the Pattern value AND bitwise mask. Once conversions are enabled, the external trigger is ignored.</td></tr>
+
+<tr><td>TrigPosEdge</td><td>Scanning begins when the external digital trigger makes a transition from 0V to 5V (logic LOW to HIGH). Once conversions are enabled, the external trigger is ignored.</td></tr>
+<tr><td>TrigNegEdge</td><td>Scanning begins when the external digital trigger makes a transition from 5V to 0V (logic HIGH to LOW). Once conversions are enabled, the external trigger is ignored.</td></tr>
+
+<tr><td colspan="3"><a name="DigitalNotes"><strong>Digtal Trigger Notes</strong></a>
+
+<ul>	
+	<li>For pattern trigger types, the lowThreshold parameter represents the pattern value, and the highThreshold parameter represents the port mask. Use <a href="SetPatternTrigPort.htm">SetPatternTrigPort()</a> to set the pattern trigger port.</li></ul>
+</td></tr>
+</table>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<br>
+<!-- Manually calculating the threshold ==============================-->
+<h4><a name="calcthreshold">Manually calculating the threshold</a></h4>
+<p>To calculate the threshold, do the following:</p>
+
+<ol>
+	<li>Calculate the least significant bit (LSB) by dividing the full scale range (FSR) by 2<sup>resolution</sup>.</li>
+	<li class="none">FSR is the entire span from &ndash;FS to +FS of your hardware for a particular range. For example, the full scale range of &plusmn;0 V is 20 V.</li>
+</ol>
+
+<ol start="2">
+	<li>Calculate how many times you need to add the LSB calculate in step 1 to the negative full scale (&ndash;FS) to reach the trigger threshold value.</li>
+	<li class="none">The maximum threshold value is 2<sup>resolution</sup> &ndash; 1. The formula is shown here:</li>
+</ol>	
+
+<p class="code3">Abs (&ndash;FS &ndash; threshold in volts) &divide; (LSB) = threshold in counts</p>
+
+<p>Here are two examples that use this formula &mdash; one for 8-bit trigger resolution, and one for 12-bit trigger resolution.</p>
+
+<ul>	
+	<li>8-bit example using the &plusmn;10 volt range with a &ndash;5 volt threshold:</li>
+		<li class="none">Calculate the LSB: LSB = 20 &divide; 2<sup>8</sup> = 20 &divide; 256 = 0.078125</li>
+		<li class="none">Calculate the threshold: Abs(&ndash;10 &ndash; (&ndash;5)) &divide; 0.078125 = 5 &divide; 0.078125 = 64 (round this result if it is not an integer). A count of 64 translates to a voltage threshold of &ndash;5.0 volts.</li>
+
+	<li>12-bit example using the &plusmn;10 volt range with a +1 volt threshold:</li>
+		<li class="none">Calculate the LSB: LSB = 20 &divide; 2<sup>12</sup> = 20 &divide; 4096 = 0.00488</li>
+		<li class="none">Calculate the threshold: Abs(&ndash;10 &ndash; 1) &divide; 0.00488 = 11 &divide; 0.00488 = 2254 (rounded from 2254.1). A count of 2254 translates to a voltage threshold of 0.99952  volts.</li>
+</ul>
+
+</body>
+</html>

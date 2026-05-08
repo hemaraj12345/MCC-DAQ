@@ -1,0 +1,222 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>USB-4300 Series</title>
+
+<!--(Meta) insert after title ==========================================================-->
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!--(Links)=========================================================-->
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>USB-4300 Series</h1>
+
+<p>The USB-4300 Series includes the following hardware:</p>
+
+<ul>	
+	<li>USB-4301</li>	
+	<li>USB-4302</li>	
+	<li>USB-4303</li>	
+	<li>USB-4304</li>
+</ul>
+
+<p>The USB-4300 Series supports the following UL and UL for .NET features.</p>
+
+<!-- Counter IO ==========================================================-->
+<h2>Counter I/O</h2>
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Counter_Functions/cbC9513Config.htm">cbC9513Config()</a>, <a href="../../Function_Reference/Counter_Functions/cbC9513Init.htm">cbC9513Init()</a>, <a href="../../Function_Reference/Counter_Functions/cbCStoreOnInt.htm">cbCStoreOnInt()</a>, <a href="../../Function_Reference/Counter_Functions/cbCFreqIn.htm">cbCFreqIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn.htm">cbCIn()</a>, <a href="../../Function_Reference/Counter_Functions/cbCIn32.htm">cbCIn32()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad.htm">cbCLoad()</a>, <a href="../../Function_Reference/Counter_Functions/cbCLoad32.htm">cbCLoad32()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Counter_Functions_for_NET/C9513Config.htm">C9513Config()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/C9513Init.htm">C9513Init()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CFreqIn.htm">CFreqIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CIn.htm">CIn()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/Cin32.htm">CIn32()</a>, <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad.htm">CLoad()</a> <a href="../../Function_Reference/Counter_Functions_for_NET/CLoad32.htm">CLoad32()</a></p>
+
+<p><strong>CounterNum</strong></p>
+<p class="indent1">USB-4301 and USB-4302: 1 through 5</p>
+<p class="indent1">USB-4303 and USB-4304: 1 through 5, and 6 through 10</p>
+
+<p><strong>RegNum</strong></p>
+<p class="indent1">USB-4301 and USB-4302: </p>
+<p class="indent2">LOADREG1 &ndash; 5, HOLDREG1 &ndash; 5, ALARM1CHIP1, ALARM2CHIP1</p>
+
+<p class="indent1">USB-4303 and USB-4304: </p>
+<p class="indent2">LOADREG1 &ndash; 10, HOLDREG1 &ndash; 10, ALARM1CHIP1, ALARM1CHIP2, ALARM2CHIP1, ALARM2CHIP2</p>
+
+<p><strong>LoadValue</strong></p>
+
+<p class="indent1">0 to 65,535 (Refer to <a href="../Overview/UL_Interface.htm#signed integers">16-bit 
+ values using a signed integer data type</a> for information on 16-bit values using unsigned integers.)</p>
+
+<p><strong>ChipNum</strong></p>
+<p class="indent1">USB-4301: 1</p>
+<p class="indent1">USB-4302: 1</p>
+<p class="indent1">USB-4303: 1, 2</p>
+<p class="indent1">USB-4304: 1, 2</p>
+
+<p><strong>FOUT Source</strong></p>
+<p class="indent1">CTRINPUT1 &ndash; 5, GATE1 &ndash; 5, FREQ1 &ndash; 5</p>
+<p class="indent1">These values refer to the sources on a particular 9513 chip, so are limited to the sources on that particular chip. For example, to set the source to the input for counter 6, use CTRINPUT1 (the first counter on the second 9513 chip).</p>
+
+<p><strong>CountSource</strong></p>
+<ul>	
+	<li>TCPREVCTR</li>	
+	<li>CTRINPUT1 &ndash; 5</li>	
+	<li>GATE1 &ndash; 5</li>	
+	<li>FREQ1 &ndash; 5</li>
+</ul>
+
+<p class="indent1">These values refer to the sources on a particular 9513 chip, so are limited to the sources on that particular chip. For example, to set the source to the input for counter 6, use CTRINPUT1 (the first counter on the second 9513 chip). Likewise for the TCPREVCTR value: when 
+ applied to the first counter on a chip (for counter 6, the &quot;previous counter&quot; is counter 5 on that chip (for this example, counter 10).</p>
+
+<!-- DIO ==========================================================-->
+<h2>Digital I/O</h2>
+
+<p><strong>Port I/O</strong></p>
+<p>Functions</p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a>,  <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DIn.htm">DIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DOut.htm">DOut()</a></p>
+
+<p>PortNum</p>
+<p class="indent1">AUXPORT*</p>
+
+<p>DataValue</p>
+<p class="indent1">0 to 255</p>
+<p>* AUXPORT is not configurable for these boards</p>
+
+<p><strong>Bit I/O</strong></p>
+<p>Functions</p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>, <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitIn.htm">DBitIn()</a>, 
+ <a href="../../Function_Reference/Digital_IO_Functions_for_NET/DBitOut.htm">DBitOut()</a></p>
+
+<p>BitNum</p>
+<p class="indent1">0 to 7</p>
+<p>* AUXPORT is not configurable for these boards.</p>
+
+<!-- Event notification ==========================================================-->
+<h2>Event Notification</h2>
+
+<p><strong>Functions</strong></p>
+
+<p class="indent1">UL: <a href="../../Function_Reference/Miscellaneous_Functions/cbEnableEvent.htm">cbEnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions/cbDisableEvent.htm">cbDisableEvent()</a></p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/EnableEvent.htm">EnableEvent()</a>, <a href="../../Function_Reference/Miscellaneous_Functions_for_NET/DisableEvent.htm">DisableEvent()</a></p>
+
+<p><strong>EventType</strong></p>
+<p class="indent1">ON_EXTERNAL_INTERRUPT</p>
+
+<p><strong>EventParameter</strong></p>
+<p class="indent1">LATCH_DI, LATCH_DO</p>
+<p class="indent1">LATCH_DI can only be used with <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a> and <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>. LATCH_DO can only be used with <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a> and <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>.</p>
+
+ <!-- Configuration info ===================================================================-->
+<h2>Configuration</h2>
+<p>This hardware supports device detection with the API. Refer to the <a href="../../Function_Reference/Ical-APIDetect.htm">InstaCal, API Detection, or Both?</a> section for information about whether to use InstaCal or the API to detect and configure hardware.</p>
+
+<!-- InstaCal -->
+<h4>InstaCal</h4>
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">Listed as <strong>Factory Serial No.</strong> (read only)</p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1"><strong>Custom Serial No.</strong> text box</p>
+
+<p><strong>Clock speed</strong></p>
+<p class="indent1"><strong>Clock Speed</strong> drop-down combo box.</p>
+
+<p><strong>Interrupt edge</strong></p>
+<p class="indent1"><strong>Interrupt Edge</strong> drop-down combo box for Rising or Falling.</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">Listed as <strong>Firmware Version</strong> (read only)</p>
+
+<!-- Programmable API -->
+<h4>Programmable API Functions</h4>
+
+<p><strong>Factory serial number</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVSERIALNUM</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceSerialNum.htm">GetDeviceSerialNum()</a></p>
+
+<p><strong>Identifier</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a></p>
+	<p class="indent2">ConfigItem = BIUSERDEVIDNUM</p>
+	<p class="indent2">maxConfigLen = up to 64 characters</p>
+<p class="indent1">UL for .Net: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetUserDeviceIdNum.htm">GetUserDeviceIdNum()</a></p>
+
+<p><strong>Clock speed</strong></p>
+<p class="indent1">UL: 
+<a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, 
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a>
+</p>
+	<p class="indent2">ConfigItem = BICLOCK</p>
+	<p class="indent2">Configval = 1 (1 MHz), 2 (1.66 MHz), 3 (3.33 MHz), 5 (5 MHz),</p>
+
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetClock.htm">GetClock()</a>, 
+<a href="../../Function_Reference/Configuration_Functions_for_NET/SetClock.htm">SetClock()</a> 
+</p>
+
+<p><strong>Interrupt edge</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfig.htm">cbGetConfig()</a>, 
+<a href="../../Function_Reference/Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a>
+</p>
+	<p class="indent2">ConfigItem = BIINTEDGE</p>
+	<p class="indent2">Configval = 0 (Rising Edge), 1 (Falling Edge)</p>
+
+<p class="indent1">UL for .NET: 
+<a href="../../Function_Reference/Configuration_Functions_for_NET/GetIntEdge.htm">GetIntEdge() </a>, 
+<a href="../../Function_Reference/Configuration_Functions_for_NET/SetIntEdge.htm">SetIntEdge()</a></a> 
+</p>
+
+<p><strong>Hardware version</strong></p>
+<p class="indent1">UL: <a href="../../Function_Reference/Configuration_Functions/cbGetConfigString.htm">cbGetConfigString()</a></p>
+	<p class="indent2">ConfigItem = BIDEVVERSION</p>
+	<p class="indent2">DevNum = VER_FW_MAIN</p>
+<p class="indent1">UL for .NET: <a href="../../Function_Reference/Configuration_Functions_for_NET/GetDeviceVersion.htm">GetDeviceVersion()</a></p>
+	<p class="indent2">Type = VersionType.FW_MAIN</p>
+  
+<!-- HW Considerations ==========================================================-->
+<h2>Hardware considerations</h2>
+
+<h5>Clock input frequency</h5>
+<p>The clock speed is configurable with InstaCal for 1 MHz, 1.67 MHz, 3.33 MHz, or 5 MHz.</p>
+
+<h5>Event notification</h5>
+<p>ON_EXTERNAL_INTERRUPT cannot be used with <a href="../../Function_Reference/Counter_Functions/cbCStoreOnInt.htm">cbCStoreOnInt()</a> or <a href="../../Function_Reference/Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a>.</p>
+
+<h5>Interrupt Input pin</h5>
+<p>You can configure the Interrupt Input pin (<strong>INT</strong>) with InstaCal to trigger off rising or falling edge inputs. You can program this pin to perform the following tasks:</p>
+
+<ul>	
+	<li>Send an event notification to the computer. The transfer rate is system-dependent.</li>
+	<li>Latch digital input data.</li>	
+	<li>Latch digital output data. </li>	
+	<li>Save the current value of a counter. You can configure this option for each counter individually.</li>
+</ul>
+
+<h5>Digital bit latching</h5>
+<p>Digital input bit latching is supported by <a href="../../Function_Reference/Digital_IO_Functions/cbDIn.htm">cbDIn()</a> and <a href="../../Function_Reference/Digital_IO_Functions/cbDBitIn.htm">cbDBitIn()</a>. Digital output bit latching is supported by <a href="../../Function_Reference/Digital_IO_Functions/cbDOut.htm">cbDOut()</a> and <a href="../../Function_Reference/Digital_IO_Functions/cbDBitOut.htm">cbDBitOut()</a>.</p>
+
+<ul>	
+	<li>Use the EventParam option LATCH_DI with cbDIn() and cbDBitIn() to return the data that was latched in at the most recent interrupt edge. The current value of the digital inputs (0 or 1) is read and stored. The stored value is updated when an active edge occurs on the Interrupt Input 
+ pin (<strong>INT</strong>).</li>
+ 	<li class="none">There is a latency period between when an active interrupt edge occurs on the <strong>INT</strong> pin and when the action triggered by that interrupt occurs. This latency can be as long as 100 &micro;s, but typically varies from about 9 &micro;s to about 40 &micro;s between interrupts.</li>
+
+	<li>Use the EventParam option LATCH_DO with cbDOut() and cbDBitOut() to latch out the data most recently written to the device. The digital outputs are not set to the value written until an active edge occurs on the Interrupt Input pin (<strong>INT</strong>).</li>
+</ul>
+
+</body>
+</html>

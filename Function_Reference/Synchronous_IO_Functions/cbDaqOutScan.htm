@@ -1,0 +1,118 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>cbDaqOutScan()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+
+<h1>cbDaqOutScan()</h1>
+
+<p>Outputs values synchronously to analog output channels and digital output ports. This function only works with boards that support synchronous output.</p>
+
+<!-- Prototype ======================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">C/C++</p>
+<p class="code">int cbDaqOutScan(int BoardNum, short ChanArray[], short ChanTypeArray[], short GainArray[], int ChanCount, long* Rate, long Count, int MemHandle, int Options);</p>
+
+<p class="indent1">Visual Basic</p>
+<p class="code">Function cbDaqOutScan(ByVal BoardNum&amp;, ChanArray%, ChanTypeArray%, GainArray%, ByVal ChanCount&amp;, CBRate&amp;, ByVal CBCount&amp;, ByVal MemHandle&amp;, ByVal Options&amp;) As Long</p>
+
+<!-- Arguments ==========================================================-->
+<h2>Arguments</h2>
+
+<p class="indent1"><em>BoardNum</em> </p>
+<p class="indent2">The number associated with the board when it was installed with InstaCal or created with <a href="../Device-Discovery/cbCreateDaqDevice.htm">cbCreateDaqDevice()</a>. BoardNum may be 0 to 99. The board must support synchronous output.</p>
+
+<p class="indent1"><em>ChanArray</em></p>
+<p class="indent2">Array containing channel values. Valid channel values are analog output channels and digital ports.</p>
+
+<p class="indent1"><em>ChanTypeArray</em></p>
+<p class="indent2">Array containing channel types. Each element of this array defines the type of the corresponding element in the ChanArray. Set to one of the constants in the &quot;<a href="cbDaqInScan.htm#ChanTypeArray">ChanTypeArray 
+ argument values</a>&quot; section below.</p>
+
+<p class="indent1"><em>GainArray</em></p>
+<p class="indent2">Array containing D/A range codes. If the corresponding element in the ChanArray is not an analog output channel, the range code for this channel is ignored. If the board does not have programmable gain, this parameter is ignored, and therefore can be set to null.</p>
+
+<p class="indent1"><em>ChanCount</em></p>
+<p class="indent2">Number of elements in each of the three arrays - ChanArray, ChanTypeArray, and GainArray.</p>
+
+
+
+<p class="indent1"><em>Rate</em></p>
+<p class="indent2">Sample rate in scans per second. Rate also returns the value of the actual rate set, which may be different from the requested rate because of pacer limitations.</p>
+
+<p class="indent1"><em>Count</em></p>
+<p class="indent2">Sets the total number of values to output. Count also returns the value of the actual count set, which may be different from the requested total count because count must be a multiple of the channel count.</p>
+
+<p class="indent1"><em>MemHandle</em></p>
+<p class="indent2">Handle for the Windows buffer from which data is output. This buffer must have been previously allocated and data values loaded.<br><br>For 16-bit data, create the buffer with <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc.htm">cbWinBufAlloc()</a>. For data that is &gt;16-bit and &#8804;32-bit, use <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc32.htm">cbWinBufAlloc32()</a>. For data that is &gt;32-bit and &#8804;64-bit, use <a href="../Windows_Memory_Management_Functions/cbWinBufAlloc64.htm">cbWinBufAlloc64()</a>. When using scaled data, use  <a href="../Windows_Memory_Management_Functions/cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>. You can load the data values with <a href="../Windows_Memory_Management_Functions/cbWinArrayToBuf.htm">cbWinArrayToBuf()</a> or <a href="../Windows_Memory_Management_Functions/cbScaledWinArrayToBuf.htm">cbScaledWinArrayToBuf()</a> (for scaled data).</p>
+
+
+<p class="indent1"><em>Options</em></p>
+<p class="indent2">Bit fields that control various options. This field may contain any combination of non-contradictory choices in the &quot;<a href="#Options">Options argument values</a>&quot; section below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li><a href="../../Misc/Error_Codes.htm">Error code</a> or 0 if no errors</li>	
+	<li>Rate &ndash; Actual sampling rate used.</li>
+</ul>
+
+<!-- ChanTypeArray argument values ====================================-->
+<h3><a name="ChanTypeArray"></a>ChanTypeArray argument values</h3>
+
+<table class="bordered" width="90%" align="center">
+<tr><td width="20%">ANALOG</td><td>Analog output channel.</td></tr>
+<tr><td>DIGITAL16</td><td>16-bit digital output port. (FIRSTPORTA only)</td></tr>
+</table>
+
+<p class="page-break-before"></p>
+
+<!-- Options argument values ==========================================-->
+<h3><a name="Options"></a>Options argument values</h3>
+
+<table class="bordered" width="90%" align="center">
+
+<tr><td width="20%">ADCCLOCK</td><td>When this option is used, the data output operation will be paced by the ADC clock.</td></tr>
+
+<tr><td>ADCCLOCKTRIG</td><td>If this option is used, the data output operation will be triggered upon the start of the ADC clock.</td></tr>
+
+<tr><td>BACKGROUND</td><td>When this option is used, the output operations will begin running in the background and control will immediately return to the next line of your program. Use <a href="../Miscellaneous_Functions/cbGetStatus.htm">cbGetStatus()</a> with the DAQOFUNCTION option to check the status of background operation. Use the <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> function with the DAQOFUNCTION option to terminate background operations before they are completed. Execute cbStopBackground() with DAQOFUNCTION after normal termination of all background functions in order to clear variables and flags.</td></tr>
+
+<tr><td>CONTINUOUS</td><td>This option puts the function in an endless loop. Once it outputs the specified number (Count) of output values, it resets to the start of the buffer and begins again. The only way to stop this operation is by calling <a href="../Miscellaneous_Functions/cbStopBackground.htm">cbStopBackground()</a> with DAQOFUNCTION. This option should only be used in combination with BACKGROUND so that your program can regain control.</td></tr>
+
+<tr><td>EXTCLOCK</td><td>If this option is used, conversions will be paced by the signal on the external clock input rather than by the internal pacer clock. Each conversion will be triggered on the appropriate edge of the clock input signal. <br><br> When this option is used, the Rate argument is ignored. The sampling rate is dependent on the clock signal. Options for the board will default to transfer types that allow the maximum conversion rate to be attained unless otherwise specified.</td></tr>
+
+<tr><td>EXTTRIGGER</td><td>If this option is specified the sampling will not begin until the trigger condition is met. On many boards, this trigger condition is programmable (refer to the <a href="../Configuration_Functions/cbSetTrigger.htm">cbSetTrigger()</a> function and board-specific information contained in the <em>Universal Library Users Guide</em> for details).</td></tr>
+
+<tr><td>HIGHRESRATE</td><td>Acquires data at a high resolution rate. When specified, the rate at which samples are acquired is in &quot;samples per 1000 seconds per channel&quot;. When this option is not specified, the rate at which samples are acquired is in &quot;samples per second per channel&quot; (refer to the <em>Rate</em> argument above).</td></tr>
+
+<tr><td>NOCALIBRATEDATA</td><td>Turns off real-time software calibration for boards which are software calibrated, by applying calibration factors to the data on a sample by sample basis as it is acquired. Turning off software calibration saves CPU time during a high speed acquisition run, which may be required if your processor is less than a 150 MHz Pentium and you require an acquisition speed faster than 200 kHz. These numbers may not apply to your system. Only trial will tell for sure. DO NOT use this option if you do not have to. If this option is used, the data must be calibrated after the acquisition run with <a href="../Analog_IO_Functions/cbACalibrateData.htm">cbACalibrateData()</a>.</td></tr>
+
+<tr><td>NONSTREAMEDIO</td><td>This option allows non-streamed data output to be generated to a specified output channel. <br><br>In this mode, the aggregate size of data output buffer must be less than or equal to the size of the internal data output FIFO on the Measurement Computing device. This allows the data output buffer to be loaded into the device's internal output FIFO.<br><br>Once the sample updates are transferred (or downloaded) to the device, the device is responsible for outputting the data. While the size is limited, and the output buffer cannot be changed once the output is started, this mode has the advantage being able to continue data output without having to periodically feed output data through the program to the device.</td></tr>
+
+<tr><td><a name="retrigmode">RETRIGMODE</a></td><td>Re-arms the trigger after a trigger event is performed. With this mode, the scan begins when a trigger event occurs. When the scan completes, the trigger is re-armed to generate the next the batch of data. You can specify the number of samples to generate for each trigger event (described below). The RETRIGMODE option can be used with the CONTINUOUS option to continue arming the trigger until cbStopBackground() is called.
+<br><br>You can specify the number of samples to generate with each trigger event. This is the trigger count. Use the <a href="../Configuration_Functions/cbSetConfig.htm">cbSetConfig()</a> ConfigItem option BIDACTRIGCOUNT to set the trigger count. If you specify a trigger count that is either zero or greater than the value of the NumPoints argument, the trigger count will be set to the value of NumPoints.</td></tr>
+
+<tr><td><a name="scaledata">SCALEDATA</a></td><td>Gets scaled data, such as voltage, temperature, and so on, from the user buffer, and converts it to raw data. The user buffer should have been allocated with <a href="../Windows_Memory_Management_Functions/cbScaledWinBufAlloc.htm">cbScaledWinBufAlloc()</a>.
+<br>
+Results using SCALEDATA may be slightly different from results using <a href="../Miscellaneous_Functions/cbFromEngUnits.htm">cbFromEngUnits()</a> near range limits, due to the nature of the calibration being applied and the internal calculation using floating count values. If this is undesirable use cbFromEngUnits().</td></tr>
+
+<tr><td>SIMULTANEOUS</td><td>When this option is used, all of the D/A voltages will be updated simultaneously when the last D/A in the scan is updated.  This generally means that all the D/A values will be written to the board, then a read of a D/A address causes all D/As to be updated with new values simultaneously.</td></tr>
+
+
+</table>
+
+</body>
+</html>

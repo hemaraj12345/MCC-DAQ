@@ -1,0 +1,59 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html>
+<head>
+
+<title>StopBackground()</title>
+
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">	
+<link href="../../MCHelp.css" rel="stylesheet" type="text/css">
+<script language="javascript" type="text/javascript" src="../../enumpopup.js"></script>
+
+</head>
+
+<!--(Body)==========================================================-->
+<body>
+<h1>StopBackground()</h1>
+<p>Stops one or more subsystem background operations that are in progress for the specified board. Use this method to stop any method that is running in the background. This includes any method that was started with the Background option, as well as <a href="../Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a> (which always runs in the background).</p>
+<p>Execute StopBackground() after normal termination of all background methods to clear variables and flags.</p>
+
+<p>Member of the <a href="../../CLASSES/MccBoard-class.htm">MccBoard</a> class.</p>
+
+<!-- Prototype ==========================================================-->
+<h2>Function Prototype</h2>
+
+<p class="indent1">VB .NET</p>
+
+<p class="code">Public Function <a class="tooltip" title="Calls the UL function cbStopBackground()">StopBackground</a>(ByVal funcType As <a href="javascript:void(0)" onclick="functiontypePopup()">MccDaq.FunctionType</a>) As <a href="../../Classes/ErrorInfo_Class.htm">MccDaq.ErrorInfo</a></p>
+
+<p class="indent1">C# .NET</p>
+<p class="code">public MccDaq.ErrorInfo StopBackground(MccDaq.FunctionType funcType)</p>
+
+<!-- Parameters ==========================================================-->
+<h2>Parameters</h2>
+
+<p class="indent1">functionType</p>
+<p class="indent2">Specifies which background operation to stop. Set it to one of the constants in the <a href="#functionType">functionType parameter values</a> below.</p>
+
+<!-- Returns ==========================================================-->
+<h2>Returns</h2>
+
+<ul>	
+	<li>An <a href="../../Classes/ErrorInfo_Class.htm">ErrorInfo object</a> that indicates the status of the operation.</li>
+</ul>
+
+<h3><a name="functionType" href="javascript:void(0)" onclick="functiontypePopup()">functionType</a> parameter values</h3>
+
+<!-- functionType parameter values ===============================================-->
+<table class="bordered" width="90%" align="center" summary="functionType parameter values">
+<tr><td width="20%">AiFunction</td><td>Specifies analog input scans started with <a href="../Analog_IO_Functions_for_NET/AInScan.htm">AInScan()</a> or <a href="../Analog_IO_Functions_for_NET/APreTrig.htm">APretrig()</a>.</td></tr>
+<tr><td>AoFunction</td><td>Specifies analog output scans started with <a href="../Analog_IO_Functions_for_NET/AOutScan.htm">AOutScan()</a>.</td></tr>
+<tr><td>DiFunction</td><td>Specifies digital input scans started with <a href="../Digital_IO_Functions_for_NET/DInScan.htm">DInScan()</a>.</td></tr>
+<tr><td>DoFunction</td><td>Specifies digital output scans started with <a href="../Digital_IO_Functions_for_NET/DOutScan.htm">DOutScan()</a>.</td></tr>
+<tr><td>CtrFunction</td><td>Specifies counter background operations started with <a  href="../Counter_Functions_for_NET/CStoreOnInt.htm">CStoreOnInt()</a> or <a href="../Counter_Functions_for_NET/CInScan.htm">CInScan()</a>.</td></tr>
+<tr><td>DaqiFunction</td><td>Specifies a synchronous input scan started with <a href="../Synchronous_IO_Functions_for_NET/DaqInScan.htm">DaqInScan()</a>.</td></tr>
+<tr><td>DaqoFunction</td><td>Specifies a synchronous output scan started with <a href="../Synchronous_IO_Functions_for_NET/DaqOutScan.htm">DaqOutScan()</a>.</td></tr>
+</table>
+
+</body>
+</html>
